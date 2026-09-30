@@ -42,8 +42,8 @@ Acompanhe abaixo o progresso de desenvolvimento das aulas. As aulas concluídas 
   *Teorias sobre a abiogênese e biogênese, experimento de Miller-Urey, hipóteses autotrófica e heterotrófica, teorias evolutivas (Lamarckismo vs. Darwinismo/Neodarwinismo) e simulações de seleção natural.*
 - [ ] **Citologia e Organelas Celulares**  
   *Explorador interativo de célula vegetal e animal, transporte de membrana e microscopia virtual.*
-- [ ] **Genética Mendeliana e Hereditariedade**  
-  *Primeira e segunda lei de Mendel, quadros de Punnett interativos e árvore genealógica de herança genética.*
+- [x] **[Genética Mendeliana, Divisão Celular e Biotecnologia](Genetica_Mendeliana/index.html)**  
+  *1ª e 2ª Leis de Mendel, Pisum sativum, simulador de cruzamentos monohíbridos e dihíbridos, quadro de Punnett interativo, simulação estocástica (grandes números), animadores de Mitose e Meiose (com crossing-over), determinação sexual humana, cariótipo e aneuploidias (Down, Turner, Klinefelter), transgênicos e tecnologia CRISPR-Cas9.*
 - [ ] **Fisiologia Humana: Sistema Circulatório e Respiratório**  
   *Simulação dos batimentos cardíacos, troca gasosa alveolar e transporte de oxigênio/gás carbônico.*
 - [ ] **Ecologia: Cadeias Tróficas e Dinâmica de Populações**  

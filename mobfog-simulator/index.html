@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark" x-data="fogueteLab()">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FogueteLab — Simulador de Foguetes de Garrafa PET</title>
+    <meta name="description" content="Simulador interativo de foguetes de garrafa PET com vinagre e bicarbonato. Aprenda Química e Física de forma divertida!">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'foguete-sky': '#38bdf8',
+                        'foguete-blue': '#0284c7',
+                        'foguete-orange': '#ea580c',
+                        'foguete-green': '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+
+    <!-- p5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- BARRA SUPERIOR                            -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/90 border-b border-slate-200 dark:bg-slate-950/90 dark:border-slate-800 shadow-sm transition-colors" x-data="{ mobileNavOpen: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center border border-sky-500/30 shadow-sm text-2xl">
+                    🚀
+                </div>
+                <div>
+                    <span class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-tight">Foguete<span class="text-sky-600 dark:text-sky-400">Lab</span></span>
+                    <span class="hidden sm:inline-block text-xs font-semibold px-2 py-0.5 ml-2 rounded-full bg-sky-100 text-sky-800 border border-sky-300 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-800">
+                        Garrafa PET
+                    </span>
+                </div>
+            </div>
+
+            <!-- Nav & Dark Mode -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <nav class="hidden md:flex items-center space-x-1 text-sm font-medium">
+                    <a href="#quimica" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-300 dark:hover:bg-slate-900 transition">🧪 Química</a>
+                    <a href="#pressao" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-300 dark:hover:bg-slate-900 transition">💨 Pressão</a>
+                    <a href="#newton" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-300 dark:hover:bg-slate-900 transition">🚀 Newton</a>
+                    <a href="#simulador" class="px-3.5 py-1.5 rounded-lg text-sky-700 bg-sky-100 hover:bg-sky-200 dark:text-sky-300 dark:bg-sky-950/80 border border-sky-300 dark:border-sky-700/60 font-semibold transition flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+                        Simulador
+                    </a>
+                    <a href="#quiz" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-sky-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-sky-300 dark:hover:bg-slate-900 transition">📝 Quiz</a>
+                </nav>
+
+                <button @click="darkMode = !darkMode" aria-label="Alternar modo escuro" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-amber-400 hover:scale-105 active:scale-95 transition shadow-sm min-w-[44px] min-h-[44px] flex items-center justify-center">
+                    <svg x-show="darkMode" class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    <svg x-show="!darkMode" class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                </button>
+
+                <button @click="mobileNavOpen = !mobileNavOpen" aria-label="Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 min-w-[44px] min-h-[44px] flex items-center justify-center">
+                    <svg x-show="!mobileNavOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    <svg x-show="mobileNavOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div x-show="mobileNavOpen" class="md:hidden bg-white/95 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800 px-4 py-3 shadow-xl backdrop-blur-md" style="display: none;">
+            <nav class="flex flex-col space-y-1 text-sm font-semibold">
+                <a href="#quimica" @click="mobileNavOpen = false" class="py-3 px-3.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 min-h-[44px]">🧪 A Reação Química</a>
+                <a href="#pressao" @click="mobileNavOpen = false" class="py-3 px-3.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 min-h-[44px]">💨 A Pressão e os Gases</a>
+                <a href="#newton" @click="mobileNavOpen = false" class="py-3 px-3.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 min-h-[44px]">🚀 As Leis de Newton</a>
+                <a href="#simulador" @click="mobileNavOpen = false" class="py-3 px-3.5 rounded-xl text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/80 min-h-[44px] flex items-center justify-between">
+                    <span>🎮 Simulador</span>
+                    <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+                </a>
+                <a href="#quiz" @click="mobileNavOpen = false" class="py-3 px-3.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 min-h-[44px]">📝 Quiz & Flashcards</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HERO                                      -->
+    <!-- ========================================== -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-sky-900 via-sky-950 to-slate-900 text-white py-10 sm:py-14 md:py-20 px-4 sm:px-6 lg:px-8 border-b border-sky-900/40 shadow-2xl">
+        <div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:28px_28px]"></div>
+        <div class="absolute -top-20 -right-20 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto text-center space-y-5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-sky-500/10 border border-sky-400/30 text-sky-300">
+                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                Feira de Ciências • Foguete de Garrafa PET
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black font-display tracking-tight text-white leading-tight">
+                Descubra a Ciência dos <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-300 to-cyan-200">Foguetes de Garrafa PET</span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-sky-200/90 max-w-2xl mx-auto font-medium leading-relaxed">
+                Monte seu foguete, ajuste os ingredientes e veja como ele voa!
+                Aprenda <strong>Química</strong> e <strong>Física</strong> de forma divertida com o nosso simulador interativo.
+            </p>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+                <a href="#simulador" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-base shadow-lg shadow-sky-500/25 transition transform active:scale-95 flex items-center justify-center gap-2 min-h-[48px]">
+                    🎮 Abrir o Simulador
+                </a>
+                <a href="#quimica" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-base border border-slate-700 shadow transition active:scale-95 flex items-center justify-center gap-2 min-h-[48px]">
+                    📖 Entender a Ciência
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- CONTEÚDO TEÓRICO (SIMPLIFICADO)           -->
+    <!-- ========================================== -->
+    <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 flex-1">
+
+        <!-- 1. QUÍMICA -->
+        <section id="quimica" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5 transition-colors">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="text-xs font-bold text-foguete-green uppercase tracking-wider">Módulo 01</span>
+                <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">🧪 A Reação Química — De onde vem o gás?</h2>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Quando misturamos <strong>vinagre</strong> (que contém ácido acético) com <strong>bicarbonato de sódio</strong> (uma base), acontece uma reação química que libera <strong>gás carbônico (CO₂)</strong> — o mesmo gás das bolhinhas do refrigerante!
+            </p>
+
+            <div class="katex-wrapper bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-center">
+                $$\text{Vinagre (ácido)} + \text{Bicarbonato (base)} \longrightarrow \text{Sal} + \text{Água} + \underbrace{\text{CO}_2}_{\text{gás!}} \uparrow$$
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Dentro da garrafa <strong>fechada</strong>, esse gás não tem para onde ir. Ele vai se acumulando e gerando <strong>pressão</strong> — como uma mola sendo comprimida. É essa pressão que vai impulsionar o foguete!
+            </p>
+
+            <div class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 p-4 rounded-xl text-sm text-emerald-800 dark:text-emerald-200">
+                <strong>💡 Dica Prática:</strong> Para cada <strong>1 litro de vinagre</strong>, use aproximadamente <strong>56 gramas de bicarbonato</strong>. Colocar mais do que isso não gera mais gás — o excesso apenas sobra no fundo da garrafa sem reagir.
+            </div>
+        </section>
+
+        <!-- 2. PRESSÃO E GASES -->
+        <section id="pressao" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5 transition-colors">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="text-xs font-bold text-foguete-sky uppercase tracking-wider">Módulo 02</span>
+                <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">💨 A Pressão Dentro da Garrafa</h2>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                À medida que a reação produz CO₂, o gás fica <strong>preso</strong> dentro da garrafa e a pressão vai aumentando. Mas existe um limite natural: <strong>quando a pressão fica muito alta, a própria reação desacelera</strong> — como se a natureza colocasse um freio.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div class="bg-slate-50 dark:bg-slate-950/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="font-bold text-sm text-foguete-green mb-2">✅ Mais vinagre = mais pressão</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Quanto mais vinagre, mais ácido disponível para reagir, mais gás CO₂ é produzido e maior a pressão. Mas tem um limite!
+                    </p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-950/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="font-bold text-sm text-amber-600 dark:text-amber-400 mb-2">⚠️ Mas vinagre demais atrapalha</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Se a garrafa fica cheia de líquido, sobra <strong>pouco espaço para o gás</strong>. E o peso extra do líquido deixa o foguete pesado, fazendo ele voar menos.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 p-4 rounded-xl text-sm text-sky-800 dark:text-sky-200">
+                <strong>🔬 Curiosidade do Experimento com Rolha:</strong> Em foguetes escolares fechados com <strong>rolha de vinho/cortiça</strong>, o foguete dispara assim que a pressão interna vence o atrito da rolha (em torno de <strong>15 a 20 PSI</strong>). Garrafas PET fechadas com travas mecânicas de segurança aguentam até 90–120 PSI!
+            </div>
+        </section>
+
+        <!-- 3. LEIS DE NEWTON -->
+        <section id="newton" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5 transition-colors">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="text-xs font-bold text-foguete-orange uppercase tracking-wider">Módulo 03</span>
+                <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">🚀 As Leis de Newton — Como o foguete voa</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- 3ª Lei -->
+                <div class="bg-slate-50 dark:bg-slate-950/50 p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-bold text-lg text-foguete-orange">3ª Lei: Ação e Reação</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Quando a garrafa é destampada, o gás comprimido <strong>empurra o líquido para fora</strong> com muita força (ação). Em resposta, <strong>o foguete é empurrado no sentido contrário</strong> (reação).
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 italic">
+                        🎈 É o mesmo princípio de um balão cheio de ar que você solta — o ar sai para um lado e o balão voa para o outro!
+                    </p>
+                </div>
+
+                <!-- 2ª Lei -->
+                <div class="bg-slate-50 dark:bg-slate-950/50 p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-bold text-lg text-sky-600 dark:text-sky-400">2ª Lei: Força = Massa × Aceleração</h3>
+                    <div class="katex-wrapper bg-white dark:bg-slate-900 text-center border border-slate-200 dark:border-slate-800">
+                        $$F = m \times a$$
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Quanto <strong>maior a força</strong> (mais pressão) e <strong>menor a massa</strong> (foguete mais leve), maior a aceleração. Por isso colocar líquido demais atrapalha: o foguete fica pesado!
+                    </p>
+                </div>
+
+                <!-- Trajetória -->
+                <div class="bg-slate-50 dark:bg-slate-950/50 p-5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">A Parábola e o Ângulo</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Depois que todo o líquido é expulso, o foguete vira um <strong>projétil em queda livre</strong>. A gravidade puxa ele para baixo enquanto continua avançando, desenhando uma curva no ar chamada <strong>parábola</strong>.
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        O <strong>ângulo de lançamento</strong> determina o formato da parábola. Sem resistência do ar, 45° daria o maior alcance. Mas como o ar freia o foguete, o ângulo ideal fica em torno de <strong>42°</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800/50 p-4 rounded-xl text-sm text-orange-800 dark:text-orange-200">
+                <strong>🎯 Resumo:</strong> O foguete voa porque a <strong>ação</strong> (expulsar líquido) gera uma <strong>reação</strong> (empurrar o foguete). Quanto mais pressão e menos peso, mais longe ele vai. O ângulo ideal é ~42° com arrasto do ar.
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SIMULADOR (TELA ÚNICA)                   -->
+        <!-- ========================================== -->
+        <section id="simulador" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-sky-900/60 rounded-3xl overflow-hidden shadow-xl transition-colors">
+            <div class="p-6 md:p-8 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+                <span class="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">Laboratório Virtual Interativo</span>
+                <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white">🎮 Simulador de Foguetes PET</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Ajuste os controles e veja a parábola mudar em tempo real. Depois, clique em "Disparar" para ver a animação!</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row">
+                <!-- Canvas do Plano Cartesiano -->
+                <div class="flex-1 p-4 sm:p-6 bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center min-h-[420px] relative">
+                    <div id="p5-container" class="w-full"></div>
+                </div>
+
+                <!-- Controles Laterais -->
+                <div class="w-full lg:w-96 p-6 bg-slate-100 dark:bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">🔧 Controles do Foguete</h3>
+
+                        <!-- Volume de Vinagre -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium">🧪 Volume de Vinagre</span>
+                                <span class="font-mono text-foguete-green font-bold" x-text="vinegar + ' L'"></span>
+                            </div>
+                            <input type="range" x-model.number="vinegar" min="0.2" max="1.4" step="0.05">
+                        </div>
+
+                        <!-- Massa de Bicarbonato -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium">🧂 Bicarbonato de Sódio</span>
+                                <span class="font-mono text-foguete-green font-bold" x-text="bicarb + ' g'"></span>
+                            </div>
+                            <input type="range" x-model.number="bicarb" min="10" max="100" step="1">
+                            <div class="text-xs mt-1.5 flex justify-between">
+                                <span class="text-slate-500 dark:text-slate-400">Ideal: <strong x-text="bicarbIdealVal + 'g'"></strong></span>
+                                <span class="font-semibold" :class="bicarbStatus.color" x-text="bicarbStatus.text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Volume da Garrafa -->
+                        <div>
+                            <label class="text-sm text-slate-700 dark:text-slate-300 font-medium mb-1.5 block">🍾 Volume da Garrafa PET</label>
+                            <select x-model.number="bottleVol" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:border-sky-500 min-h-[44px]">
+                                <option value="1.5">1.5 L</option>
+                                <option value="2.0">2.0 L</option>
+                                <option value="2.105">2.105 L (Retornável)</option>
+                                <option value="2.5">2.5 L</option>
+                            </select>
+                        </div>
+
+                        <!-- Ângulo de Lançamento -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium">📐 Ângulo do Foguete</span>
+                                <span class="font-mono text-sky-600 dark:text-sky-400 font-bold" x-text="angle + '°'"></span>
+                            </div>
+                            <input type="range" x-model.number="angle" min="-180" max="180" step="1">
+                            <div class="grid grid-cols-4 gap-1 mt-2">
+                                <button @click="angle = 42" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-sky-500/10 hover:bg-sky-500 hover:text-white text-sky-600 dark:text-sky-400 border border-sky-500/20 transition">42° Ideal</button>
+                                <button @click="angle = 45" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-white dark:bg-slate-950 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">45°</button>
+                                <button @click="angle = 90" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-white dark:bg-slate-950 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">90° Vertical</button>
+                                <button @click="angle = 0" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-white dark:bg-slate-950 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">0° Horiz.</button>
+                                <button @click="angle = -45" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-white dark:bg-slate-950 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">-45°</button>
+                                <button @click="angle = -90" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-white dark:bg-slate-950 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">-90° Baixo</button>
+                                <button @click="angle = 135" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-white dark:bg-slate-950 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">135° Trás</button>
+                                <button @click="angle = -180" class="px-1.5 py-1 rounded text-[11px] font-semibold bg-white dark:bg-slate-950 hover:bg-sky-500 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">-180°</button>
+                            </div>
+                        </div>
+
+                        <!-- Arrasto -->
+                        <div class="flex items-center justify-between p-3 bg-white dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800">
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">🌬️ Resistência do Ar</span>
+                            <button @click="drag = !drag" :class="drag ? 'bg-sky-500' : 'bg-slate-400 dark:bg-slate-700'" class="w-12 h-6 rounded-full relative transition-colors min-h-[24px]">
+                                <div :class="drag ? 'translate-x-6' : 'translate-x-1'" class="w-4 h-4 bg-white rounded-full absolute top-1 transition-transform"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Presets & Lançamento -->
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Experimentos Prontos</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button @click="applyPreset('maximo')" class="text-xs bg-white dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-800 p-2.5 rounded-lg border border-slate-300 dark:border-slate-800 text-sky-700 dark:text-sky-300 font-medium text-center transition min-h-[44px]">🏆 Máximo Alcance</button>
+                            <button @click="applyPreset('vacuo')" class="text-xs bg-white dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-800 p-2.5 rounded-lg border border-slate-300 dark:border-slate-800 text-sky-700 dark:text-sky-300 font-medium text-center transition min-h-[44px]">🌌 Sem Ar (45°)</button>
+                            <button @click="applyPreset('pesado')" class="text-xs bg-white dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-800 p-2.5 rounded-lg border border-slate-300 dark:border-slate-800 text-amber-700 dark:text-amber-400 font-medium text-center transition min-h-[44px]">⚖️ Muito Vinagre</button>
+                            <button @click="applyPreset('fraco')" class="text-xs bg-white dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-800 p-2.5 rounded-lg border border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-medium text-center transition min-h-[44px]">📉 Pouca Pressão</button>
+                        </div>
+
+                        <button @click="launchRocket()" class="w-full mt-4 bg-foguete-orange hover:bg-orange-500 text-white font-black py-4 rounded-xl uppercase tracking-wider text-base shadow-lg shadow-orange-500/25 transition active:scale-95 min-h-[52px]">
+                            🚀 Disparar Foguete!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- QUIZ & FLASHCARDS                        -->
+        <!-- ========================================== -->
+        <section id="quiz" class="grid md:grid-cols-2 gap-8">
+            <!-- Quiz -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-lg transition-colors">
+                <div>
+                    <span class="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">Teste seus Conhecimentos</span>
+                    <h3 class="text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">📝 Quiz</h3>
+                </div>
+
+                <div x-show="quizScore === null" class="space-y-6">
+                    <template x-for="(q, idx) in quizQuestions" :key="idx">
+                        <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                            <p class="font-semibold text-sm text-slate-800 dark:text-slate-200" x-text="(idx+1) + '. ' + q.q"></p>
+                            <div class="space-y-2">
+                                <template x-for="(opt, optIdx) in q.options" :key="optIdx">
+                                    <label class="flex items-start gap-3 p-2.5 rounded-xl cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-900 transition border border-transparent hover:border-slate-200 dark:hover:border-slate-800 min-h-[44px]">
+                                        <input type="radio" :name="'q'+idx" :value="optIdx" x-model="quizAnswers[idx]" class="mt-1 w-4 h-4 text-sky-500">
+                                        <span class="text-xs text-slate-700 dark:text-slate-300" x-text="opt"></span>
+                                    </label>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+
+                    <button @click="checkQuiz()" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3.5 rounded-xl transition min-h-[48px]">
+                        ✅ Verificar Respostas
+                    </button>
+                </div>
+
+                <div x-show="quizScore !== null" class="text-center py-8 space-y-4">
+                    <div class="text-6xl" x-text="quizScore >= 4 ? '🏆' : '📚'"></div>
+                    <h4 class="text-2xl font-bold text-slate-900 dark:text-white">Você acertou <span class="text-sky-600 dark:text-sky-400" x-text="quizScore"></span> de 5!</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300" x-text="quizScore >= 4 ? 'Parabéns! Você dominou os conceitos do foguete PET!' : 'Releia as seções acima e tente novamente. Você consegue!'"></p>
+                    <button @click="quizScore = null; quizAnswers = [null,null,null,null,null]" class="px-6 py-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-xl text-sm font-semibold transition min-h-[44px]">
+                        🔄 Tentar de Novo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flashcards -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-lg transition-colors">
+                <div>
+                    <span class="text-xs font-bold text-foguete-green uppercase tracking-wider">Revisão Rápida</span>
+                    <h3 class="text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">🃏 Flashcards</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Clique para virar o cartão e ver a resposta!</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Card 1 -->
+                    <div class="perspective-1000 h-32 w-full" x-data="{ flipped: false }">
+                        <div @click="flipped = !flipped" class="relative w-full h-full transform-style-3d cursor-pointer flip-card-inner rounded-2xl" :class="flipped ? 'rotate-y-180' : ''">
+                            <div class="absolute w-full h-full backface-hidden bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-center p-5 text-center font-bold text-sky-600 dark:text-sky-400 hover:border-sky-400 transition text-sm">
+                                Por que a reação "desacelera" com pressão alta?
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden bg-sky-950 border border-sky-800 text-sky-200 rounded-2xl rotate-y-180 flex items-center justify-center p-5 text-center text-xs leading-relaxed">
+                                Quando a pressão fica alta dentro da garrafa, fica mais difícil para a reação continuar produzindo gás. É como tentar soprar um balão que já está muito cheio — fica mais difícil!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="perspective-1000 h-32 w-full" x-data="{ flipped: false }">
+                        <div @click="flipped = !flipped" class="relative w-full h-full transform-style-3d cursor-pointer flip-card-inner rounded-2xl" :class="flipped ? 'rotate-y-180' : ''">
+                            <div class="absolute w-full h-full backface-hidden bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-center p-5 text-center font-bold text-foguete-green hover:border-emerald-400 transition text-sm">
+                                Por que colocar vinagre demais atrapalha?
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden bg-emerald-950 border border-emerald-800 text-emerald-200 rounded-2xl rotate-y-180 flex items-center justify-center p-5 text-center text-xs leading-relaxed">
+                                Dois problemas: (1) sobra pouco espaço para o gás se acumular, e (2) o líquido extra torna o foguete mais pesado. Pela 2ª Lei de Newton (F = m × a), mais massa = menos aceleração.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="perspective-1000 h-32 w-full" x-data="{ flipped: false }">
+                        <div @click="flipped = !flipped" class="relative w-full h-full transform-style-3d cursor-pointer flip-card-inner rounded-2xl" :class="flipped ? 'rotate-y-180' : ''">
+                            <div class="absolute w-full h-full backface-hidden bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-center p-5 text-center font-bold text-foguete-orange hover:border-orange-400 transition text-sm">
+                                42° ou 45°? Qual o ângulo ideal?
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden bg-amber-950 border border-amber-800 text-amber-200 rounded-2xl rotate-y-180 flex items-center justify-center p-5 text-center text-xs leading-relaxed">
+                                Sem ar, 45° daria o maior alcance. Mas o ar freia o foguete! Com resistência do ar, um ângulo um pouco menor (~42°) faz o foguete passar menos tempo voando devagar, indo mais longe.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-medium text-slate-700 dark:text-slate-300">🚀 FogueteLab — Simulador de Foguetes de Garrafa PET</p>
+            <p>Projeto educacional para Feira de Ciências • Ensino Médio</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

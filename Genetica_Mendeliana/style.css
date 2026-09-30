@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Bio-N-Class: Genética Mendeliana, Divisão Celular e Biotecnologia
+   style.css - Folha de Estilos Customizados e Ajustes de Design
+   ========================================================================== */
+
+/* 1. ANIMAÇÕES E TRANSFORMAÇÕES 3D (FLASHCARDS E INTERAÇÕES) */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* 2. ESTILIZAÇÃO SUAVE DA BARRA DE ROLAGEM */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #16a34a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #15803d;
+}
+
+/* 3. FLUIDEZ DO LAYOUT E PREVENÇÃO DE OVERFLOW HORIZONTAL (MOBILE-FIRST) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+p {
+  text-align: justify;
+}
+
+main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1152px) {
+  main {
+    max-width: 76rem;
+  }
+}
+
+main, section, div, article {
+  min-width: 0;
+}
+
+section, article {
+  max-width: 100%;
+}
+
+img, video, iframe, embed, object {
+  max-width: 100% !important;
+  height: auto;
+}
+
+canvas {
+  max-width: 100% !important;
+  height: auto;
+  display: block;
+}
+
+/* Scroll horizontal tátil suave para tabelas, fórmulas KaTeX e seletores em pills */
+table, .katex-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* 4. MEDIA QUERIES PARA CELULARES (max-width: 768px) */
+@media (max-width: 768px) {
+  button,
+  a.rounded-xl,
+  a.rounded-lg,
+  input[type="range"],
+  summary {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  input[type="range"] {
+    height: 10px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-top: -7px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  h1, h2, h3, h4, p, span, strong {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+}
+
+/* 5. MICRO-ANIMAÇÕES E EFEITOS BIOLÓGICOS */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.45);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Estilo para cartões de sementes e Punnett grid */
+.punnett-cell {
+  transition: all 0.2s ease-in-out;
+}
+
+.punnett-cell:hover {
+  transform: translateY(-2px);
+}
