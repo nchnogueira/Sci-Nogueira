@@ -44,7 +44,8 @@
 
       <!-- Identidade e Logo -->
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-bio-700/10 dark:bg-bio-400/10 flex items-center justify-center p-1.5 border border-bio-500/20 shadow-sm shrink-0">
+        <div
+          class="w-10 h-10 rounded-xl bg-bio-700/10 dark:bg-bio-400/10 flex items-center justify-center p-1.5 border border-bio-500/20 shadow-sm shrink-0">
           <img src="../Logo/BioNClass.svg" alt="Bio-N-Class Logo" class="w-full h-full object-contain" />
         </div>
         <div>
@@ -63,20 +64,25 @@
           <a href="#introducao"
             class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Introdução</a>
           <a href="#mendel"
-            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Mendel & Leis</a>
+            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Mendel
+            & Leis</a>
           <a href="#mendel-lab"
             class="px-2.5 py-1.5 rounded-lg text-bio-700 bg-bio-100/70 font-semibold hover:bg-bio-200/70 dark:text-bio-300 dark:bg-bio-900/50 transition flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-bio-500 animate-ping"></span>
             Simulador Mendel
           </a>
           <a href="#ciclo-celular"
-            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Mitose & Meiose</a>
+            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Mitose
+            & Meiose</a>
           <a href="#hereditariedade-humana"
-            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Genética Humana</a>
+            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Genética
+            Humana</a>
           <a href="#biotecnologia"
-            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">CRISPR & OGMs</a>
+            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">CRISPR
+            & OGMs</a>
           <a href="#fixacao"
-            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Quiz & Cards</a>
+            class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-bio-700 hover:bg-bio-50 dark:text-slate-300 dark:hover:text-bio-300 dark:hover:bg-slate-800 transition">Quiz
+            & Cards</a>
         </nav>
 
         <!-- Alternador Dark Mode -->
@@ -95,7 +101,8 @@
         </button>
 
         <!-- Botão Menu Mobile -->
-        <button @click="mobileNavOpen = !mobileNavOpen" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button @click="mobileNavOpen = !mobileNavOpen"
+          class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -104,51 +111,56 @@
     </div>
 
     <!-- Dropdown Mobile -->
-    <div x-show="mobileNavOpen" @click.away="mobileNavOpen = false" class="lg:hidden px-4 pt-2 pb-4 space-y-2 border-t border-bio-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg">
-      <a href="#introducao" @click="mobileNavOpen = false" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">1. Introdução & Cromossomos</a>
-      <a href="#mendel" @click="mobileNavOpen = false" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">2. Mendel & Leis da Herança</a>
-      <a href="#mendel-lab" @click="mobileNavOpen = false" class="block px-3 py-2 rounded-lg text-bio-700 dark:text-bio-300 font-semibold bg-bio-50 dark:bg-bio-950/50">🔬 Simulador de Mendel</a>
-      <a href="#ciclo-celular" @click="mobileNavOpen = false" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">3. Mitose & Meiose</a>
-      <a href="#hereditariedade-humana" @click="mobileNavOpen = false" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">4. Genética Humana</a>
-      <a href="#biotecnologia" @click="mobileNavOpen = false" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">5. CRISPR & Transgênicos</a>
-      <a href="#fixacao" @click="mobileNavOpen = false" class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">6. Quiz & Flashcards</a>
+    <div x-show="mobileNavOpen" @click.away="mobileNavOpen = false"
+      class="lg:hidden px-4 pt-2 pb-4 space-y-2 border-t border-bio-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-lg">
+      <a href="#introducao" @click="mobileNavOpen = false"
+        class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">1.
+        Introdução à Genética</a>
+      <a href="#mendel" @click="mobileNavOpen = false"
+        class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">2.
+        Mendel & Leis da Herança</a>
+      <a href="#mendel-lab" @click="mobileNavOpen = false"
+        class="block px-3 py-2 rounded-lg text-bio-700 dark:text-bio-300 font-semibold bg-bio-50 dark:bg-bio-950/50">🔬
+        Simulador de Mendel</a>
+      <a href="#ciclo-celular" @click="mobileNavOpen = false"
+        class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">3.
+        Mitose & Meiose</a>
+      <a href="#hereditariedade-humana" @click="mobileNavOpen = false"
+        class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">4.
+        Genética Humana</a>
+      <a href="#biotecnologia" @click="mobileNavOpen = false"
+        class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">5.
+        CRISPR & Transgênicos</a>
+      <a href="#fixacao" @click="mobileNavOpen = false"
+        class="block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-bio-50 dark:hover:bg-slate-800">6.
+        Quiz & Flashcards</a>
     </div>
   </header>
 
   <!-- ========================================================================== -->
   <!-- 2. HERO: TÍTULO, IDENTIDADE E METADADOS DA AULA                            -->
   <!-- ========================================================================== -->
-  <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-bio-100/60 via-fossil-50 to-transparent dark:from-bio-950/40 dark:via-slate-950 dark:to-transparent py-12 md:py-20 border-b border-bio-200/50 dark:border-slate-800/80">
+  <section id="hero"
+    class="relative overflow-hidden bg-gradient-to-b from-bio-100/60 via-fossil-50 to-transparent dark:from-bio-950/40 dark:via-slate-950 dark:to-transparent py-12 md:py-20 border-b border-bio-200/50 dark:border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      
-      <!-- Badges Curriculares e Competências BNCC -->
-      <div class="flex flex-wrap items-center gap-2 mb-4">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-bio-600 text-white shadow-sm">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-          Módulo de Genética
-        </span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-800">
-          BNCC: EF09CI08 • EF09CI09 • EF09CI10
-        </span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
-          ⏱️ Tempo estimado: 50 min
-        </span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-900 border border-purple-300 dark:bg-purple-950/70 dark:text-purple-200 dark:border-purple-800">
-          👨‍🏫 Prof. Doutor em Biologia
-        </span>
-      </div>
 
       <!-- Título Principal -->
-      <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-white tracking-tight leading-tight mb-6">
+      <h1
+        class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-white tracking-tight leading-tight mb-6">
         Genética Mendeliana, <br class="hidden sm:inline" />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-bio-600 via-emerald-500 to-teal-500 dark:from-bio-400 dark:via-emerald-300 dark:to-teal-300">
+        <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-bio-600 via-emerald-500 to-teal-500 dark:from-bio-400 dark:via-emerald-300 dark:to-teal-300">
           Divisão Celular e Biotecnologia
         </span>
       </h1>
 
       <!-- Resumo Pedagógico e Propósito da Aula -->
       <p class="max-w-4xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
-        Bem-vindo à sua primeira grande imersão no código da vida! Nesta aula digital interativa desenvolvida com rigor acadêmico para o 9º ano, vamos desvendar como as características dos pais chegam aos filhos. Investigaremos os experimentos clássicos de Gregor Mendel com as ervilhas, entenderemos o comportamento dos cromossomos na mitose e na meiose, exploraremos o cariótipo humano e as síndromes genéticas e discutiremos as fronteiras da biotecnologia moderna, como os alimentos transgênicos e a tesoura molecular do CRISPR.
+        Bem-vindo à sua primeira grande imersão no código da vida! Nesta aula digital interativa, vamos desvendar como
+        as características dos pais chegam aos filhos. Investigaremos os
+        experimentos clássicos de Gregor Mendel com as ervilhas, entenderemos o comportamento dos cromossomos na mitose
+        e na meiose, exploraremos o cariótipo humano e as síndromes genéticas e discutiremos as fronteiras da
+        biotecnologia moderna, como os alimentos transgênicos e a tesoura molecular do CRISPR.
       </p>
 
       <!-- Botões de Ação Rápida -->
@@ -156,11 +168,17 @@
         <a href="#introducao"
           class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold shadow-md shadow-bio-600/25 transition">
           Iniciar Estudo
-          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
         </a>
         <a href="#mendel-lab"
           class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-semibold shadow-sm transition">
-          <svg class="w-4 h-4 mr-2 text-bio-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          <svg class="w-4 h-4 mr-2 text-bio-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+            </path>
+          </svg>
           Laboratório Virtual de Mendel
         </a>
         <a href="#fixacao"
@@ -178,72 +196,323 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 flex-grow">
 
     <!-- ========================================================================== -->
-    <!-- MÓDULO 1: INTRODUÇÃO À GENÉTICA E CROMOSSOMOS SEXUAIS                      -->
+    <!-- MÓDULO 1: INTRODUÇÃO À GENÉTICA E À HEREDITARIEDADE                         -->
     <!-- ========================================================================== -->
     <section id="introducao" class="scroll-mt-20 space-y-8">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
         <span class="text-xs font-bold uppercase tracking-wider text-bio-600 dark:text-bio-400">Capítulo 01</span>
         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
-          O Que é Genética e a Determinação Cromossômica do Sexo
+          O Que é Genética: O Código da Hereditariedade e as Raízes da Vida
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        <div class="lg:col-span-2 space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
-          <p>
-            A <strong>Genética</strong> é a ciência biológica dedicada a compreender a <em>hereditariedade</em> (a transmissão de características biológicas de geração em geração) e a <em>variação</em> que torna cada ser vivo único. No núcleo das nossas células, essas informações estão codificadas em moléculas gigantescas de <strong>DNA (Ácido Desoxirribonucleico)</strong>, organizadas sob a forma de <strong>cromossomos</strong>.
-          </p>
-
-          <p>
-            Um <strong>gene</strong> é um segmento específico dessa fita de DNA que contém as instruções bioquímicas para produzir uma molécula funcional — geralmente uma proteína. Essas proteínas, por sua vez, atuarão na formação de tecidos, enzimas e pigmentos, definindo desde a cor dos nossos olhos e tipo sanguíneo até nossa suscetibilidade a certas enfermidades.
-          </p>
-
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-3">
-            <h3 class="font-display font-bold text-lg text-bio-800 dark:text-bio-300 flex items-center gap-2">
-              <svg class="w-5 h-5 text-bio-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-              A Determinação Sexual na Espécie Humana: O Sistema XX / XY
-            </h3>
-            <p>
-              Nas células do corpo humano existem <strong>46 cromossomos</strong> (23 pares). Desses, 22 pares são idênticos estruturalmente em ambos os sexos e são chamados de <strong>autossomos</strong>. O 23º par é formado pelos <strong>cromossomos sexuais</strong> (heterossomos):
-            </p>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm">
-              <li><strong>Indivíduos biologicamente femininos:</strong> possuem dois cromossomos sexuais homólogos idênticos: <strong>XX</strong>.</li>
-              <li><strong>Indivíduos biologicamente masculinos:</strong> possuem um cromossomo X e um cromossomo Y muito menor: <strong>XY</strong>.</li>
-            </ul>
-            <p class="text-sm">
-              Na formação dos óvulos (ovogênese), a mãe sempre doa um cromossomo <strong>X</strong>. Já na espermatogênese, o pai produz dois tipos de espermatozoides na proporção exata de 50% contendo o cromossomo <strong>X</strong> e 50% contendo o cromossomo <strong>Y</strong>. Portanto, do ponto de vista citogenético, <em>é o gameta paterno que define o sexo cromossômico do bebê no instante da fecundação</em>:
-            </p>
-            <div class="p-3 bg-bio-50 dark:bg-bio-950/40 rounded-xl text-center font-mono text-sm border border-bio-200 dark:border-bio-900/60">
-              $$\text{Óvulo } (X) + \text{Espermatozoide } (X) \rightarrow XX \quad (50\% \text{ Feminino})$$
-              $$\text{Óvulo } (X) + \text{Espermatozoide } (Y) \rightarrow XY \quad (50\% \text{ Masculino})$$
-            </div>
-          </div>
+      <!-- Provocação Inicial & Contexto Familiar -->
+      <div
+        class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-bio-500/10 via-emerald-500/5 to-teal-500/10 dark:from-bio-950/40 dark:via-slate-900 dark:to-teal-950/30 border border-bio-200/80 dark:border-bio-900/50 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 text-bio-700 dark:text-bio-400 font-semibold text-sm">
+          <span class="text-xl">🤔</span>
+          <span>Pense Rápido & Olhe ao Redor</span>
         </div>
-
-        <!-- Card Lateral com Informações Científicas -->
-        <div class="space-y-6">
-          <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-900 dark:to-indigo-950/40 border border-indigo-200 dark:border-indigo-900/50 shadow-sm">
-            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white mb-3">Destaque Molecular</span>
-            <h4 class="font-display font-bold text-lg text-indigo-950 dark:text-indigo-200 mb-2">O Gene SRY</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-              No braço curto do cromossomo Y localiza-se o gene <strong>SRY</strong> (<em>Sex-determining Region Y</em>). Ele atua como um interruptor mestre, ativando cascatas que orientam as gônadas embrionárias indiferenciadas a se desenvolverem como testículos, iniciando a síntese de testosterona. Na ausência do gene SRY, o trajeto natural segue para o desenvolvimento ovariano.
-            </p>
-            <div class="pt-3 border-t border-indigo-100 dark:border-indigo-900/40 text-xs text-indigo-800 dark:text-indigo-400 font-semibold flex items-center justify-between">
-              <span>Cromossomo Y: ~70 genes</span>
-              <span>Cromossomo X: ~1.000 genes</span>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-amber-50 dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 shadow-sm text-sm">
-            <h4 class="font-display font-bold text-amber-900 dark:text-amber-300 mb-1 flex items-center gap-1.5">
-              <span>💡</span> Você Sabia?
-            </h4>
-            <p class="text-slate-600 dark:text-slate-300">
-              Como as mulheres possuem dois cromossomos X ($XX$) e os homens apenas um ($XY$), um dos cromossomos X da mulher é condensado e inativado aleatoriamente em cada célula logo no início do desenvolvimento embrionário, formando o chamado <strong>corpúsculo de Barr</strong> (compensação de dose gênica).
-            </p>
-          </div>
-        </div>
+        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-snug">
+          Você já parou para observar como você se parece com algumas pessoas da sua família, mas com outras nem tanto?
+        </h3>
+        <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+          Por que você tem a cor dos olhos do seu pai, o formato do nariz da sua mãe, ou aquele sorriso e traço marcante
+          idênticos aos de um dos seus avós? Por que irmãos biológicos, filhos dos mesmos pais, podem ser tão diferentes
+          fisicamente entre si?
+          E quando o assunto é saúde? Provavelmente você já deve ter se deparado, ao estudar ou ouvir sobre algumas
+          doenças e condições clínicas, com o fato de que elas possuem <strong>hereditariedade</strong> — como a
+          predisposição ao diabetes, hipertensão, daltonismo, miopia ou hemofilia.
+        </p>
+        <p
+          class="pt-3 border-t border-bio-200/60 dark:border-bio-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-base sm:text-lg text-bio-900 dark:text-bio-200 font-medium leading-relaxed">
+          <span>✨ <strong>A Pergunta Central:</strong> Qual é a influência que o nosso organismo recebe dos nossos
+            pais?</span>
+          <span
+            class="text-xs bg-white/80 dark:bg-slate-900/80 px-3 py-1.5 rounded-full border border-bio-200 dark:border-bio-800 font-medium shrink-0 self-start sm:self-auto text-bio-800 dark:text-bio-300 shadow-sm">Herdado
+            via DNA</span>
+        </p>
       </div>
+
+      <!-- Desenvolvimento Textual: A Carga Genética e O que é Genética -->
+      <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+        <p>
+          Nossas características físicas (como altura, tipo sanguíneo e formato do rosto) e até mesmo certas
+          predisposições biológicas e comportamentais têm influência direta da nossa <strong>carga genética</strong>,
+          herdada dos nossos genitores por meio do <strong>DNA (Ácido Desoxirribonucleico)</strong>.
+        </p>
+
+        <p>
+          Portanto, neste primeiro capítulo, vamos aprender <em>o quanto herdamos dos nossos pais</em>, entender o que
+          somos sob o prisma da Biologia e descobrir como a história das nossas famílias está intimamente entrelaçada
+          à nossa <strong>herança genética</strong>.
+        </p>
+
+        <!-- Bloco Conceitual: O Que é Genética? -->
+        <div
+          class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-lg bg-bio-100 text-bio-700 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold">
+              🧬
+            </div>
+            <h3 class="font-display font-bold text-xl text-bio-900 dark:text-bio-200">
+              O Que é Genética?
+            </h3>
+          </div>
+
+          <p>
+            Para que possamos compreender as semelhanças e particularidades que herdamos dos nossos pais, precisamos
+            dominar o conceito essencial:
+          </p>
+
+          <blockquote
+            class="p-4 rounded-xl bg-bio-50 dark:bg-bio-950/40 border-l-4 border-bio-500 text-bio-950 dark:text-bio-200 text-base italic leading-relaxed">
+            "A <strong>Genética</strong> é a área da Biologia responsável pelo estudo da <strong>transmissão do
+              material genético</strong> (hereditariedade) e o <strong>modo de ação, expressão e regulação desses
+              genes</strong> ao longo das gerações."
+          </blockquote>
+
+          <p class="text-sm">
+            Em termos simples, ela estuda tanto o mecanismo pelo qual a vida passa suas instruções adiante quanto a
+            maravilhosa variabilidade que torna cada indivíduo absolutamente singular.
+          </p>
+
+          <!-- Três Pilares da Genética -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div
+              class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-bold text-bio-600 dark:text-bio-400 uppercase tracking-wider block mb-1">1.
+                DNA</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                A fita molecular em dupla hélice que atua como o manual completo de instruções químicas de cada célula
+                viva.
+              </p>
+            </div>
+
+            <div
+              class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-bold text-bio-600 dark:text-bio-400 uppercase tracking-wider block mb-1">2.
+                Gene</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Um segmento específico do DNA que guarda a "receita" biológica para produzir uma proteína funcional e
+                condicionar um traço.
+              </p>
+            </div>
+
+            <div
+              class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-bold text-bio-600 dark:text-bio-400 uppercase tracking-wider block mb-1">3.
+                Hereditariedade</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                O fluxo biológico pelo qual essas instruções genéticas viajam dos pais para os filhos através dos
+                gametas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card de Investigação Familiar (Integrado ao final do O Que É Genética) -->
+          <div class="pt-4 border-t border-bio-100 dark:border-slate-800 space-y-3">
+            <div class="flex items-center gap-2">
+              <span
+                class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300">
+                🔍 Laboratório em Casa
+              </span>
+              <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">
+                Sua Família é um Mapa Genético!
+              </h4>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Dê uma olhada no espelho e depois repare nos seus pais e irmãos. Você consegue identificar em quem você se
+              inspirou biologicamente nestes traços?
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700 dark:text-slate-300 pt-1">
+              <div
+                class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                <span
+                  class="w-5 h-5 rounded-full bg-bio-100 text-bio-700 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                <span><strong>Lobo da orelha:</strong> Solto ou preso à bochecha?</span>
+              </div>
+              <div
+                class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                <span
+                  class="w-5 h-5 rounded-full bg-bio-100 text-bio-700 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                <span><strong>Língua:</strong> Consegue enrolar em formato de "U"?</span>
+              </div>
+              <div
+                class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                <span
+                  class="w-5 h-5 rounded-full bg-bio-100 text-bio-700 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                <span><strong>Linha do cabelo:</strong> Reta ou com bico de viúva?</span>
+              </div>
+              <div
+                class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                <span
+                  class="w-5 h-5 rounded-full bg-bio-100 text-bio-700 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-[10px] shrink-0">✓</span>
+                <span><strong>Olhos e Cabelos:</strong> Cor dos olhos e textura capilar?</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 italic pt-1">
+              Todos esses traços cotidianos têm suas bases explicadas pelas Leis da Genética que vamos desvendar ao
+              longo desta aula!
+            </p>
+          </div>
+        </div>
+
+        <!-- Subtópico Histórico: Aristóteles vs. Ciência Moderna -->
+        <div class="space-y-4">
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
+            <span>🏛️</span> Do Mito à Ciência: O Fascínio Humano Através dos Séculos
+          </h3>
+
+          <p>
+            O interesse em como nossas características hereditárias são transmitidas aos descendentes não surgiu nos
+            laboratórios de hoje: ele intriga a humanidade há milênios.
+          </p>
+
+          <p>
+            Na <strong>Grécia Antiga</strong>, há mais de 2.300 anos, o filósofo <strong>Aristóteles (384–322
+              a.C.)</strong> já se questionava intensamente sobre o assunto. Sem acesso a microscópios ou conhecimento
+            celular, acreditava-se na época que certas características fundamentais — como o sexo da pessoa — eram
+            determinadas pela origem do líquido seminal do pai:
+          </p>
+
+          <!-- Card de Evolução Histórica (Aristóteles vs Biologia Moderna) -->
+          <div
+            class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-50/60 via-amber-50/20 to-indigo-50/40 dark:from-slate-900 dark:via-amber-950/20 dark:to-indigo-950/30 border border-amber-200/80 dark:border-amber-900/50 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2 text-base sm:text-lg">
+                <span>📜</span> <span>A Hipótese de Aristóteles vs. A Biologia Moderna</span>
+              </div>
+              <span
+                class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">
+                História da Ciência
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div
+                class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-800/80 border border-amber-200/60 dark:border-amber-900/40 space-y-1.5 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <strong class="text-amber-800 dark:text-amber-400 font-bold">Grécia Antiga (Aristóteles)</strong>
+                  <span class="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-500">Há 2.300 anos</span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed italic">
+                  Acreditava-se que o sexo biológico do bebê dependia exclusivamente da origem do líquido seminal: se
+                  produzido no <strong>testículo direito</strong>, gerava filhos do <strong>sexo masculino</strong>; se
+                  produzido no <strong>testículo esquerdo</strong>, gerava o <strong>sexo feminino</strong>.
+                </p>
+              </div>
+
+              <div
+                class="p-3.5 rounded-xl bg-white/90 dark:bg-slate-800/80 border border-indigo-200/60 dark:border-indigo-900/40 space-y-1.5 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <strong class="text-indigo-800 dark:text-indigo-400 font-bold">Biologia Moderna</strong>
+                  <span class="text-[10px] uppercase font-bold text-indigo-600 dark:text-indigo-400">Ciência
+                    Atual</span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                  Hoje sabemos que o sexo biológico é de fato determinado pelo pai, mas por um mecanismo molecular:
+                  depende se o <strong>espermatozoide</strong> vencedor carrega um cromossomo <strong>X</strong> (gera
+                  feminino XX) ou um <strong>Y</strong> (gera masculino XY).
+                </p>
+              </div>
+            </div>
+
+            <span
+              class="text-xs text-slate-500 dark:text-slate-400 italic block border-t border-amber-200/50 dark:border-amber-900/40 pt-2.5">
+              * Aprofundaremos os conceitos de cromossomos sexuais, cariótipos e a ação do gene <strong>SRY</strong> no
+              <strong>Capítulo 07</strong>.
+            </span>
+          </div>
+
+          <p>
+            Atualmente, a ciência demonstrou que essa hipótese não é a realidade. O sexo biológico de uma pessoa é
+            determinado geneticamente pelos <strong>cromossomos sexuais</strong>:
+          </p>
+
+          <!-- Introdução Breve aos Cromossomos Sexuais -->
+          <div
+            class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h4 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🧬</span> O Sexo Cromossômico na Espécie Humana (O 23º Par)
+            </h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              O corpo humano possui 23 pares de cromossomos. O <strong>23º par</strong> é constituído pelos
+              cromossomos sexuais chamados de <strong>X</strong> e <strong>Y</strong>:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div
+                class="p-3 rounded-xl bg-pink-50 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-900/50 flex flex-col items-center text-center">
+                <svg viewBox="0 0 100 100" class="w-16 h-16 mb-2">
+                  <!-- Membrana Plasmática -->
+                  <circle cx="50" cy="50" r="46" fill="none" class="stroke-pink-300 dark:stroke-pink-700/50"
+                    stroke-width="2" stroke-dasharray="4 2" />
+                  <!-- Citoplasma -->
+                  <circle cx="50" cy="50" r="44" class="fill-pink-100 dark:fill-pink-900/20" />
+                  <!-- Núcleo -->
+                  <circle cx="50" cy="50" r="26"
+                    class="fill-pink-200 dark:fill-pink-800/40 stroke-pink-300 dark:stroke-pink-700"
+                    stroke-width="1.5" />
+                  <!-- Cromossomo X 1 (Fita simples) -->
+                  <path d="M 38 35 Q 46 45 40 50 T 42 65" fill="none" class="stroke-pink-600 dark:stroke-pink-400"
+                    stroke-width="3.5" stroke-linecap="round" />
+                  <!-- Cromossomo X 2 (Fita simples) -->
+                  <path d="M 62 35 Q 54 45 60 50 T 58 65" fill="none" class="stroke-pink-600 dark:stroke-pink-400"
+                    stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <span class="font-bold text-pink-700 dark:text-pink-300 block mb-0.5">Par XX</span>
+                  <span class="text-xs text-slate-600 dark:text-slate-300">Determina o sexo biológico
+                    <strong>feminino</strong>.</span>
+                </div>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 flex flex-col items-center text-center">
+                <svg viewBox="0 0 100 100" class="w-16 h-16 mb-2">
+                  <!-- Membrana Plasmática -->sss
+                  <circle cx="50" cy="50" r="46" fill="none" class="stroke-blue-300 dark:stroke-blue-700/50"
+                    stroke-width="2" stroke-dasharray="4 2" />
+                  <!-- Citoplasma -->
+                  <circle cx="50" cy="50" r="44" class="fill-blue-100 dark:fill-blue-900/20" />
+                  <!-- Núcleo -->
+                  <circle cx="50" cy="50" r="26"
+                    class="fill-blue-200 dark:fill-blue-800/40 stroke-blue-300 dark:stroke-blue-700"
+                    stroke-width="1.5" />
+                  <!-- Cromossomo X (Fita simples) -->
+                  <path d="M 40 35 Q 48 45 42 50 T 44 65" fill="none" class="stroke-blue-600 dark:stroke-blue-400"
+                    stroke-width="3.5" stroke-linecap="round" />
+                  <!-- Cromossomo Y (Fita simples e muito menor) -->
+                  <path d="M 60 50 Q 54 54 58 62" fill="none" class="stroke-blue-600 dark:stroke-blue-400"
+                    stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <span class="font-bold text-blue-700 dark:text-blue-300 block mb-0.5">Par XY</span>
+                  <span class="text-xs text-slate-600 dark:text-slate-300">Determina o sexo biológico
+                    <strong>masculino</strong>.</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 italic pt-1">
+              Como a mãe sempre doa um cromossomo X no óvulo, é o espermatozoide do pai (que pode carregar um X ou um
+              Y na proporção de 50%) que define o sexo cromossômico do bebê no instante da fecundação.
+            </p>
+          </div>
+
+          <!-- Aviso Pedagógico: Próximos Capítulos -->
+          <div
+            class="p-4 rounded-xl bg-bio-50 dark:bg-bio-950/30 border border-bio-200 dark:border-bio-900/50 flex items-center justify-between text-xs sm:text-sm text-bio-900 dark:text-bio-300">
+            <span class="flex items-center gap-2">
+              <span>🌱</span>
+              <span><strong>Próximo Passo:</strong> Como os genes se comportam nos cruzamentos? Vamos descobrir agora
+                com <strong>Gregor Mendel</strong>!</span>
+            </span>
+            <a href="#mendel"
+              class="hidden sm:inline-flex items-center font-bold text-bio-700 dark:text-bio-400 hover:underline shrink-0 ml-2">
+              Ir para Mendel ➔
+            </a>
+          </div>
+        </div>
     </section>
 
     <!-- ========================================================================== -->
@@ -259,47 +528,67 @@
 
       <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
         <p>
-          No século XIX, a crença dominante era a teoria da <em>"herança por mistura de fluidos"</em> (blending inheritance): acreditava-se que os traços dos genitores se misturavam de forma irreversível nos filhos, assim como tintas amarela e azul misturadas formam tinta verde. Segundo essa ideia errônea, as características originais jamais poderiam reaparecer puras nas gerações seguintes.
+          No século XIX, a crença dominante era a teoria da <em>"herança por mistura de fluidos"</em> (blending
+          inheritance): acreditava-se que os traços dos genitores se misturavam de forma irreversível nos filhos, assim
+          como tintas amarela e azul misturadas formam tinta verde. Segundo essa ideia errônea, as características
+          originais jamais poderiam reaparecer puras nas gerações seguintes.
         </p>
 
         <p>
-          Foi nesse cenário que o monge agostiniano austríaco <strong>Gregor Johann Mendel (1822–1884)</strong>, no jardim do Mosteiro de São Tomás em Brno (atual Chéquia), revolucionou a ciência biológica. Entre 1856 e 1863, Mendel realizou experimentos meticulosos de cruzamento artificial com cerca de <strong>29.000 plantas de ervilha-de-cheiro (<em>Pisum sativum</em>)</strong>. Mendel publicou suas descobertas em 1866, demonstrando matematicamente que a herança é transmitida por partículas discretas — que ele chamou de <strong>fatores</strong> (hoje conhecidos como genes) — que não se misturam e mantêm sua integridade física de uma geração para outra.
+          Foi nesse cenário que o monge agostiniano austríaco <strong>Gregor Johann Mendel (1822–1884)</strong>, no
+          jardim do Mosteiro de São Tomás em Brno (atual Chéquia), revolucionou a ciência biológica. Entre 1856 e 1863,
+          Mendel realizou experimentos meticulosos de cruzamento artificial com cerca de <strong>29.000 plantas de
+            ervilha-de-cheiro (<em>Pisum sativum</em>)</strong>. Mendel publicou suas descobertas em 1866, demonstrando
+          matematicamente que a herança é transmitida por partículas discretas — que ele chamou de
+          <strong>fatores</strong> (hoje conhecidos como genes) — que não se misturam e mantêm sua integridade física de
+          uma geração para outra.
         </p>
 
         <!-- Grade de Vantagens da Pisum Sativum -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-lg mb-3">1</div>
+            <div
+              class="w-10 h-10 rounded-xl bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-lg mb-3">
+              1</div>
             <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1">Autofecundação Protegida</h4>
             <p class="text-sm text-slate-600 dark:text-slate-400">
-              As pétalas da flor da ervilha formam uma quilha fechada que impede a entrada de pólen estranho trazido pelo vento ou insetos, garantindo linhagens naturalmente puras.
+              As pétalas da flor da ervilha formam uma quilha fechada que impede a entrada de pólen estranho trazido
+              pelo vento ou insetos, garantindo linhagens naturalmente puras.
             </p>
           </div>
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-lg mb-3">2</div>
+            <div
+              class="w-10 h-10 rounded-xl bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-lg mb-3">
+              2</div>
             <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1">Controle de Polinização</h4>
             <p class="text-sm text-slate-600 dark:text-slate-400">
-              Mendel cortava as anteras produtoras de pólen (emasculação) das flores jovens e transferia manualmente com um pincel o pólen da planta desejada, protegendo a flor com saquinhos.
+              Mendel cortava as anteras produtoras de pólen (emasculação) das flores jovens e transferia manualmente com
+              um pincel o pólen da planta desejada, protegendo a flor com saquinhos.
             </p>
           </div>
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-lg mb-3">3</div>
+            <div
+              class="w-10 h-10 rounded-xl bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center font-bold text-lg mb-3">
+              3</div>
             <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1">Caracteres Binários Nítidos</h4>
             <p class="text-sm text-slate-600 dark:text-slate-400">
-              Em vez de medir traços contínuos e difíceis, Mendel escolheu 7 características qualitativas com pares de estados contrastantes e sem intermediários ambíguos.
+              Em vez de medir traços contínuos e difíceis, Mendel escolheu 7 características qualitativas com pares de
+              estados contrastantes e sem intermediários ambíguos.
             </p>
           </div>
         </div>
 
         <!-- Tabela dos 7 Caracteres de Mendel -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-3 flex items-center gap-2">
             <span>🌱</span> Os 7 Caracteres Dicotômicos Estudados por Mendel em Pisum sativum
           </h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="border-b border-bio-200 dark:border-slate-800 text-bio-900 dark:text-bio-300 font-semibold bg-bio-50/50 dark:bg-bio-950/30">
+                <tr
+                  class="border-b border-bio-200 dark:border-slate-800 text-bio-900 dark:text-bio-300 font-semibold bg-bio-50/50 dark:bg-bio-950/30">
                   <th class="p-3">Caráter Estudado</th>
                   <th class="p-3">Fenótipo Dominante</th>
                   <th class="p-3">Fenótipo Recessivo</th>
@@ -309,20 +598,32 @@
               <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                 <tr>
                   <td class="p-3 font-medium">Forma da Semente</td>
-                  <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 font-semibold">Lisa</span></td>
-                  <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">Rugosa</span></td>
+                  <td class="p-3"><span
+                      class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 font-semibold">Lisa</span>
+                  </td>
+                  <td class="p-3"><span
+                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">Rugosa</span>
+                  </td>
                   <td class="p-3 font-mono">5.474 lisas : 1.850 rugosas (2,96 : 1)</td>
                 </tr>
                 <tr>
                   <td class="p-3 font-medium">Cor dos Cotilédones (Semente)</td>
-                  <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 font-semibold">Amarela</span></td>
-                  <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-lime-100 text-lime-900 dark:bg-lime-950 dark:text-lime-200">Verde</span></td>
+                  <td class="p-3"><span
+                      class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 font-semibold">Amarela</span>
+                  </td>
+                  <td class="p-3"><span
+                      class="px-2.5 py-1 rounded-md bg-lime-100 text-lime-900 dark:bg-lime-950 dark:text-lime-200">Verde</span>
+                  </td>
                   <td class="p-3 font-mono">6.022 amarelas : 2.001 verdes (3,01 : 1)</td>
                 </tr>
                 <tr>
                   <td class="p-3 font-medium">Cor da Casca da Flor</td>
-                  <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-200 font-semibold">Púrpura</span></td>
-                  <td class="p-3"><span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">Branca</span></td>
+                  <td class="p-3"><span
+                      class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-200 font-semibold">Púrpura</span>
+                  </td>
+                  <td class="p-3"><span
+                      class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">Branca</span>
+                  </td>
                   <td class="p-3 font-mono">705 púrpuras : 224 brancas (3,15 : 1)</td>
                 </tr>
                 <tr>
@@ -353,7 +654,9 @@
             </table>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 italic">
-            * Dados empíricos compilados e publicados no artigo original de Gregor Mendel: <em>"Versuche über Pflanzen-Hybriden"</em> (1866). Note a assombrosa proximidade matemática com a proporção estatística ideal de 3:1!
+            * Dados empíricos compilados e publicados no artigo original de Gregor Mendel: <em>"Versuche über
+              Pflanzen-Hybriden"</em> (1866). Note a assombrosa proximidade matemática com a proporção estatística ideal
+            de 3:1!
           </p>
         </div>
 
@@ -361,20 +664,29 @@
         <div class="p-6 rounded-2xl bg-gradient-to-r from-bio-900 to-slate-900 text-white shadow-xl space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-red-600/90 flex items-center justify-center text-white shrink-0">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+              </svg>
             </div>
             <div>
-              <h3 class="font-display font-bold text-lg text-white">Documentário Didático: A Fascinante História de Mendel</h3>
-              <p class="text-xs text-bio-200">Acompanhe a reconstituição histórica dos experimentos de Brno e o longo caminho até o reconhecimento da genética.</p>
+              <h3 class="font-display font-bold text-lg text-white">Documentário Didático: A Fascinante História de
+                Mendel</h3>
+              <p class="text-xs text-bio-200">Acompanhe a reconstituição histórica dos experimentos de Brno e o longo
+                caminho até o reconhecimento da genética.</p>
             </div>
           </div>
-          
+
           <div class="aspect-video w-full rounded-xl overflow-hidden bg-black/60 shadow-inner border border-white/10">
             <!-- Embed responsivo do YouTube -->
-            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/Mehz7tCxjSE" title="A História de Gregor Mendel e as Leis da Genética" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/Mehz7tCxjSE"
+              title="A História de Gregor Mendel e as Leis da Genética" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
           </div>
           <p class="text-xs text-bio-300 text-center">
-            Vídeo de suporte pedagógico. Caso prefira assistir em tela cheia, utilize o botão de expansão do próprio reprodutor.
+            Vídeo de suporte pedagógico. Caso prefira assistir em tela cheia, utilize o botão de expansão do próprio
+            reprodutor.
           </p>
         </div>
 
@@ -394,44 +706,62 @@
 
       <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
         <p>
-          Para testar sua hipótese, Mendel realizou um cruzamento entre duas linhagens puras que diferiam em apenas uma característica (cruzamento monohíbrido), por exemplo: <strong>plantas de flores púrpuras puras</strong> cruzadas com <strong>plantas de flores brancas puras</strong>.
+          Para testar sua hipótese, Mendel realizou um cruzamento entre duas linhagens puras que diferiam em apenas uma
+          característica (cruzamento monohíbrido), por exemplo: <strong>plantas de flores púrpuras puras</strong>
+          cruzadas com <strong>plantas de flores brancas puras</strong>.
         </p>
 
         <!-- Etapas do Experimento Monohíbrido -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
-            <span class="px-2 py-0.5 rounded text-xs font-bold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">Geração P (Parental)</span>
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <span
+              class="px-2 py-0.5 rounded text-xs font-bold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">Geração
+              P (Parental)</span>
             <h4 class="font-display font-bold text-slate-900 dark:text-white">Linhagens Puras Homozigotas</h4>
             <p class="text-sm text-slate-600 dark:text-slate-400">
-              Cruza-se uma planta homozigota de flor púrpura ($AA$) com uma homozigota de flor branca ($aa$). Ambas produziram plantas idênticas a si mesmas por gerações.
+              Cruza-se uma planta homozigota de flor púrpura ($AA$) com uma homozigota de flor branca ($aa$). Ambas
+              produziram plantas idênticas a si mesmas por gerações.
             </p>
           </div>
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-bio-300 dark:border-bio-800 shadow-sm space-y-2">
-            <span class="px-2 py-0.5 rounded text-xs font-bold bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300">Geração F1 (1ª Filial)</span>
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-bio-300 dark:border-bio-800 shadow-sm space-y-2">
+            <span
+              class="px-2 py-0.5 rounded text-xs font-bold bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300">Geração
+              F1 (1ª Filial)</span>
             <h4 class="font-display font-bold text-slate-900 dark:text-white">Uniformidade dos Híbridos</h4>
             <p class="text-sm text-slate-600 dark:text-slate-400">
-              <strong>100% das plantas filhas têm flores púrpuras!</strong> A cor branca desapareceu completamente na F1. Mendel chamou o caráter púrpura de <em>dominante</em> e o branco de <em>recessivo</em>.
+              <strong>100% das plantas filhas têm flores púrpuras!</strong> A cor branca desapareceu completamente na
+              F1. Mendel chamou o caráter púrpura de <em>dominante</em> e o branco de <em>recessivo</em>.
             </p>
           </div>
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 shadow-sm space-y-2">
-            <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Geração F2 (2ª Filial)</span>
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 shadow-sm space-y-2">
+            <span
+              class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Geração
+              F2 (2ª Filial)</span>
             <h4 class="font-display font-bold text-slate-900 dark:text-white">O Ressurgimento na Proporção 3:1</h4>
             <p class="text-sm text-slate-600 dark:text-slate-400">
-              Ao permitir a autofecundação das plantas de F1 ($Aa \times Aa$), a cor branca reapareceu intacta na F2, exatamente na proporção de <strong>3 púrpuras para 1 branca (75% vs 25%)</strong>.
+              Ao permitir a autofecundação das plantas de F1 ($Aa \times Aa$), a cor branca reapareceu intacta na F2,
+              exatamente na proporção de <strong>3 púrpuras para 1 branca (75% vs 25%)</strong>.
             </p>
           </div>
         </div>
 
         <!-- Enunciado Formal da 1ª Lei -->
-        <div class="p-6 rounded-2xl bg-gradient-to-r from-bio-50 via-emerald-50 to-teal-50 dark:from-bio-950/40 dark:via-emerald-950/30 dark:to-slate-900 border border-bio-300 dark:border-bio-800 shadow-sm space-y-3">
+        <div
+          class="p-6 rounded-2xl bg-gradient-to-r from-bio-50 via-emerald-50 to-teal-50 dark:from-bio-950/40 dark:via-emerald-950/30 dark:to-slate-900 border border-bio-300 dark:border-bio-800 shadow-sm space-y-3">
           <div class="flex items-center gap-2 text-bio-800 dark:text-bio-300 font-bold text-lg">
             <span>📜</span> Enunciado Formal da 1ª Lei de Mendel (Lei da Segregação)
           </div>
           <blockquote class="italic text-slate-800 dark:text-slate-200 border-l-4 border-bio-600 pl-4 py-1">
-            "Cada característica biológica é determinada por um par de fatores (genes) herdados dos pais. Durante a formação dos gametas (gametogênese/meiose), esses fatores se separam (segregam), de modo que cada gameta recebe apenas um fator de cada par."
+            "Cada característica biológica é determinada por um par de fatores (genes) herdados dos pais. Durante a
+            formação dos gametas (gametogênese/meiose), esses fatores se separam (segregam), de modo que cada gameta
+            recebe apenas um fator de cada par."
           </blockquote>
           <p class="text-sm text-slate-600 dark:text-slate-300">
-            Na fecundação, com o encontro aleatório do óvulo e do espermatozoide/pólen, os fatores voltam a formar pares na célula-ovo (zigoto diploide).
+            Na fecundação, com o encontro aleatório do óvulo e do espermatozoide/pólen, os fatores voltam a formar pares
+            na célula-ovo (zigoto diploide).
           </p>
         </div>
 
@@ -441,43 +771,54 @@
         </h3>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div
+            class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <h5 class="font-display font-bold text-bio-700 dark:text-bio-400 mb-1">Gene e Lócus</h5>
             <p class="text-xs text-slate-600 dark:text-slate-300">
               <strong>Gene:</strong> Unidade de informação biológica codificada em DNA. <br>
               <strong>Lócus:</strong> O local físico exato que o gene ocupa no cromossomo.
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div
+            class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <h5 class="font-display font-bold text-bio-700 dark:text-bio-400 mb-1">Alelos</h5>
             <p class="text-xs text-slate-600 dark:text-slate-300">
-              Versões variantes de um mesmo gene que ocupam o mesmo lócus em cromossomos homólogos. Ex: alelo $A$ (púrpura) e alelo $a$ (branco).
+              Versões variantes de um mesmo gene que ocupam o mesmo lócus em cromossomos homólogos. Ex: alelo $A$
+              (púrpura) e alelo $a$ (branco).
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div
+            class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <h5 class="font-display font-bold text-bio-700 dark:text-bio-400 mb-1">Homozigoto vs Heterozigoto</h5>
             <p class="text-xs text-slate-600 dark:text-slate-300">
               <strong>Homozigoto (Puro):</strong> Possui alelos idênticos ($AA$ ou $aa$). <br>
               <strong>Heterozigoto (Híbrido):</strong> Possui alelos distintos ($Aa$).
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div
+            class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <h5 class="font-display font-bold text-bio-700 dark:text-bio-400 mb-1">Genótipo vs Fenótipo</h5>
             <p class="text-xs text-slate-600 dark:text-slate-300">
               <strong>Genótipo:</strong> A constituição genética do organismo (as letras $AA, Aa, aa$). <br>
-              <strong>Fenótipo:</strong> As características manifestadas e observáveis ($\text{Fenótipo} = \text{Genótipo} + \text{Ambiente}$).
+              <strong>Fenótipo:</strong> As características manifestadas e observáveis ($\text{Fenótipo} =
+              \text{Genótipo} + \text{Ambiente}$).
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div
+            class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
             <h5 class="font-display font-bold text-bio-700 dark:text-bio-400 mb-1">Dominância e Recessividade</h5>
             <p class="text-xs text-slate-600 dark:text-slate-300">
-              O alelo dominante ($A$) se expressa tanto em homozigose ($AA$) quanto em heterozigose ($Aa$). O recessivo ($a$) só se expressa fenotipicamente quando em dose dupla homozigota ($aa$).
+              O alelo dominante ($A$) se expressa tanto em homozigose ($AA$) quanto em heterozigose ($Aa$). O recessivo
+              ($a$) só se expressa fenotipicamente quando em dose dupla homozigota ($aa$).
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h5 class="font-display font-bold text-bio-700 dark:text-bio-400 mb-1">Cruzamento-Teste (Retrocruzamento)</h5>
+          <div
+            class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h5 class="font-display font-bold text-bio-700 dark:text-bio-400 mb-1">Cruzamento-Teste (Retrocruzamento)
+            </h5>
             <p class="text-xs text-slate-600 dark:text-slate-300">
-              Cruzar um indivíduo com fenótipo dominante ($A\_$) com um homozigoto recessivo ($aa$). Se nascer algum descendente recessivo, sabe-se com certeza que o genitor era heterozigoto ($Aa$).
+              Cruzar um indivíduo com fenótipo dominante ($A\_$) com um homozigoto recessivo ($aa$). Se nascer algum
+              descendente recessivo, sabe-se com certeza que o genitor era heterozigoto ($Aa$).
             </p>
           </div>
         </div>
@@ -498,29 +839,37 @@
 
       <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
         <p>
-          Depois de compreender o comportamento de um par de alelos isoladamente, Mendel deu um passo audacioso: passou a analisar <strong>dois pares de características diferentes ao mesmo tempo (cruzamento dihíbrido)</strong>.
-        </p>
-        
-        <p>
-          Ele cruzou plantas puras produtoras de sementes <strong>amarelas e lisas</strong> ($VVRR$) com plantas produtoras de sementes <strong>verdes e rugosas</strong> ($vvrr$). Na geração F1, todos os descendentes foram dihíbridos de sementes amarelas e lisas ($VvRr$).
+          Depois de compreender o comportamento de um par de alelos isoladamente, Mendel deu um passo audacioso: passou
+          a analisar <strong>dois pares de características diferentes ao mesmo tempo (cruzamento dihíbrido)</strong>.
         </p>
 
         <p>
-          Ao permitir a autofecundação dos dihíbridos de F1 ($VvRr \times VvRr$), cada indivíduo gerou 4 tipos diferentes de gametas com igual probabilidade (25% cada): $VR$, $Vr$, $vR$ e $vr$. A fecundação aleatória desses gametas em um quadro de 16 combinações gerou a célebre proporção:
+          Ele cruzou plantas puras produtoras de sementes <strong>amarelas e lisas</strong> ($VVRR$) com plantas
+          produtoras de sementes <strong>verdes e rugosas</strong> ($vvrr$). Na geração F1, todos os descendentes foram
+          dihíbridos de sementes amarelas e lisas ($VvRr$).
+        </p>
+
+        <p>
+          Ao permitir a autofecundação dos dihíbridos de F1 ($VvRr \times VvRr$), cada indivíduo gerou 4 tipos
+          diferentes de gametas com igual probabilidade (25% cada): $VR$, $Vr$, $vR$ e $vr$. A fecundação aleatória
+          desses gametas em um quadro de 16 combinações gerou a célebre proporção:
         </p>
 
         <!-- Proporção 9:3:3:1 em Destaque -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-4">
           <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white text-center">
             A Proporção Clássica 9:3:3:1 na Geração F2 do Dihibridismo
           </h4>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            <div class="p-4 rounded-xl bg-amber-100/80 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800">
+            <div
+              class="p-4 rounded-xl bg-amber-100/80 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800">
               <span class="font-display font-extrabold text-2xl text-amber-900 dark:text-amber-200">9 / 16</span>
               <p class="text-xs font-semibold text-amber-800 dark:text-amber-300 mt-1">Amarelas e Lisas</p>
               <p class="text-[10px] text-amber-700 dark:text-amber-400 mt-0.5">(Dois traços dominantes: $V\_R\_$)</p>
             </div>
-            <div class="p-4 rounded-xl bg-yellow-100/80 dark:bg-yellow-950/50 border border-yellow-300 dark:border-yellow-800">
+            <div
+              class="p-4 rounded-xl bg-yellow-100/80 dark:bg-yellow-950/50 border border-yellow-300 dark:border-yellow-800">
               <span class="font-display font-extrabold text-2xl text-yellow-900 dark:text-yellow-200">3 / 16</span>
               <p class="text-xs font-semibold text-yellow-800 dark:text-yellow-300 mt-1">Amarelas e Rugosas</p>
               <p class="text-[10px] text-yellow-700 dark:text-yellow-400 mt-0.5">(Dominante e Recessivo: $V\_rr$)</p>
@@ -530,7 +879,8 @@
               <p class="text-xs font-semibold text-lime-800 dark:text-lime-300 mt-1">Verdes e Lisas</p>
               <p class="text-[10px] text-lime-700 dark:text-lime-400 mt-0.5">(Recessivo e Dominante: $vvR\_$)</p>
             </div>
-            <div class="p-4 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800">
+            <div
+              class="p-4 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800">
               <span class="font-display font-extrabold text-2xl text-emerald-900 dark:text-emerald-200">1 / 16</span>
               <p class="text-xs font-semibold text-emerald-800 dark:text-emerald-300 mt-1">Verdes e Rugosas</p>
               <p class="text-[10px] text-emerald-700 dark:text-emerald-400 mt-0.5">(Dois traços recessivos: $vvrr$)</p>
@@ -539,20 +889,30 @@
         </div>
 
         <!-- Enunciado e Explicação Citológica da 2ª Lei -->
-        <div class="p-6 rounded-2xl bg-gradient-to-r from-bio-50 via-emerald-50 to-teal-50 dark:from-bio-950/40 dark:via-emerald-950/30 dark:to-slate-900 border border-bio-300 dark:border-bio-800 shadow-sm space-y-3">
+        <div
+          class="p-6 rounded-2xl bg-gradient-to-r from-bio-50 via-emerald-50 to-teal-50 dark:from-bio-950/40 dark:via-emerald-950/30 dark:to-slate-900 border border-bio-300 dark:border-bio-800 shadow-sm space-y-3">
           <div class="flex items-center gap-2 text-bio-800 dark:text-bio-300 font-bold text-lg">
             <span>📜</span> Enunciado Formal da 2ª Lei de Mendel (Segregação Independente)
           </div>
           <blockquote class="italic text-slate-800 dark:text-slate-200 border-l-4 border-bio-600 pl-4 py-1">
-            "Os fatores (alelos) que determinam duas ou mais características diferentes distribuem-se (segregam-se) de forma inteiramente independente para os gametas, combinando-se ao acaso."
+            "Os fatores (alelos) que determinam duas ou mais características diferentes distribuem-se (segregam-se) de
+            forma inteiramente independente para os gametas, combinando-se ao acaso."
           </blockquote>
           <p class="text-sm text-slate-600 dark:text-slate-300">
-            <strong>Atenção biológica moderna:</strong> A 2ª Lei de Mendel é rigorosamente válida quando os genes estudados localizam-se em <em>cromossomos homólogos diferentes</em>. Quando dois genes estão muito próximos no mesmo cromossomo, eles tendem a ser herdados juntos — um fenômeno chamado de <strong>ligação gênica ou linkage</strong>, descoberto mais tarde por Thomas Hunt Morgan em 1915!
+            <strong>Atenção biológica moderna:</strong> A 2ª Lei de Mendel é rigorosamente válida quando os genes
+            estudados localizam-se em <em>cromossomos homólogos diferentes</em>. Quando dois genes estão muito próximos
+            no mesmo cromossomo, eles tendem a ser herdados juntos — um fenômeno chamado de <strong>ligação gênica ou
+              linkage</strong>, descoberto mais tarde por Thomas Hunt Morgan em 1915!
           </p>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
-          <strong>Potência Combinatória da Espécie Humana:</strong> Como temos $n = 23$ pares de cromossomos homólogos, a distribuição independente na formação dos nossos espermatozoides e óvulos permite gerar $2^{23} = \mathbf{8.388.608}$ combinações cromossômicas distintas por indivíduo, mesmo antes de computar o crossing-over! Na fecundação, $2^{23} \times 2^{23} \approx 70 \text{ trilhões}$ de combinações genéticas potenciais tornam cada ser humano biologicamente irrepetível.
+        <div
+          class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+          <strong>Potência Combinatória da Espécie Humana:</strong> Como temos $n = 23$ pares de cromossomos homólogos,
+          a distribuição independente na formação dos nossos espermatozoides e óvulos permite gerar $2^{23} =
+          \mathbf{8.388.608}$ combinações cromossômicas distintas por indivíduo, mesmo antes de computar o
+          crossing-over! Na fecundação, $2^{23} \times 2^{23} \approx 70 \text{ trilhões}$ de combinações genéticas
+          potenciais tornam cada ser humano biologicamente irrepetível.
         </div>
 
       </div>
@@ -564,17 +924,20 @@
     <section id="mendel-lab" class="scroll-mt-20 space-y-6" x-data="mendelSimulator()">
       <div class="border-b border-bio-200 dark:border-slate-800 pb-4 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-bio-600 dark:text-bio-400">Laboratório Virtual 01</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-bio-600 dark:text-bio-400">Laboratório Virtual
+            01</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
             Simulador de Cruzamentos Genéticos de Mendel
           </h2>
           <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Escolha os genitores, observe a construção do Quadro de Punnett em tempo real e teste a Lei dos Grandes Números.
+            Escolha os genitores, observe a construção do Quadro de Punnett em tempo real e teste a Lei dos Grandes
+            Números.
           </p>
         </div>
 
         <!-- Seletor Monohibridismo / Dihibridismo -->
-        <div class="flex items-center p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+        <div
+          class="flex items-center p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
           <button @click="mode = 'mono'"
             :class="mode === 'mono' ? 'bg-white dark:bg-bio-700 text-bio-900 dark:text-white shadow-sm font-semibold' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'"
             class="px-4 py-1.5 rounded-lg text-sm transition">
@@ -589,21 +952,28 @@
       </div>
 
       <!-- Controles de Configuração dos Genitores -->
-      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-6">
-        
+      <div
+        class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-6">
+
         <!-- Controles Modo Monohibridismo -->
         <div x-show="mode === 'mono'" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div>
-            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Característica Estudada:</label>
-            <select x-model="traitMono" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
+            <label
+              class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Característica
+              Estudada:</label>
+            <select x-model="traitMono"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
               <option value="color">Cor da Semente (A: Amarela / a: Verde)</option>
               <option value="shape">Forma da Semente (A: Lisa / a: Rugosa)</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Genótipo Parental 1 (♀ P1):</label>
-            <select x-model="p1Mono" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
+            <label
+              class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Genótipo
+              Parental 1 (♀ P1):</label>
+            <select x-model="p1Mono"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
               <option value="AA">AA (Homozigoto Dominante)</option>
               <option value="Aa">Aa (Heterozigoto)</option>
               <option value="aa">aa (Homozigoto Recessivo)</option>
@@ -611,8 +981,11 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Genótipo Parental 2 (♂ P2):</label>
-            <select x-model="p2Mono" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
+            <label
+              class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Genótipo
+              Parental 2 (♂ P2):</label>
+            <select x-model="p2Mono"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
               <option value="AA">AA (Homozigoto Dominante)</option>
               <option value="Aa">Aa (Heterozigoto)</option>
               <option value="aa">aa (Homozigoto Recessivo)</option>
@@ -623,8 +996,11 @@
         <!-- Controles Modo Dihibridismo -->
         <div x-show="mode === 'di'" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div>
-            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Parental 1 (♀ P1) - [Cor (A/a) e Forma (B/b)]:</label>
-            <select x-model="p1Di" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
+            <label
+              class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Parental
+              1 (♀ P1) - [Cor (A/a) e Forma (B/b)]:</label>
+            <select x-model="p1Di"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
               <option value="AaBb">AaBb (Dihíbrido: Amarela e Lisa)</option>
               <option value="AABB">AABB (Puro Dominante: Amarela e Lisa)</option>
               <option value="aabb">aabb (Puro Recessivo: Verde e Rugosa)</option>
@@ -634,8 +1010,11 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Parental 2 (♂ P2) - [Cor (A/a) e Forma (B/b)]:</label>
-            <select x-model="p2Di" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
+            <label
+              class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Parental
+              2 (♂ P2) - [Cor (A/a) e Forma (B/b)]:</label>
+            <select x-model="p2Di"
+              class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium focus:ring-2 focus:ring-bio-500">
               <option value="AaBb">AaBb (Dihíbrido: Amarela e Lisa)</option>
               <option value="AABB">AABB (Puro Dominante: Amarela e Lisa)</option>
               <option value="aabb">aabb (Puro Recessivo: Verde e Rugosa)</option>
@@ -649,9 +1028,10 @@
 
       <!-- Exibição do Quadro de Punnett & Proporções Teóricas -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
+
         <!-- Coluna da Esquerda: Quadro de Punnett (7 colunas) -->
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div
+          class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
             <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
               <span>📊</span> Quadro de Punnett Interativo
@@ -666,24 +1046,30 @@
                 <tr>
                   <th class="p-3 text-xs font-semibold text-slate-400 uppercase">♀ \ ♂</th>
                   <template x-for="g2 in punnettMonoGrid.g2" :key="g2 + Math.random()">
-                    <th class="p-3 font-mono font-bold text-lg text-bio-700 dark:text-bio-400 bg-slate-50 dark:bg-slate-800/80 rounded-t-xl" x-text="g2"></th>
+                    <th
+                      class="p-3 font-mono font-bold text-lg text-bio-700 dark:text-bio-400 bg-slate-50 dark:bg-slate-800/80 rounded-t-xl"
+                      x-text="g2"></th>
                   </template>
                 </tr>
               </thead>
               <tbody>
                 <template x-for="(row, rIdx) in punnettMonoGrid.rows" :key="rIdx">
                   <tr>
-                    <th class="p-3 font-mono font-bold text-lg text-indigo-600 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800/80 rounded-l-xl" x-text="row.gamete1"></th>
+                    <th
+                      class="p-3 font-mono font-bold text-lg text-indigo-600 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800/80 rounded-l-xl"
+                      x-text="row.gamete1"></th>
                     <template x-for="(cell, cIdx) in row.cells" :key="cIdx">
                       <td class="p-3 border border-slate-200 dark:border-slate-800 punnett-cell">
-                        <div class="flex flex-col items-center justify-center p-3 rounded-xl border" :class="cell.phenotype.colorClass">
+                        <div class="flex flex-col items-center justify-center p-3 rounded-xl border"
+                          :class="cell.phenotype.colorClass">
                           <!-- Ícone visual da Semente de Ervilha -->
                           <div class="w-9 h-9 rounded-full shadow-inner mb-1 flex items-center justify-center border-2"
                             :class="cell.phenotype.seedSvg === 'yellow-round' ? 'bg-amber-300 border-amber-500' : (cell.phenotype.seedSvg === 'green-round' ? 'bg-lime-400 border-lime-600' : 'bg-amber-400 border-amber-600 rounded-lg')">
                             <span class="text-[10px] font-bold opacity-60">●</span>
                           </div>
                           <span class="font-mono font-bold text-base" x-text="cell.genotype"></span>
-                          <span class="text-[11px] font-medium leading-tight text-center mt-0.5" x-text="cell.phenotype.name"></span>
+                          <span class="text-[11px] font-medium leading-tight text-center mt-0.5"
+                            x-text="cell.phenotype.name"></span>
                         </div>
                       </td>
                     </template>
@@ -700,17 +1086,22 @@
                 <tr>
                   <th class="p-2 text-[11px] font-semibold text-slate-400">♀ \ ♂</th>
                   <template x-for="g2 in punnettDiGrid.g2" :key="g2 + Math.random()">
-                    <th class="p-2 font-mono font-bold text-sm text-bio-700 dark:text-bio-400 bg-slate-50 dark:bg-slate-800 rounded-t-lg" x-text="g2"></th>
+                    <th
+                      class="p-2 font-mono font-bold text-sm text-bio-700 dark:text-bio-400 bg-slate-50 dark:bg-slate-800 rounded-t-lg"
+                      x-text="g2"></th>
                   </template>
                 </tr>
               </thead>
               <tbody>
                 <template x-for="(row, rIdx) in punnettDiGrid.rows" :key="rIdx">
                   <tr>
-                    <th class="p-2 font-mono font-bold text-sm text-indigo-600 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-l-lg" x-text="row.gamete1"></th>
+                    <th
+                      class="p-2 font-mono font-bold text-sm text-indigo-600 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-l-lg"
+                      x-text="row.gamete1"></th>
                     <template x-for="(cell, cIdx) in row.cells" :key="cIdx">
                       <td class="p-1.5 border border-slate-200 dark:border-slate-800 punnett-cell">
-                        <div class="flex flex-col items-center justify-center p-1.5 rounded-lg border text-xs" :class="cell.phenotype.badgeClass">
+                        <div class="flex flex-col items-center justify-center p-1.5 rounded-lg border text-xs"
+                          :class="cell.phenotype.badgeClass">
                           <!-- Ervilha Ícone -->
                           <div class="w-5 h-5 rounded-full shadow-inner mb-0.5 border"
                             :class="cell.phenotype.isYellow ? (cell.phenotype.isRound ? 'bg-amber-300 border-amber-500' : 'bg-amber-400 border-amber-600 rounded-md') : (cell.phenotype.isRound ? 'bg-lime-400 border-lime-600' : 'bg-emerald-500 border-emerald-700 rounded-md')">
@@ -726,28 +1117,40 @@
           </div>
 
           <!-- Legenda Visual das Sementes -->
-          <div class="flex flex-wrap items-center justify-center gap-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
-            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-amber-300 border border-amber-500 inline-block"></span> Amarela Lisa</span>
-            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-md bg-amber-400 border border-amber-600 inline-block"></span> Amarela Rugosa</span>
-            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-lime-400 border border-lime-600 inline-block"></span> Verde Lisa</span>
-            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-md bg-emerald-500 border border-emerald-700 inline-block"></span> Verde Rugosa</span>
+          <div
+            class="flex flex-wrap items-center justify-center gap-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <span class="flex items-center gap-1.5"><span
+                class="w-3.5 h-3.5 rounded-full bg-amber-300 border border-amber-500 inline-block"></span> Amarela
+              Lisa</span>
+            <span class="flex items-center gap-1.5"><span
+                class="w-3.5 h-3.5 rounded-md bg-amber-400 border border-amber-600 inline-block"></span> Amarela
+              Rugosa</span>
+            <span class="flex items-center gap-1.5"><span
+                class="w-3.5 h-3.5 rounded-full bg-lime-400 border border-lime-600 inline-block"></span> Verde
+              Lisa</span>
+            <span class="flex items-center gap-1.5"><span
+                class="w-3.5 h-3.5 rounded-md bg-emerald-500 border border-emerald-700 inline-block"></span> Verde
+              Rugosa</span>
           </div>
         </div>
 
         <!-- Coluna da Direita: Proporções Teóricas e Simulador Populacional (5 colunas) -->
         <div class="lg:col-span-5 space-y-6">
-          
+
           <!-- Card de Proporções Matemáticas Teóricas -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div
+            class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-3">
             <h4 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
               <span>🎯</span> Proporção Teórica Esperada
             </h4>
             <div class="space-y-2">
               <template x-for="item in theoreticalProportions" :key="item.name">
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-sm">
+                <div
+                  class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-sm">
                   <span class="font-medium text-slate-800 dark:text-slate-200" x-text="item.name"></span>
                   <div class="text-right">
-                    <span class="font-mono font-bold text-bio-700 dark:text-bio-400" x-text="item.count + '/' + item.total"></span>
+                    <span class="font-mono font-bold text-bio-700 dark:text-bio-400"
+                      x-text="item.count + '/' + item.total"></span>
                     <span class="text-xs text-slate-500 ml-1" x-text="'(' + item.percent + '%)'"></span>
                   </div>
                 </div>
@@ -756,29 +1159,36 @@
           </div>
 
           <!-- Simulador Estocástico da Lei dos Grandes Números -->
-          <div class="p-6 rounded-2xl bg-gradient-to-br from-bio-50 to-emerald-50 dark:from-slate-900 dark:to-bio-950/40 border border-bio-300 dark:border-bio-800 shadow-sm space-y-4">
+          <div
+            class="p-6 rounded-2xl bg-gradient-to-br from-bio-50 to-emerald-50 dark:from-slate-900 dark:to-bio-950/40 border border-bio-300 dark:border-bio-800 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
               <div>
                 <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">Simulador Populacional</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Verifique a convergência da Lei dos Grandes Números</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Verifique a convergência da Lei dos Grandes
+                  Números</p>
               </div>
-              <button @click="resetSimulation()" class="text-xs px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <button @click="resetSimulation()"
+                class="text-xs px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                 Limpar
               </button>
             </div>
 
             <!-- Botões de Lote -->
             <div class="grid grid-cols-4 gap-2">
-              <button @click="generateSeeds(10)" class="py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-xs transition">
+              <button @click="generateSeeds(10)"
+                class="py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-xs transition">
                 +10 Sementes
               </button>
-              <button @click="generateSeeds(50)" class="py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-xs transition">
+              <button @click="generateSeeds(50)"
+                class="py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-xs transition">
                 +50
               </button>
-              <button @click="generateSeeds(200)" class="py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-xs transition">
+              <button @click="generateSeeds(200)"
+                class="py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-xs transition">
                 +200
               </button>
-              <button @click="generateSeeds(1000)" class="py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition">
+              <button @click="generateSeeds(1000)"
+                class="py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition">
                 +1000
               </button>
             </div>
@@ -794,17 +1204,21 @@
                 <div class="space-y-1">
                   <div class="flex justify-between text-xs">
                     <span class="text-slate-700 dark:text-slate-300 font-medium" x-text="key"></span>
-                    <span class="font-mono font-bold text-bio-700 dark:text-bio-400" x-text="count + ' (' + ((count / simulatedTotal) * 100).toFixed(1) + '%)'"></span>
+                    <span class="font-mono font-bold text-bio-700 dark:text-bio-400"
+                      x-text="count + ' (' + ((count / simulatedTotal) * 100).toFixed(1) + '%)'"></span>
                   </div>
                   <!-- Barra de Progresso Realista -->
                   <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div class="h-full bg-bio-500 rounded-full transition-all duration-300" :style="'width: ' + ((count / simulatedTotal) * 100) + '%'"></div>
+                    <div class="h-full bg-bio-500 rounded-full transition-all duration-300"
+                      :style="'width: ' + ((count / simulatedTotal) * 100) + '%'"></div>
                   </div>
                 </div>
               </template>
 
-              <div x-show="simulatedTotal === 0" class="text-center py-4 text-xs text-slate-400 dark:text-slate-500 italic">
-                Clique nos botões acima para produzir descendentes por sorteio genético e observe a aproximação das frequências reais com as leis de Mendel!
+              <div x-show="simulatedTotal === 0"
+                class="text-center py-4 text-xs text-slate-400 dark:text-slate-500 italic">
+                Clique nos botões acima para produzir descendentes por sorteio genético e observe a aproximação das
+                frequências reais com as leis de Mendel!
               </div>
             </div>
 
@@ -828,70 +1242,102 @@
 
       <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
         <p>
-          Para entender como os fatores de Mendel segregam fisicamente no organismo, precisamos olhar para dentro da célula viva durante a divisão celular. Todas as células com núcleo (eucariontes) passam pelo <strong>ciclo celular</strong>, dividido em duas grandes etapas: a <strong>Interfase</strong> (período em que a célula cresce e duplica com precisão todo o seu DNA na fase S) e a <strong>Divisão Celular</strong> (que pode ocorrer por Mitose ou por Meiose).
+          Para entender como os fatores de Mendel segregam fisicamente no organismo, precisamos olhar para dentro da
+          célula viva durante a divisão celular. Todas as células com núcleo (eucariontes) passam pelo <strong>ciclo
+            celular</strong>, dividido em duas grandes etapas: a <strong>Interfase</strong> (período em que a célula
+          cresce e duplica com precisão todo o seu DNA na fase S) e a <strong>Divisão Celular</strong> (que pode ocorrer
+          por Mitose ou por Meiose).
         </p>
 
         <!-- Comparação Conceitual Mitose vs Meiose -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/40 shadow-sm space-y-3">
+          <div
+            class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/40 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Divisão Equacional</span>
+              <span
+                class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Divisão
+                Equacional</span>
               <span class="text-xs text-slate-400 font-mono">2n → 2n</span>
             </div>
-            <h3 class="font-display font-bold text-xl text-blue-900 dark:text-blue-300">Mitose: Crescimento e Reparo</h3>
+            <h3 class="font-display font-bold text-xl text-blue-900 dark:text-blue-300">Mitose: Crescimento e Reparo
+            </h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
-              Ocorre em todas as nossas <strong>células somáticas</strong> (da pele, músculos, ossos, órgãos). Uma célula-mãe diplóide ($2n$) duplica seu material genético e divide-se em <strong>2 células-filhas geneticamente idênticas</strong> entre si e à célula original, conservando rigorosamente o número de 46 cromossomos. É graças à mitose que um único zigoto fecundado se multiplica até se transformar em um ser humano adulto com trilhões de células!
+              Ocorre em todas as nossas <strong>células somáticas</strong> (da pele, músculos, ossos, órgãos). Uma
+              célula-mãe diplóide ($2n$) duplica seu material genético e divide-se em <strong>2 células-filhas
+                geneticamente idênticas</strong> entre si e à célula original, conservando rigorosamente o número de 46
+              cromossomos. É graças à mitose que um único zigoto fecundado se multiplica até se transformar em um ser
+              humano adulto com trilhões de células!
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/40 shadow-sm space-y-3">
+          <div
+            class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/40 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Divisão Reducional & Equacional</span>
+              <span
+                class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Divisão
+                Reducional & Equacional</span>
               <span class="text-xs text-slate-400 font-mono">2n → n</span>
             </div>
-            <h3 class="font-display font-bold text-xl text-emerald-900 dark:text-emerald-300">Meiose: Gametogênese e Variabilidade</h3>
+            <h3 class="font-display font-bold text-xl text-emerald-900 dark:text-emerald-300">Meiose: Gametogênese e
+              Variabilidade</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300">
-              Ocorre exclusivamente nas <strong>células germinativas</strong> das gônadas (testículos e ovários) para produzir gametas (espermatozoides e óvulos). Uma célula diplóide ($2n$) passa por duas divisões consecutivas com apenas uma duplicação de DNA, gerando <strong>4 células-filhas haploides ($n = 23$)</strong> com a metade do número de cromossomos. Na Meiose I ocorre o <em>crossing-over</em>, garantindo que nenhum gameta seja igual a outro!
+              Ocorre exclusivamente nas <strong>células germinativas</strong> das gônadas (testículos e ovários) para
+              produzir gametas (espermatozoides e óvulos). Uma célula diplóide ($2n$) passa por duas divisões
+              consecutivas com apenas uma duplicação de DNA, gerando <strong>4 células-filhas haploides ($n =
+                23$)</strong> com a metade do número de cromossomos. Na Meiose I ocorre o <em>crossing-over</em>,
+              garantindo que nenhum gameta seja igual a outro!
             </p>
           </div>
         </div>
 
         <!-- Fases Detalhadas das Divisões Celulares -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
             <span>🔬</span> As 4 Fases Clássicas da Divisão Celular (Prófase, Metáfase, Anáfase, Telófase)
           </h4>
           <p class="text-sm text-slate-600 dark:text-slate-400">
-            Tanto a mitose quanto as duas etapas da meiose compartilham as mesmas quatro fases fundamentais, que podem ser memorizadas pelo famoso mnemônico: <em>"<strong>P</strong>rocura <strong>M</strong>eu <strong>A</strong>mor <strong>T</strong>eimoso"</em>:
+            Tanto a mitose quanto as duas etapas da meiose compartilham as mesmas quatro fases fundamentais, que podem
+            ser memorizadas pelo famoso mnemônico: <em>"<strong>P</strong>rocura <strong>M</strong>eu
+              <strong>A</strong>mor <strong>T</strong>eimoso"</em>:
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div
+              class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span class="text-xs font-bold text-bio-600 dark:text-bio-400">1. Prófase</span>
               <h5 class="font-display font-bold text-slate-900 dark:text-white text-sm mb-1">Condensação e Fuso</h5>
               <p class="text-xs text-slate-600 dark:text-slate-300">
-                A cromatina espirala-se formando cromossomos visíveis; a carioteca e o nucléolo desintegram-se; os centrossomos migram para os polos gerando as fibras do fuso acromático.
+                A cromatina espirala-se formando cromossomos visíveis; a carioteca e o nucléolo desintegram-se; os
+                centrossomos migram para os polos gerando as fibras do fuso acromático.
               </p>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div
+              class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span class="text-xs font-bold text-bio-600 dark:text-bio-400">2. Metáfase</span>
               <h5 class="font-display font-bold text-slate-900 dark:text-white text-sm mb-1">Placa Equatorial</h5>
               <p class="text-xs text-slate-600 dark:text-slate-300">
-                Os cromossomos alcançam seu grau máximo de condensação e alinham-se perfeitamente no centro equatorial da célula, conectados às fibras do fuso por seus cinetócoros.
+                Os cromossomos alcançam seu grau máximo de condensação e alinham-se perfeitamente no centro equatorial
+                da célula, conectados às fibras do fuso por seus cinetócoros.
               </p>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div
+              class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span class="text-xs font-bold text-bio-600 dark:text-bio-400">3. Anáfase</span>
               <h5 class="font-display font-bold text-slate-900 dark:text-white text-sm mb-1">Segregação e Tração</h5>
               <p class="text-xs text-slate-600 dark:text-slate-300">
-                As fibras do fuso encurtam-se puxando as estruturas genéticas para os polos opostos (na Mitose e Meiose II separam-se as cromátides-irmãs; na Meiose I separam-se os homólogos inteiros!).
+                As fibras do fuso encurtam-se puxando as estruturas genéticas para os polos opostos (na Mitose e Meiose
+                II separam-se as cromátides-irmãs; na Meiose I separam-se os homólogos inteiros!).
               </p>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div
+              class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span class="text-xs font-bold text-bio-600 dark:text-bio-400">4. Telófase & Citocinese</span>
-              <h5 class="font-display font-bold text-slate-900 dark:text-white text-sm mb-1">Reconstituição e Clivagem</h5>
+              <h5 class="font-display font-bold text-slate-900 dark:text-white text-sm mb-1">Reconstituição e Clivagem
+              </h5>
               <p class="text-xs text-slate-600 dark:text-slate-300">
-                Os cromossomos chegam aos polos e descondensam-se; a carioteca é reconstruída ao redor de cada lote; o anel contrátil de actina divide o citoplasma (citocinese).
+                Os cromossomos chegam aos polos e descondensam-se; a carioteca é reconstruída ao redor de cada lote; o
+                anel contrátil de actina divide o citoplasma (citocinese).
               </p>
             </div>
           </div>
@@ -905,18 +1351,21 @@
     <!-- ========================================================================== -->
     <section id="simuladores-celulares" class="scroll-mt-20 space-y-8">
       <div class="border-b border-bio-200 dark:border-slate-800 pb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-bio-600 dark:text-bio-400">Laboratórios Virtuais 02 & 03</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-bio-600 dark:text-bio-400">Laboratórios Virtuais 02
+          & 03</span>
         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
           Simuladores Dinâmicos de Mitose e Meiose
         </h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Acompanhe em tempo real com controle de velocidade, pausa e quadro-a-quadro a coreografia dos cromossomos no interior das células vivas.
+          Acompanhe em tempo real com controle de velocidade, pausa e quadro-a-quadro a coreografia dos cromossomos no
+          interior das células vivas.
         </p>
       </div>
 
       <!-- Abas de Alternância dos Simuladores Celulares -->
       <div x-data="{ activeSim: 'mitose' }" class="space-y-6">
-        <div class="flex items-center justify-center p-1 rounded-2xl bg-slate-200 dark:bg-slate-800 max-w-md mx-auto border border-slate-300 dark:border-slate-700">
+        <div
+          class="flex items-center justify-center p-1 rounded-2xl bg-slate-200 dark:bg-slate-800 max-w-md mx-auto border border-slate-300 dark:border-slate-700">
           <button @click="activeSim = 'mitose'"
             :class="activeSim === 'mitose' ? 'bg-white dark:bg-blue-600 text-blue-900 dark:text-white shadow font-semibold' : 'text-slate-600 dark:text-slate-300'"
             class="w-1/2 py-2 rounded-xl text-sm transition text-center">
@@ -930,36 +1379,62 @@
         </div>
 
         <!-- SIMULADOR 1: MITOSE -->
-        <div x-show="activeSim === 'mitose'" class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div x-show="activeSim === 'mitose'"
+          class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
+          <div
+            class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
-              <span id="mitosis-ploidy-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+              <span id="mitosis-ploidy-badge"
+                class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
                 Célula Somática Diplóide (2n = 4)
               </span>
-              <h3 id="mitosis-phase-title" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">
+              <h3 id="mitosis-phase-title"
+                class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">
                 Interfase (Fase G2)
               </h3>
             </div>
             <!-- Botões de Controle -->
             <div class="flex items-center gap-2">
-              <button id="mitosis-prev" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Fase Anterior">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              <button id="mitosis-prev"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                title="Fase Anterior">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
               </button>
-              <button id="mitosis-play" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow transition flex items-center gap-1.5">
-                <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <button id="mitosis-play"
+                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow transition flex items-center gap-1.5">
+                <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+                  </path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
                 Iniciar
               </button>
-              <button id="mitosis-next" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Próxima Fase">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              <button id="mitosis-next"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                title="Próxima Fase">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
               </button>
-              <button id="mitosis-reset" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Reiniciar">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+              <button id="mitosis-reset"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                title="Reiniciar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                  </path>
+                </svg>
               </button>
             </div>
           </div>
 
           <!-- Canvas da Mitose -->
-          <div class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 shadow-inner">
+          <div
+            class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 shadow-inner">
             <canvas id="canvas-mitosis" class="w-full h-[320px] sm:h-[380px]"></canvas>
           </div>
 
@@ -973,49 +1448,78 @@
                 <span>Anáfase</span>
                 <span>Telófase & Citocinese</span>
               </div>
-              <input id="mitosis-slider" type="range" min="0" max="100" value="0" step="0.1" class="w-full accent-blue-600 cursor-pointer">
+              <input id="mitosis-slider" type="range" min="0" max="100" value="0" step="0.1"
+                class="w-full accent-blue-600 cursor-pointer">
             </div>
 
-            <div class="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div
+              class="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               <strong class="text-blue-900 dark:text-blue-200">Eventos Moleculares Desta Fase:</strong>
               <span id="mitosis-phase-desc" class="ml-1">
-                A célula cresce, duplica seu DNA na fase S e sintetiza proteínas nos centrossomos. A cromatina encontra-se descondensada no núcleo delimitado pela carioteca.
+                A célula cresce, duplica seu DNA na fase S e sintetiza proteínas nos centrossomos. A cromatina
+                encontra-se descondensada no núcleo delimitado pela carioteca.
               </span>
             </div>
           </div>
         </div>
 
         <!-- SIMULADOR 2: MEIOSE & CROSSING-OVER -->
-        <div x-show="activeSim === 'meiose'" class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div x-show="activeSim === 'meiose'"
+          class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
+          <div
+            class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
-              <span id="meiosis-ploidy-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <span id="meiosis-ploidy-badge"
+                class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                 Ploidia: 2n = 4 (Célula Mãe Diplóide)
               </span>
-              <h3 id="meiosis-phase-title" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">
+              <h3 id="meiosis-phase-title"
+                class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">
                 Prófase I (Crossing-Over / Recombinação)
               </h3>
             </div>
             <!-- Botões de Controle -->
             <div class="flex items-center gap-2">
-              <button id="meiosis-prev" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Fase Anterior">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              <button id="meiosis-prev"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                title="Fase Anterior">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
               </button>
-              <button id="meiosis-play" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow transition flex items-center gap-1.5">
-                <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <button id="meiosis-play"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow transition flex items-center gap-1.5">
+                <svg class="w-5 h-5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+                  </path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
                 Iniciar
               </button>
-              <button id="meiosis-next" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Próxima Fase">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              <button id="meiosis-next"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                title="Próxima Fase">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
               </button>
-              <button id="meiosis-reset" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Reiniciar">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+              <button id="meiosis-reset"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                title="Reiniciar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                  </path>
+                </svg>
               </button>
             </div>
           </div>
 
           <!-- Canvas da Meiose -->
-          <div class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 shadow-inner">
+          <div
+            class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 shadow-inner">
             <canvas id="canvas-meiosis" class="w-full h-[320px] sm:h-[380px]"></canvas>
           </div>
 
@@ -1028,13 +1532,16 @@
                 <span>Telófase I</span>
                 <span>Meiose II (4 Gametas Haploides)</span>
               </div>
-              <input id="meiosis-slider" type="range" min="0" max="100" value="0" step="0.1" class="w-full accent-emerald-600 cursor-pointer">
+              <input id="meiosis-slider" type="range" min="0" max="100" value="0" step="0.1"
+                class="w-full accent-emerald-600 cursor-pointer">
             </div>
 
-            <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div
+              class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               <strong class="text-emerald-900 dark:text-emerald-200">Eventos Moleculares Desta Fase:</strong>
               <span id="meiosis-phase-desc" class="ml-1">
-                Os cromossomos homólogos pareiam-se (sinapse) formando bivalentes ou tétrades. Ocorre o Crossing-Over: troca física de fragmentos de DNA entre cromátides não-irmãs, base molecular da diversidade biológica!
+                Os cromossomos homólogos pareiam-se (sinapse) formando bivalentes ou tétrades. Ocorre o Crossing-Over:
+                troca física de fragmentos de DNA entre cromátides não-irmãs, base molecular da diversidade biológica!
               </span>
             </div>
           </div>
@@ -1056,75 +1563,103 @@
 
       <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
         <p>
-          Muitas características que observamos em nós mesmos, em nossos colegas de turma e familiares seguem padrões de herança simples ou foram classicamente utilizadas como exemplos didáticos de genética humana. Vamos analisar alguns desses traços:
+          Muitas características que observamos em nós mesmos, em nossos colegas de turma e familiares seguem padrões de
+          herança simples ou foram classicamente utilizadas como exemplos didáticos de genética humana. Vamos analisar
+          alguns desses traços:
         </p>
 
         <!-- Galeria de Traços Humanos -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          
+
           <!-- Bico de Viúva -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold text-lg">
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold text-lg">
               💇‍♂️
             </div>
-            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Bico de Viúva (Widow's Peak)</h4>
+            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Bico de Viúva (Widow's Peak)
+            </h4>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Trata-se de uma linha de implantação do cabelo na testa com formato triangular pontiagudo descendente. Tradicionalmente classificado como um traço de <strong>herança autossômica dominante</strong> ($W\_$), enquanto a linha reta é recessiva ($ww$).
+              Trata-se de uma linha de implantação do cabelo na testa com formato triangular pontiagudo descendente.
+              Tradicionalmente classificado como um traço de <strong>herança autossômica dominante</strong> ($W\_$),
+              enquanto a linha reta é recessiva ($ww$).
             </p>
           </div>
 
           <!-- Cor dos Olhos -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-lg">
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-lg">
               👁️
             </div>
-            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Cor dos Olhos (Herança Poligênica)</h4>
+            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Cor dos Olhos (Herança
+              Poligênica)</h4>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Didaticamente costuma-se simplificar que o olho escuro é dominante ($B\_$) e o claro recessivo ($bb$). Na realidade molecular, a pigmentação da íris é uma <em>herança quantitativa poligênica</em> determinada por vários genes, com destaque para os loci <strong>OCA2</strong> e <strong>HERC2</strong> no cromossomo 15.
+              Didaticamente costuma-se simplificar que o olho escuro é dominante ($B\_$) e o claro recessivo ($bb$). Na
+              realidade molecular, a pigmentação da íris é uma <em>herança quantitativa poligênica</em> determinada por
+              vários genes, com destaque para os loci <strong>OCA2</strong> e <strong>HERC2</strong> no cromossomo 15.
             </p>
           </div>
 
           <!-- Lobo da Orelha -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold text-lg">
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold text-lg">
               👂
             </div>
-            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Lobo da Orelha Solto vs. Preso</h4>
+            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Lobo da Orelha Solto vs. Preso
+            </h4>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              O lobo da orelha pendente e livre é condicionado por um alelo dominante. Já o lobo colado/aderente diretamente à lateral da face é condicionado por alelos recessivos em homozigose.
+              O lobo da orelha pendente e livre é condicionado por um alelo dominante. Já o lobo colado/aderente
+              diretamente à lateral da face é condicionado por alelos recessivos em homozigose.
             </p>
           </div>
 
           <!-- Capacidade de Enrolar a Língua -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 flex items-center justify-center font-bold text-lg">
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 flex items-center justify-center font-bold text-lg">
               👅
             </div>
-            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Enrolar a Língua em Formato de "U"</h4>
+            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Enrolar a Língua em Formato de
+              "U"</h4>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              A capacidade motora de dobrar as bordas laterais da língua para cima formando um tubo é amplamente influenciada por fatores genéticos dominantes, embora haja contribuição de treino motor.
+              A capacidade motora de dobrar as bordas laterais da língua para cima formando um tubo é amplamente
+              influenciada por fatores genéticos dominantes, embora haja contribuição de treino motor.
             </p>
           </div>
 
           <!-- Daltonismo -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-lg">
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-lg">
               🎨
             </div>
-            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Daltonismo (Ligado ao Cromossomo X)</h4>
+            <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Daltonismo (Ligado ao Cromossomo
+              X)</h4>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Dificuldade de distinguir vermelho e verde. O gene situa-se na porção exclusiva do cromossomo X ($X^d$). Como os homens são $XY$, basta um único alelo recessivo para manifestarem o daltonismo ($X^d Y$). As mulheres só são daltônicas se forem homozigotas ($X^d X^d$).
+              Dificuldade de distinguir vermelho e verde. O gene situa-se na porção exclusiva do cromossomo X ($X^d$).
+              Como os homens são $XY$, basta um único alelo recessivo para manifestarem o daltonismo ($X^d Y$). As
+              mulheres só são daltônicas se forem homozigotas ($X^d X^d$).
             </p>
           </div>
 
           <!-- Polidactilia -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 flex items-center justify-center font-bold text-lg">
+          <div
+            class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 flex items-center justify-center font-bold text-lg">
               ✋
             </div>
             <h4 class="font-display font-bold text-slate-900 dark:text-white text-base">Polidactilia</h4>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Presença de dedos supranumerários nas mãos ou pés. É classicamente um traço autossômico dominante com penetrância incompleta: ter o alelo dominante nem sempre garante a expressão de um dedo a mais completo.
+              Presença de dedos supranumerários nas mãos ou pés. É classicamente um traço autossômico dominante com
+              penetrância incompleta: ter o alelo dominante nem sempre garante a expressão de um dedo a mais completo.
             </p>
           </div>
 
@@ -1146,11 +1681,14 @@
 
       <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
         <p>
-          O conjunto completo de cromossomos de uma célula, fotografado no ápice da metáfase mitótica e organizado em pares homólogos numerados de 1 a 22 (em ordem decrescente de tamanho) mais o par sexual, é chamado de <strong>Cariótipo</strong> (ou cariograma).
+          O conjunto completo de cromossomos de uma célula, fotografado no ápice da metáfase mitótica e organizado em
+          pares homólogos numerados de 1 a 22 (em ordem decrescente de tamanho) mais o par sexual, é chamado de
+          <strong>Cariótipo</strong> (ou cariograma).
         </p>
 
         <!-- Placeholder Estruturado para Cariograma -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h4 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
               <span>🖼️</span> Organização do Cariótipo Humano Normal (46, XX e 46, XY)
@@ -1158,16 +1696,19 @@
             <span class="text-xs text-slate-400">Bandamento Citogenético G</span>
           </div>
 
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+          <div
+            class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center space-y-2">
             <!-- Representação em grade dos 23 pares -->
             <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-2 text-xs font-mono">
               <template x-for="n in 22" :key="n">
-                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+                <div
+                  class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
                   <span class="text-[10px] text-slate-400" x-text="'Par ' + n"></span>
                   <span class="text-sm font-bold text-bio-700 dark:text-bio-400">)(</span>
                 </div>
               </template>
-              <div class="col-span-2 p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-300 dark:border-indigo-800 flex flex-col items-center">
+              <div
+                class="col-span-2 p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-300 dark:border-indigo-800 flex flex-col items-center">
                 <span class="text-[10px] text-indigo-700 dark:text-indigo-300 font-bold">23º Sexual</span>
                 <span class="text-sm font-bold text-indigo-900 dark:text-indigo-200">XX / XY</span>
               </div>
@@ -1178,43 +1719,142 @@
           </div>
         </div>
 
+        <!-- Aprofundamento Citogenético dos Cromossomos Sexuais e Sistema XX / XY -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start pt-4">
+          <div class="lg:col-span-2 space-y-4">
+            <div
+              class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-4">
+              <h3 class="font-display font-bold text-lg text-bio-800 dark:text-bio-300 flex items-center gap-2">
+                <svg class="w-5 h-5 text-bio-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                O 23º Par: A Determinação Sexual na Espécie Humana (Sistema XX / XY)
+              </h3>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Nas células do corpo humano existem <strong>46 cromossomos</strong> (23 pares). Desses, 22 pares são
+                idênticos estruturalmente em ambos os sexos e são chamados de <strong>autossomos</strong> (pares 1 a
+                22).
+                O 23º par é formado pelos <strong>cromossomos sexuais</strong> (heterossomos):
+              </p>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                <li><strong>Indivíduos biologicamente femininos:</strong> possuem dois cromossomos sexuais homólogos
+                  idênticos: <strong>XX</strong>.</li>
+                <li><strong>Indivíduos biologicamente masculinos:</strong> possuem um cromossomo X e um cromossomo Y
+                  muito
+                  menor: <strong>XY</strong>.</li>
+              </ul>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Na formação dos óvulos (ovogênese), a mãe sempre doa um cromossomo <strong>X</strong>. Já na
+                espermatogênese, o pai produz dois tipos de espermatozoides na proporção exata de 50% contendo o
+                cromossomo <strong>X</strong> e 50% contendo o cromossomo <strong>Y</strong>. Portanto, do ponto de
+                vista
+                citogenético, <em>é o gameta paterno que define o sexo cromossômico do bebê no instante da
+                  fecundação</em>:
+              </p>
+              <div
+                class="p-4 bg-bio-50 dark:bg-bio-950/40 rounded-xl text-center font-mono text-sm border border-bio-200 dark:border-bio-900/60 text-slate-800 dark:text-slate-200 space-y-1">
+                <div>$$\text{Óvulo } (X) + \text{Espermatozoide } (X) \rightarrow XX \quad (50\% \text{ Feminino})$$
+                </div>
+                <div>$$\text{Óvulo } (X) + \text{Espermatozoide } (Y) \rightarrow XY \quad (50\% \text{ Masculino})$$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards Laterais: Gene SRY e Corpúsculo de Barr -->
+          <div class="space-y-5">
+            <div
+              class="p-5 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-900 dark:to-indigo-950/40 border border-indigo-200 dark:border-indigo-900/50 shadow-sm">
+              <span
+                class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white mb-2">Destaque
+                Molecular</span>
+              <h4 class="font-display font-bold text-base text-indigo-950 dark:text-indigo-200 mb-2">O Gene SRY</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                No braço curto do cromossomo Y localiza-se o gene <strong>SRY</strong> (<em>Sex-determining Region
+                  Y</em>). Ele atua como um interruptor mestre, ativando cascatas que orientam as gônadas embrionárias
+                indiferenciadas a se desenvolverem como testículos, iniciando a síntese de testosterona. Na ausência do
+                gene SRY, o trajeto natural segue para o desenvolvimento ovariano.
+              </p>
+              <div
+                class="pt-2.5 border-t border-indigo-100 dark:border-indigo-900/40 text-[11px] text-indigo-800 dark:text-indigo-400 font-semibold flex items-center justify-between">
+                <span>Cromossomo Y: ~70 genes</span>
+                <span>Cromossomo X: ~1.000 genes</span>
+              </div>
+            </div>
+
+            <div
+              class="p-5 rounded-2xl bg-amber-50 dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 shadow-sm text-xs">
+              <h4
+                class="font-display font-bold text-amber-900 dark:text-amber-300 mb-1 flex items-center gap-1.5 text-sm">
+                <span>💡</span> Você Sabia?
+              </h4>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Como as mulheres possuem dois cromossomos X ($XX$) e os homens apenas um ($XY$), um dos cromossomos X da
+                mulher é condensado e inativado aleatoriamente em cada célula logo no início do desenvolvimento
+                embrionário, formando o chamado <strong>corpúsculo de Barr</strong> (compensação de dose gênica).
+              </p>
+            </div>
+          </div>
+        </div>
+
         <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-8 mb-2">
           Aneuploidias: Quando Ocorre Erro na Não-Disjunção Meiótica
         </h3>
         <p>
-          Se durante a anáfase I ou II da meiose um par de cromossomos homólogos ou cromátides-irmãs não se separar adequadamente (evento denominado <strong>não-disjunção meiótica</strong>), formar-se-ão gametas com um cromossomo a mais ($n + 1$) ou a menos ($n - 1$). Quando fecundados, originam indivíduos com <strong>aneuploidias</strong>:
+          Se durante a anáfase I ou II da meiose um par de cromossomos homólogos ou cromátides-irmãs não se separar
+          adequadamente (evento denominado <strong>não-disjunção meiótica</strong>), formar-se-ão gametas com um
+          cromossomo a mais ($n + 1$) ou a menos ($n - 1$). Quando fecundados, originam indivíduos com
+          <strong>aneuploidias</strong>:
         </p>
 
         <!-- Fichas das Três Grandes Síndromes -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
+
           <!-- Síndrome de Down -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-t-4 border-amber-500 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">Autossômica</span>
+          <div
+            class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-t-4 border-amber-500 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <span
+              class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">Autossômica</span>
             <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Síndrome de Down</h4>
             <div class="font-mono text-xs text-amber-700 dark:text-amber-400 font-bold">47, XX,+21 ou 47, XY,+21</div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Trissomia do cromossomo 21 (presença de 3 cópias do menor autossomo humano). Caracteriza-se por prega epicântica nos olhos, linha palmar transversa única, hipotonia muscular, cardiopatias congênitas em alguns casos e diferentes graus de deficiência intelectual. Com estímulo precoce, amor e inclusão escolar plena, pessoas com Down desenvolvem autonomia, estudam, trabalham e participam ativamente da sociedade.
+              Trissomia do cromossomo 21 (presença de 3 cópias do menor autossomo humano). Caracteriza-se por prega
+              epicântica nos olhos, linha palmar transversa única, hipotonia muscular, cardiopatias congênitas em alguns
+              casos e diferentes graus de deficiência intelectual. Com estímulo precoce, amor e inclusão escolar plena,
+              pessoas com Down desenvolvem autonomia, estudam, trabalham e participam ativamente da sociedade.
             </p>
           </div>
 
           <!-- Síndrome de Klinefelter -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-t-4 border-blue-500 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <span class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300">Cromossomo Sexual</span>
+          <div
+            class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-t-4 border-blue-500 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <span
+              class="px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300">Cromossomo
+              Sexual</span>
             <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Síndrome de Klinefelter</h4>
             <div class="font-mono text-xs text-blue-700 dark:text-blue-400 font-bold">47, XXY</div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Indivíduos com genitália externa masculina que possuem um cromossomo X a mais. Costumam apresentar estatura elevada, membros alongados, ginecomastia leve (desenvolvimento de mamas), baixa produção de testosterona e atrofia testicular com infertilidade. O tratamento com reposição hormonal a partir da puberdade proporciona excelente qualidade de vida.
+              Indivíduos com genitália externa masculina que possuem um cromossomo X a mais. Costumam apresentar
+              estatura elevada, membros alongados, ginecomastia leve (desenvolvimento de mamas), baixa produção de
+              testosterona e atrofia testicular com infertilidade. O tratamento com reposição hormonal a partir da
+              puberdade proporciona excelente qualidade de vida.
             </p>
           </div>
 
           <!-- Síndrome de Turner -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-t-4 border-pink-500 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <span class="px-2 py-0.5 rounded text-xs font-bold bg-pink-100 text-pink-900 dark:bg-pink-950 dark:text-pink-300">Monossomia Sexual</span>
+          <div
+            class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-t-4 border-pink-500 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <span
+              class="px-2 py-0.5 rounded text-xs font-bold bg-pink-100 text-pink-900 dark:bg-pink-950 dark:text-pink-300">Monossomia
+              Sexual</span>
             <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Síndrome de Turner</h4>
             <div class="font-mono text-xs text-pink-700 dark:text-pink-400 font-bold">45, X (ou 45, X0)</div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Única monossomia viável na espécie humana. Indivíduos com fenótipo feminino que possuem apenas um cromossomo X funcional. Apresentam baixa estatura, pescoço alado (com pregas laterais de pele), tórax largo em escudo, ausência de maturação ovariana espontânea (disgenesia gonadal) e amenorréia primária, com desenvolvimento cognitivo geralmente normal.
+              Única monossomia viável na espécie humana. Indivíduos com fenótipo feminino que possuem apenas um
+              cromossomo X funcional. Apresentam baixa estatura, pescoço alado (com pregas laterais de pele), tórax
+              largo em escudo, ausência de maturação ovariana espontânea (disgenesia gonadal) e amenorréia primária, com
+              desenvolvimento cognitivo geralmente normal.
             </p>
           </div>
 
@@ -1236,72 +1876,100 @@
 
       <div class="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
         <p>
-          Se no tempo de Mendel os seres humanos dependiam apenas do cruzamento artificial paciente entre plantas da mesma espécie, a biotecnologia moderna agora nos permite ler, copiar, isolar e até editar sequências precisas de DNA de qualquer ser vivo no laboratório.
+          Se no tempo de Mendel os seres humanos dependiam apenas do cruzamento artificial paciente entre plantas da
+          mesma espécie, a biotecnologia moderna agora nos permite ler, copiar, isolar e até editar sequências precisas
+          de DNA de qualquer ser vivo no laboratório.
         </p>
 
         <!-- Transgênicos e OGMs -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="flex items-center gap-3">
             <span class="text-3xl">🌽</span>
             <div>
               <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">
                 O Que São Alimentos Transgênicos (OGMs)?
               </h3>
-              <p class="text-xs text-bio-600 dark:text-bio-400 font-semibold">Organismos Geneticamente Modificados com DNA Recombinante</p>
+              <p class="text-xs text-bio-600 dark:text-bio-400 font-semibold">Organismos Geneticamente Modificados com
+                DNA Recombinante</p>
             </div>
           </div>
 
           <p>
-            Um <strong>organismo transgênico</strong> é aquele que recebeu em seu genoma um ou mais genes provenientes de <em>outra espécie</em> através de técnicas laboratoriais de DNA recombinante. Exemplos revolucionários na agricultura incluem:
+            Um <strong>organismo transgênico</strong> é aquele que recebeu em seu genoma um ou mais genes provenientes
+            de <em>outra espécie</em> através de técnicas laboratoriais de DNA recombinante. Exemplos revolucionários na
+            agricultura incluem:
           </p>
 
           <ul class="list-disc pl-5 space-y-2 text-sm">
             <li>
-              <strong>Milho e Soja Bt:</strong> Receberam genes da bactéria do solo <em>Bacillus thuringiensis</em> que produzem a proteína Cry, tóxica exclusivamente para lagartas que destroem as lavouras, mas inócua para seres humanos e mamíferos. Reduz brutalmente a necessidade de pulverização de inseticidas químicos pesados no meio ambiente.
+              <strong>Milho e Soja Bt:</strong> Receberam genes da bactéria do solo <em>Bacillus thuringiensis</em> que
+              produzem a proteína Cry, tóxica exclusivamente para lagartas que destroem as lavouras, mas inócua para
+              seres humanos e mamíferos. Reduz brutalmente a necessidade de pulverização de inseticidas químicos pesados
+              no meio ambiente.
             </li>
             <li>
-              <strong>Arroz Dourado (Golden Rice):</strong> Modificado geneticamente com genes de narciso e bactérias para sintetizar <em>betacaroteno</em> (pró-vitamina A) no grão comestível, visando combater a cegueira infantil e a desnutrição em populações vulneráveis da Ásia e África.
+              <strong>Arroz Dourado (Golden Rice):</strong> Modificado geneticamente com genes de narciso e bactérias
+              para sintetizar <em>betacaroteno</em> (pró-vitamina A) no grão comestível, visando combater a cegueira
+              infantil e a desnutrição em populações vulneráveis da Ásia e África.
             </li>
           </ul>
 
-          <div class="p-4 rounded-xl bg-bio-50 dark:bg-bio-950/40 border border-bio-200 dark:border-bio-900/60 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong>Desmistificando a Ciência:</strong> O DNA dos alimentos é quebrado em nucleotídeos durante nossa digestão gástrica e intestinal; comer um alimento transgênico <em>não altera o DNA de quem o consome</em>. No Brasil, todas as variedades comerciais são rigorosamente analisadas e avaliadas quanto à sua biossegurança alimentar e ecológica pela <strong>CTNBio</strong> (Comissão Técnica Nacional de Biossegurança).
+          <div
+            class="p-4 rounded-xl bg-bio-50 dark:bg-bio-950/40 border border-bio-200 dark:border-bio-900/60 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>Desmistificando a Ciência:</strong> O DNA dos alimentos é quebrado em nucleotídeos durante nossa
+            digestão gástrica e intestinal; comer um alimento transgênico <em>não altera o DNA de quem o consome</em>.
+            No Brasil, todas as variedades comerciais são rigorosamente analisadas e avaliadas quanto à sua
+            biossegurança alimentar e ecológica pela <strong>CTNBio</strong> (Comissão Técnica Nacional de
+            Biossegurança).
           </div>
         </div>
 
         <!-- A Tecnologia CRISPR-Cas9 -->
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 text-white shadow-xl space-y-4">
+        <div
+          class="p-6 rounded-2xl bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 text-white shadow-xl space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl">
+            <div
+              class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl">
               ✂️
             </div>
             <div>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500 text-white">Prêmio Nobel de Química 2020</span>
-              <h3 class="font-display font-bold text-2xl text-white mt-0.5">CRISPR-Cas9: A Tesoura Molecular de Alta Precisão</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500 text-white">Prêmio Nobel de
+                Química 2020</span>
+              <h3 class="font-display font-bold text-2xl text-white mt-0.5">CRISPR-Cas9: A Tesoura Molecular de Alta
+                Precisão</h3>
             </div>
           </div>
 
           <p class="text-sm text-slate-200 leading-relaxed">
-            Descoberto originalmente por Emmanuelle Charpentier e Jennifer Doudna, o sistema <strong>CRISPR-Cas9</strong> é uma ferramenta inspirada no mecanismo natural de defesa que as bactérias utilizam para se defender de infecções virais (bacteriófagos). Ele funciona como uma verdadeira "ferramenta de recortar e colar" em nível atômico:
+            Descoberto originalmente por Emmanuelle Charpentier e Jennifer Doudna, o sistema
+            <strong>CRISPR-Cas9</strong> é uma ferramenta inspirada no mecanismo natural de defesa que as bactérias
+            utilizam para se defender de infecções virais (bacteriófagos). Ele funciona como uma verdadeira "ferramenta
+            de recortar e colar" em nível atômico:
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs">
             <div class="p-4 rounded-xl bg-white/10 backdrop-blur border border-white/10">
               <span class="font-bold text-indigo-300 block mb-1 text-sm">1. RNA Guia (sgRNA)</span>
-              O cientista desenha uma pequena fita de RNA sintética que reconhece com exatidão a sequência de nucleotídeos do gene defeituoso que se deseja corrigir.
+              O cientista desenha uma pequena fita de RNA sintética que reconhece com exatidão a sequência de
+              nucleotídeos do gene defeituoso que se deseja corrigir.
             </div>
             <div class="p-4 rounded-xl bg-white/10 backdrop-blur border border-white/10">
               <span class="font-bold text-indigo-300 block mb-1 text-sm">2. Enzima Cas9</span>
-              A enzima Cas9 atua como a tesoura molecular, guiada pelo RNA até o endereço exato do cromossomo, realizando um corte de fita dupla cirúrgico.
+              A enzima Cas9 atua como a tesoura molecular, guiada pelo RNA até o endereço exato do cromossomo,
+              realizando um corte de fita dupla cirúrgico.
             </div>
             <div class="p-4 rounded-xl bg-white/10 backdrop-blur border border-white/10">
               <span class="font-bold text-indigo-300 block mb-1 text-sm">3. Reparo ou Inserção</span>
-              A maquinaria de reparo celular é acionada, permitindo silenciar um gene causador de doença grave ou inserir uma cópia saudável perfeita em seu lugar.
+              A maquinaria de reparo celular é acionada, permitindo silenciar um gene causador de doença grave ou
+              inserir uma cópia saudável perfeita em seu lugar.
             </div>
           </div>
 
           <div class="p-3 bg-white/5 rounded-xl border border-white/10 text-xs text-indigo-200">
-            <strong>Impacto na Medicina:</strong> Terapias baseadas em CRISPR já foram aprovadas por órgãos reguladores internacionais para a cura da <strong>Anemia Falciforme</strong> e da Beta-Talassemia, corrigindo diretamente as células-tronco sanguíneas do próprio paciente.
+            <strong>Impacto na Medicina:</strong> Terapias baseadas em CRISPR já foram aprovadas por órgãos reguladores
+            internacionais para a cura da <strong>Anemia Falciforme</strong> e da Beta-Talassemia, corrigindo
+            diretamente as células-tronco sanguíneas do próprio paciente.
           </div>
         </div>
 
@@ -1320,29 +1988,39 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
+
         <!-- Vídeo 1: Meiose e Recombinação Gênica -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="aspect-video w-full rounded-xl overflow-hidden bg-black/60 shadow-inner">
-            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/VzDMG7ke69g" title="Meiose e Crossing-Over Animação Celular" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/VzDMG7ke69g"
+              title="Meiose e Crossing-Over Animação Celular" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
           </div>
           <div>
             <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">Meiose Celular em 3D</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Visualização tridimensional cinematográfica do alinhamento dos bivalentes, separação das fibras do fuso e formação dos 4 gametas haploides.
+              Visualização tridimensional cinematográfica do alinhamento dos bivalentes, separação das fibras do fuso e
+              formação dos 4 gametas haploides.
             </p>
           </div>
         </div>
 
         <!-- Vídeo 2: Como funciona o CRISPR -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div
+          class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="aspect-video w-full rounded-xl overflow-hidden bg-black/60 shadow-inner">
-            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/jAhjPd4uNFY" title="CRISPR Cas9 Explicado de Forma Didática" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/jAhjPd4uNFY"
+              title="CRISPR Cas9 Explicado de Forma Didática" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
           </div>
           <div>
             <h4 class="font-display font-bold text-base text-slate-900 dark:text-white">CRISPR e a Edição Genética</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Animação detalhada mostrando o encaixe molecular da enzima Cas9 no DNA e como os cientistas podem reescrever o código da vida.
+              Animação detalhada mostrando o encaixe molecular da enzima Cas9 no DNA e como os cientistas podem
+              reescrever o código da vida.
             </p>
           </div>
         </div>
@@ -1355,23 +2033,28 @@
     <!-- ========================================================================== -->
     <section id="fixacao" class="scroll-mt-20 space-y-10">
       <div class="border-b border-bio-200 dark:border-slate-800 pb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-bio-600 dark:text-bio-400">Avaliação Formativa</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-bio-600 dark:text-bio-400">Avaliação
+          Formativa</span>
         <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
           Fixação do Conhecimento: Quiz & Flashcards 3D
         </h2>
       </div>
 
       <!-- QUIZ INTERATIVO COM ALPINE.JS -->
-      <div x-data="quizModule()" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-lg space-y-6">
-        
+      <div x-data="quizModule()"
+        class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-bio-200 dark:border-slate-800 shadow-lg space-y-6">
+
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
-            <span class="text-xs font-bold text-bio-600 dark:text-bio-400 uppercase tracking-wider">Quiz Interativo de Genética</span>
+            <span class="text-xs font-bold text-bio-600 dark:text-bio-400 uppercase tracking-wider">Quiz Interativo de
+              Genética</span>
             <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-0.5">
-              Teste Seus Conhecimentos (Questão <span x-text="currentQuestion + 1"></span> de <span x-text="questions.length"></span>)
+              Teste Seus Conhecimentos (Questão <span x-text="currentQuestion + 1"></span> de <span
+                x-text="questions.length"></span>)
             </h3>
           </div>
-          <span class="px-3 py-1 rounded-full text-xs font-bold bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 font-mono"
+          <span
+            class="px-3 py-1 rounded-full text-xs font-bold bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 font-mono"
             x-text="'Acertos: ' + score">
           </span>
         </div>
@@ -1385,8 +2068,7 @@
           <!-- Alternativas -->
           <div class="space-y-3">
             <template x-for="(opt, idx) in questions[currentQuestion].options" :key="idx">
-              <button @click="selectOption(idx)"
-                :disabled="isAnswered"
+              <button @click="selectOption(idx)" :disabled="isAnswered"
                 class="w-full text-left p-4 rounded-2xl border text-sm font-medium transition flex items-start gap-3"
                 :class="isAnswered 
                   ? (idx === questions[currentQuestion].correct 
@@ -1395,7 +2077,7 @@
                           ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200' 
                           : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-500')) 
                   : 'bg-slate-50 dark:bg-slate-800/60 hover:bg-bio-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'">
-                
+
                 <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border"
                   :class="isAnswered && idx === questions[currentQuestion].correct ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600'"
                   x-text="['A', 'B', 'C', 'D'][idx]">
@@ -1406,15 +2088,20 @@
           </div>
 
           <!-- Caixa Explicativa da Resposta -->
-          <div x-show="isAnswered" class="p-4 rounded-2xl bg-bio-50 dark:bg-bio-950/40 border border-bio-200 dark:border-bio-900/60 text-sm space-y-3">
+          <div x-show="isAnswered"
+            class="p-4 rounded-2xl bg-bio-50 dark:bg-bio-950/40 border border-bio-200 dark:border-bio-900/60 text-sm space-y-3">
             <div class="flex items-center gap-2 font-bold"
               :class="selectedOption === questions[currentQuestion].correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'">
-              <span x-text="selectedOption === questions[currentQuestion].correct ? '✅ Resposta Correta!' : '⚠️ Atenção!'"></span>
+              <span
+                x-text="selectedOption === questions[currentQuestion].correct ? '✅ Resposta Correta!' : '⚠️ Atenção!'"></span>
             </div>
-            <p class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm" x-text="questions[currentQuestion].explanation"></p>
+            <p class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm"
+              x-text="questions[currentQuestion].explanation"></p>
             <div class="flex justify-end pt-2">
-              <button @click="nextQuestion()" class="px-5 py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-sm transition">
-                <span x-text="currentQuestion === questions.length - 1 ? 'Ver Resultado Final' : 'Próxima Questão ➔'"></span>
+              <button @click="nextQuestion()"
+                class="px-5 py-2 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-sm transition">
+                <span
+                  x-text="currentQuestion === questions.length - 1 ? 'Ver Resultado Final' : 'Próxima Questão ➔'"></span>
               </button>
             </div>
           </div>
@@ -1422,15 +2109,18 @@
 
         <!-- Tela de Conclusão do Quiz -->
         <div x-show="completed" class="text-center py-8 space-y-4">
-          <div class="w-16 h-16 rounded-full bg-bio-100 text-bio-600 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center mx-auto text-3xl shadow-sm">
+          <div
+            class="w-16 h-16 rounded-full bg-bio-100 text-bio-600 dark:bg-bio-950 dark:text-bio-300 flex items-center justify-center mx-auto text-3xl shadow-sm">
             🏆
           </div>
           <h4 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Parabéns por Concluir o Quiz!</h4>
           <p class="text-slate-600 dark:text-slate-300 text-base max-w-md mx-auto">
-            Você acertou <strong class="text-bio-600 dark:text-bio-400" x-text="score"></strong> de <strong x-text="questions.length"></strong> questões 
+            Você acertou <strong class="text-bio-600 dark:text-bio-400" x-text="score"></strong> de <strong
+              x-text="questions.length"></strong> questões
             (<span x-text="((score / questions.length) * 100).toFixed(0) + '% de aproveitamento'"></span>).
           </p>
-          <button @click="restartQuiz()" class="px-6 py-2.5 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-sm transition shadow">
+          <button @click="restartQuiz()"
+            class="px-6 py-2.5 rounded-xl bg-bio-600 hover:bg-bio-700 text-white font-semibold text-sm transition shadow">
             Refazer Quiz
           </button>
         </div>
@@ -1451,18 +2141,22 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           <template x-for="(card, cIdx) in cards" :key="cIdx">
             <div class="h-48 perspective-1000 cursor-pointer" @click="flipped[cIdx] = !flipped[cIdx]">
-              <div class="relative w-full h-full duration-500 transform-style-3d rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800"
+              <div
+                class="relative w-full h-full duration-500 transform-style-3d rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800"
                 :class="{ 'rotate-y-180': flipped[cIdx] }">
-                
+
                 <!-- Frente do Card -->
-                <div class="absolute inset-0 w-full h-full backface-hidden p-5 flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border-2 border-transparent hover:border-bio-400 transition">
+                <div
+                  class="absolute inset-0 w-full h-full backface-hidden p-5 flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border-2 border-transparent hover:border-bio-400 transition">
                   <span class="text-[10px] font-bold text-bio-600 uppercase tracking-wider">Conceito Genético</span>
-                  <h5 class="font-display font-bold text-lg text-slate-900 dark:text-white text-center my-auto" x-text="card.front"></h5>
+                  <h5 class="font-display font-bold text-lg text-slate-900 dark:text-white text-center my-auto"
+                    x-text="card.front"></h5>
                   <span class="text-[10px] text-slate-400 text-center">Toque para ver a definição ↻</span>
                 </div>
 
                 <!-- Verso do Card -->
-                <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 p-5 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-bio-800 to-slate-900 text-white border-2 border-bio-500">
+                <div
+                  class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 p-5 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-bio-800 to-slate-900 text-white border-2 border-bio-500">
                   <span class="text-[10px] font-bold text-bio-300 uppercase tracking-wider">Definição Científica</span>
                   <p class="text-xs text-slate-100 leading-relaxed my-auto text-justify" x-text="card.back"></p>
                   <span class="text-[10px] text-bio-300 text-center">Toque para desvirar ↺</span>
@@ -1484,11 +2178,15 @@
         <span>📚</span> Referências Científicas e Normativas da Aula
       </h3>
       <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 list-disc pl-5">
-        <li><strong>Mendel, Gregor.</strong> (1866). <em>Versuche über Pflanzen-Hybriden</em>. Verhandlungen des naturforschenden Vereines in Brünn, Bd. IV für das Jahr 1865, Abhandlungen, 3–47.</li>
-        <li><strong>Campbell, Neil A. & Reece, Jane B.</strong> <em>Biologia</em>. 10ª Edição. Porto Alegre: Artmed, 2015.</li>
+        <li><strong>Mendel, Gregor.</strong> (1866). <em>Versuche über Pflanzen-Hybriden</em>. Verhandlungen des
+          naturforschenden Vereines in Brünn, Bd. IV für das Jahr 1865, Abhandlungen, 3–47.</li>
+        <li><strong>Campbell, Neil A. & Reece, Jane B.</strong> <em>Biologia</em>. 10ª Edição. Porto Alegre: Artmed,
+          2015.</li>
         <li><strong>Alberts, B. et al.</strong> <em>Biologia Molecular da Célula</em>. 6ª Edição. Artmed, 2017.</li>
-        <li><strong>OMIM</strong> (Online Mendelian Inheritance in Man). Johns Hopkins University. Disponível em: omim.org.</li>
-        <li><strong>Brasil. Ministério da Educação.</strong> <em>Base Nacional Comum Curricular (BNCC): Área de Ciências da Natureza para o Ensino Fundamental</em>, Brasília: MEC, 2018.</li>
+        <li><strong>OMIM</strong> (Online Mendelian Inheritance in Man). Johns Hopkins University. Disponível em:
+          omim.org.</li>
+        <li><strong>Brasil. Ministério da Educação.</strong> <em>Base Nacional Comum Curricular (BNCC): Área de Ciências
+            da Natureza para o Ensino Fundamental</em>, Brasília: MEC, 2018.</li>
       </ul>
     </section>
 
@@ -1497,11 +2195,14 @@
   <!-- ========================================================================== -->
   <!-- 4. RODAPÉ INSTITUCIONAL BIO-N-CLASS                                       -->
   <!-- ========================================================================== -->
-  <footer class="mt-20 border-t border-bio-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500 dark:text-slate-400">
-      
+  <footer
+    class="mt-20 border-t border-bio-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10 transition-colors">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500 dark:text-slate-400">
+
       <div class="flex items-center space-x-3">
-        <div class="w-9 h-9 rounded-xl bg-bio-700/10 dark:bg-bio-400/10 flex items-center justify-center p-1 border border-bio-500/20 shadow-sm shrink-0">
+        <div
+          class="w-9 h-9 rounded-xl bg-bio-700/10 dark:bg-bio-400/10 flex items-center justify-center p-1 border border-bio-500/20 shadow-sm shrink-0">
           <img src="../Logo/BioNClass.svg" alt="Bio-N-Class Logo" class="w-full h-full object-contain" />
         </div>
         <div>
@@ -1512,7 +2213,8 @@
 
       <div class="flex items-center space-x-6 text-xs font-medium">
         <a href="#hero" class="hover:text-bio-600 transition">Voltar ao Topo ↑</a>
-        <a href="../OrigemVida_Evolucao/index.html" class="hover:text-bio-600 transition">Aula: Origem da Vida & Evolução ➔</a>
+        <a href="../OrigemVida_Evolucao/index.html" class="hover:text-bio-600 transition">Aula: Origem da Vida &
+          Evolução ➔</a>
       </div>
 
       <p class="text-xs text-center md:text-right">
@@ -1523,4 +2225,5 @@
   </footer>
 
 </body>
+
 </html>
