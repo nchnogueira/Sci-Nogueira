@@ -4898,26 +4898,23 @@
     <!-- SEÇÃO 4: LABORATÓRIO VIRTUAL (SIMULAÇÃO)   -->
     <!-- ========================================== -->
     <section id="laboratorio" class="scroll-mt-20 space-y-6" x-data="{ activeLab: 'darwin' }">
-      <div
-        class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div
-            class="flex items-center gap-2 text-bio-700 dark:text-bio-400 text-sm font-bold uppercase tracking-wider">
-            <span class="p-1.5 rounded-lg bg-bio-100 dark:bg-bio-950/80">04</span>
-            Experimentação Científica • Laboratórios Virtuais
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col gap-6">
+        <div class="max-w-4xl">
+          <div class="flex items-center gap-3 text-bio-700 dark:text-bio-400 text-sm font-bold uppercase tracking-wider">
+            <span class="px-2 py-1 rounded-lg bg-bio-100 dark:bg-bio-950/80">04</span>
+            <span>Experimentação Científica • Laboratórios Virtuais</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black font-display mt-1 text-slate-900 dark:text-white">
-            Laboratórios Virtuais: Modelagem de Sistemas Evolutivos
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black font-display mt-3 text-slate-900 dark:text-white leading-tight">
+            Laboratórios Virtuais: <span class="text-bio-600 dark:text-bio-400">Modelagem de Sistemas Evolutivos</span>
           </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 max-w-2xl leading-relaxed">
             Alterne entre o modelo Darwiniano (seleção natural e custo calórico) e o modelo Lamarckiano (uso, desuso e
             herança somática).
           </p>
         </div>
 
         <!-- Seletor de Laboratórios em Abas Responsivo (Diretriz 2, 3 e 5) -->
-        <div
-          class="flex flex-col sm:flex-row p-1 bg-slate-100 dark:bg-slate-900 rounded-xl gap-1.5 shrink-0 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 w-full sm:w-auto">
+        <div class="flex flex-col md:flex-row p-1.5 bg-slate-100 dark:bg-slate-900/60 rounded-2xl gap-2 shrink-0 text-sm font-semibold border border-slate-200 dark:border-slate-800 w-full overflow-hidden shadow-sm">
           <button @click="activeLab = 'darwin'"
             :class="activeLab === 'darwin' ? 'bg-bio-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
             class="px-3.5 py-2.5 sm:py-2 rounded-lg transition flex items-center justify-center gap-1.5 min-h-[44px]">
