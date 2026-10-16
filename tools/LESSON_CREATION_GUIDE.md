@@ -25,7 +25,7 @@ As aulas são construídas como arquivos HTML únicos (Single Page Applications 
 * **Alpine.js (via CDN):** Para reatividade, estado (ex: controle de abas, modais, quizzes, sliders) e integração entre a interface e os scripts.
 * **p5.js (via CDN):** O motor oficial para construir os **Laboratórios Virtuais e Simulações**.
 * **KaTeX:** Para renderização elegante de equações matemáticas e fórmulas químicas.
-* **Python (`embed_images_html.py`):** Script no projeto usado para converter imagens locais em Base64 no final do arquivo HTML, garantindo que o arquivo seja 100% independente.
+* **Python (`tools/embed_images_html.py`):** Script no projeto usado para converter imagens locais em Base64 no final do arquivo HTML, garantindo que o arquivo seja 100% independente.
 
 ---
 
@@ -103,7 +103,7 @@ Ao receber o prompt do usuário para "Criar uma nova aula sobre o tema X":
 5. **Estruture o HTML Base:** Copie a estrutura (headers, fonts, tailwind config, dark mode setup) baseada no arquivo `OrigemVida_Evolucao/index.html`.
 6. **Escreva o Conteúdo:** Aja como um Ph.D. em biologia/química/física apaixonado pelo ensino. Construa o texto, as metáforas e o vocabulário.
 7. **Projete a Simulação:** Pense profundamente: "Qual sistema físico ou matemático rege esse conceito? Como posso modelá-lo no p5.js de forma que o aluno possa mexer nas variáveis?". Escreva o código do p5.js embarcado no arquivo.
-8. **Finalize as Imagens:** Garanta que todas as tags `<img>` usem imagens locais, e em seguida rode o script `embed_images_html.py` para isolar essas imagens no final do arquivo HTML.
+8. **Finalize as Imagens:** Garanta que todas as tags `<img>` usem imagens locais, e em seguida rode o script `python tools/embed_images_html.py` para isolar essas imagens no final do arquivo HTML.
 9. **Entregue ao usuário** para avaliação e feedback interativo (teste a responsividade e o dark mode).
 
 ---

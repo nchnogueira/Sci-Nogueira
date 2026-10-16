@@ -38,8 +38,12 @@ Acompanhe abaixo o progresso de desenvolvimento das aulas. As aulas concluídas 
 
 ### 🧬 Biologia
 
-- [x] **[Origem da Vida e Estudo da Evolução](OrigemVida_Evolucao/Aula_OrigemVida_%20Evolucao.html)**  
-  *Teorias sobre a abiogênese e biogênese, experimento de Miller-Urey, hipóteses autotrófica e heterotrófica, teorias evolutivas (Lamarckismo vs. Darwinismo/Neodarwinismo) e simulações de seleção natural.*
+- [x] **[Origem da Vida e Estudo da Evolução](OrigemVida_Evolucao/index.html)**  
+  *Teorias sobre a abiogênese e biogênese, experimento de Miller-Urey, hipóteses autotrófica e heterotrófica, teorias evolutivas (Lamarckismo vs. Darwinismo/Neodarwinismo).*
+- [x] **[Simulador Avançado de Seleção Natural](Selecao_Natural/index.html)**  
+  *Simulação estocástica e baseada em agentes com 5 traços fenotípicos quantitativos (Velocidade, Tamanho, Camuflagem, Eficiência Metabólica, Raio de Percepção), distribuições de densidade KDE em tempo real, modo tela cheia e laboratório de mutações.*
+- [x] **[Tipos de Reprodução](Tipos_Reproducao/index.html)**  
+  *Reprodução assexuada vs. sexuada, mecanismos evolutivos, variabilidade genética e estratégias biológicas.*
 - [ ] **Citologia e Organelas Celulares**  
   *Explorador interativo de célula vegetal e animal, transporte de membrana e microscopia virtual.*
 - [x] **[Genética Mendeliana, Divisão Celular e Biotecnologia](Genetica_Mendeliana/index.html)**  
@@ -68,6 +72,8 @@ Acompanhe abaixo o progresso de desenvolvimento das aulas. As aulas concluídas 
 
 ### ⚡ Física
 
+- [x] **[FogueteLab — Simulador de Foguetes de Garrafa PET (MOBFOG)](Fisica_Foguetes/index.html)**  
+  *Cinemática, balística, pressão de gases (reação de vinagre com bicarbonato), 3ª Lei de Newton e simulação de lançamentos de foguetes aquáticos/pressurizados.*
 - [ ] **Cinemática e Movimento em Duas Dimensões**  
   *Lançamento de projéteis, velocidade, aceleração e simulação de trajetórias.*
 - [ ] **Leis de Newton e Dinâmica de Forças**  

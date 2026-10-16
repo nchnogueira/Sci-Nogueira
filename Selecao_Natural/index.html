@@ -74,6 +74,8 @@
               { left: '\\(', right: '\\)', display: false },
               { left: '\\[', right: '\\]', display: true }
             ],
+            ignoredClasses: ['katex-ignore', 'font-mono'],
+            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'input', 'select'],
             throwOnError: false,
             errorColor: '#ef4444',
             strict: false
@@ -146,11 +148,145 @@
         isRunning: window.SIM_CONFIG.isRunning,
         soundEnabled: window.SIM_CONFIG.soundEnabled,
         traits: window.SIM_CONFIG.traits,
+        isFullscreen: false,
+        isSettingsOpen: false,
+
+        init() {
+          document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && this.isFullscreen) {
+              this.exitFullscreen(false);
+            } else {
+              this.scheduleCanvasResize();
+            }
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              if (this.isSettingsOpen) {
+                this.closeSettings();
+              } else if (this.isFullscreen) {
+                this.exitFullscreen(true);
+              }
+            }
+          });
+        },
+
+        scheduleCanvasResize() {
+          const trigger = () => {
+            if (window.resizeP5Canvas) window.resizeP5Canvas();
+          };
+          this.$nextTick(() => {
+            trigger();
+            requestAnimationFrame(trigger);
+            setTimeout(trigger, 60);
+            setTimeout(trigger, 180);
+            setTimeout(trigger, 380);
+          });
+        },
+
+        openFullscreen() {
+          this.isFullscreen = true;
+          window.SIM_CONFIG.isFullscreen = true;
+          document.body.classList.add('overflow-hidden');
+          const el = document.getElementById('simulador-container');
+          if (el && el.requestFullscreen && !document.fullscreenElement) {
+            el.requestFullscreen().then(() => {
+              this.scheduleCanvasResize();
+            }).catch(() => {});
+          }
+          this.scheduleCanvasResize();
+        },
+
+        exitFullscreen(exitNative = true) {
+          this.isFullscreen = false;
+          window.SIM_CONFIG.isFullscreen = false;
+          document.body.classList.remove('overflow-hidden');
+          if (exitNative && document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().then(() => {
+              this.scheduleCanvasResize();
+            }).catch(() => {});
+          }
+          this.scheduleCanvasResize();
+          this.$nextTick(() => {
+            this.scrollToSimulation();
+          });
+        },
+
+        toggleFullscreen() {
+          if (!this.isFullscreen) {
+            this.openFullscreen();
+          } else {
+            this.exitFullscreen(true);
+          }
+        },
+
+        openSettings() {
+          this.isSettingsOpen = true;
+        },
+
+        closeSettings() {
+          this.isSettingsOpen = false;
+        },
+
+        toggleSettings() {
+          this.isSettingsOpen = !this.isSettingsOpen;
+        },
+
+        setSimSpeed(val) {
+          this.simSpeed = Number(val);
+          this.updateParams();
+        },
+
+        applyPreset(presetKeyOrFood, mutation = null, speed = null) {
+          if (typeof presetKeyOrFood === 'string') {
+            const key = presetKeyOrFood.toLowerCase();
+            if (key === 'default') {
+              this.foodCount = 50;
+              this.mutationRate = 20;
+              this.simSpeed = 0.5;
+              this.setAllTraitsVariable();
+            } else if (key === 'fartura') {
+              this.foodCount = 180;
+              this.mutationRate = 20;
+              this.setAllTraitsVariable();
+            } else if (key === 'escassez') {
+              this.foodCount = 10;
+              this.mutationRate = 30;
+              this.setAllTraitsVariable();
+            } else if (key === 'isolar_velocidade') {
+              this.isolateTrait('speed');
+            } else if (key === 'isolar_visao') {
+              this.isolateTrait('sense');
+            } else if (key === 'isolar_massa') {
+              this.isolateTrait('mass');
+            } else if (key === 'isolar_agressao') {
+              this.isolateTrait('aggression');
+            }
+          } else if (typeof presetKeyOrFood === 'number') {
+            this.foodCount = presetKeyOrFood;
+            if (mutation !== null) this.mutationRate = Number(mutation);
+            if (speed !== null) this.simSpeed = Number(speed);
+            this.setAllTraitsVariable();
+          }
+
+          this.updateParams();
+
+          if (!this.isRunning) {
+            this.isRunning = true;
+            window.SIM_CONFIG.isRunning = true;
+          }
+          if (window.audioSynth) {
+            window.audioSynth.resume();
+            window.audioSynth.playSpawn();
+          }
+        },
 
         updateParams() {
           window.SIM_CONFIG.foodCount = Number(this.foodCount);
           window.SIM_CONFIG.mutationRate = Number(this.mutationRate);
           window.SIM_CONFIG.simSpeed = Number(this.simSpeed);
+          if (window.syncFoodSupply) {
+            window.syncFoodSupply(window.SIM_CONFIG.foodCount);
+          }
         },
 
         toggleTrait(traitKey) {
@@ -233,22 +369,6 @@
               target.classList.remove('ring-4', 'ring-bio-500/60', 'shadow-2xl');
             }, 1500);
           }
-        },
-
-        applyPreset(food, mutation, speed = null) {
-          this.foodCount = food;
-          this.mutationRate = mutation;
-          if (speed !== null) this.simSpeed = speed;
-          this.updateParams();
-          if (!this.isRunning) {
-            this.isRunning = true;
-            window.SIM_CONFIG.isRunning = true;
-          }
-          if (window.audioSynth) {
-            window.audioSynth.resume();
-            window.audioSynth.playSpawn();
-          }
-          this.scrollToSimulation();
         },
 
         triggerCataclysmPhase1() {
@@ -1193,6 +1313,30 @@
         }
       }
 
+      // Sincroniza imediatamente a oferta de alimento no campo quando o usuário altera o slider ou preset
+      window.syncFoodSupply = function (targetFoodCount) {
+        if (!foods) return;
+        const desiredCount = Math.max(2, Math.floor(Number(targetFoodCount) * 0.85));
+        let activeUnclaimed = foods.filter(f => !f.eaten && f.claimant === null);
+        let activeTotal = foods.filter(f => !f.eaten).length;
+
+        if (activeTotal < desiredCount) {
+          const toAdd = desiredCount - activeTotal;
+          for (let i = 0; i < toAdd; i++) {
+            spawnFoodItem(false);
+          }
+        } else if (activeTotal > targetFoodCount && activeUnclaimed.length > 0) {
+          let toRemove = activeTotal - Math.max(2, Math.floor(Number(targetFoodCount)));
+          for (let i = foods.length - 1; i >= 0 && toRemove > 0; i--) {
+            if (!foods[i].eaten && foods[i].claimant === null) {
+              foods.splice(i, 1);
+              toRemove--;
+            }
+          }
+        }
+        updateHUD();
+      };
+
       // Função para sincronizar um traço fixado imediatamente a todas as criaturas vivas
       window.applyFixedTraitToLiving = function (traitKey, fixedVal) {
         if (!creatures || creatures.length === 0) return;
@@ -1266,6 +1410,13 @@
         const statAggr = document.getElementById('stat-aggr');
         if (statMass) statMass.innerText = avgMass;
         if (statAggr) statAggr.innerText = avgAggr;
+
+        const fsGen = document.getElementById('fs-gen');
+        const fsPop = document.getElementById('fs-pop');
+        const fsDay = document.getElementById('fs-day');
+        if (fsGen) fsGen.innerText = window.SIM_STATS.generation;
+        if (fsPop) fsPop.innerText = activePop;
+        if (fsDay) fsDay.innerText = currentDay;
 
         if (statTimer) {
           if (activePop > 0) {
@@ -1529,52 +1680,131 @@
           }
         });
 
+        const stratShortMap = {
+          'Coletor Econômico': '🌿 Coletor',
+          'Generalista Equilibrado': '⚖️ Generalista',
+          'Tanque Disputador': '🛡️ Tanque',
+          'Caçador Hiperveloz': '⚡ Caçador'
+        };
+
         const avgColorBadge = document.getElementById('avg-color-badge');
         if (avgColorBadge) {
           if (activePop > 0) {
             let pct = Math.round((maxCount / activePop) * 100);
-            avgColorBadge.innerText = `${dominantStrat} (${pct}%)`;
+            let sLabel = stratShortMap[dominantStrat] || dominantStrat;
+            avgColorBadge.innerText = `${sLabel} • ${pct}%`;
           } else {
-            avgColorBadge.innerText = 'Nenhuma';
+            avgColorBadge.innerText = 'Inativa';
           }
         }
 
+        // Atualiza percentuais das 4 estratégias no rodapé do cartão
+        const elCol = document.getElementById('density-min-c');
+        const elGen = document.getElementById('density-mid-c');
+        const elTan = document.getElementById('density-tan-c');
+        const elCac = document.getElementById('density-max-c');
+        if (activePop > 0) {
+          let pColPct = Math.round((stratCounts['Coletor Econômico'] / activePop) * 100);
+          let pGenPct = Math.round((stratCounts['Generalista Equilibrado'] / activePop) * 100);
+          let pTanPct = Math.round((stratCounts['Tanque Disputador'] / activePop) * 100);
+          let pCacPct = Math.round((stratCounts['Caçador Hiperveloz'] / activePop) * 100);
+          if (elCol) elCol.innerText = `🌿 ${pColPct}%`;
+          if (elGen) elGen.innerText = `⚖️ ${pGenPct}%`;
+          if (elTan) elTan.innerText = `🛡️ ${pTanPct}%`;
+          if (elCac) elCac.innerText = `⚡ ${pCacPct}%`;
+        } else {
+          if (elCol) elCol.innerText = '🌿 0%';
+          if (elGen) elGen.innerText = '⚖️ 0%';
+          if (elTan) elTan.innerText = '🛡️ 0%';
+          if (elCac) elCac.innerText = '⚡ 0%';
+        }
+
         const cvStrat = document.getElementById('density-canvas-c');
-        if (cvStrat && activePop > 0) {
+        if (cvStrat) {
           const ctx = cvStrat.getContext('2d');
-          const w = cvStrat.width;
-          const h = cvStrat.height;
-          ctx.clearRect(0, 0, w, h);
+          const dpr = window.devicePixelRatio || 1;
+          const rect = cvStrat.getBoundingClientRect();
+          const displayW = rect.width > 0 ? rect.width : 280;
+          const displayH = rect.height > 0 ? rect.height : 32;
 
-          let pCol = (stratCounts['Coletor Econômico'] / activePop);
-          let pGen = (stratCounts['Generalista Equilibrado'] / activePop);
-          let pTan = (stratCounts['Tanque Disputador'] / activePop);
-          let pCac = (stratCounts['Caçador Hiperveloz'] / activePop);
+          if (cvStrat.width !== Math.round(displayW * dpr) || cvStrat.height !== Math.round(displayH * dpr)) {
+            cvStrat.width = Math.round(displayW * dpr);
+            cvStrat.height = Math.round(displayH * dpr);
+          }
 
-          let x0 = 8;
-          let barW = w - 16;
-          let barH = 16;
-          let y0 = (h - barH) / 2;
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, displayW, displayH);
 
-          let wCol = barW * pCol;
-          let wGen = barW * pGen;
-          let wTan = barW * pTan;
-          let wCac = barW * pCac;
+          if (activePop > 0) {
+            let pCol = (stratCounts['Coletor Econômico'] / activePop);
+            let pGen = (stratCounts['Generalista Equilibrado'] / activePop);
+            let pTan = (stratCounts['Tanque Disputador'] / activePop);
+            let pCac = (stratCounts['Caçador Hiperveloz'] / activePop);
 
-          // Renderiza as 4 barras de cor proporcionais
-          ctx.fillStyle = '#0ea5e9'; // Coletor (Azul)
-          ctx.fillRect(x0, y0, wCol, barH);
-          ctx.fillStyle = '#a855f7'; // Generalista (Roxo)
-          ctx.fillRect(x0 + wCol, y0, wGen, barH);
-          ctx.fillStyle = '#f43f5e'; // Tanque (Rosa/Vermelho)
-          ctx.fillRect(x0 + wCol + wGen, y0, wTan, barH);
-          ctx.fillStyle = '#f59e0b'; // Caçador (Amarelo)
-          ctx.fillRect(x0 + wCol + wGen + wTan, y0, wCac, barH);
+            let x0 = 4;
+            let barW = displayW - 8;
+            let barH = 14;
+            let y0 = (displayH - barH) / 2;
 
-          // Contorno da barra
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(x0, y0, barW, barH);
+            let wCol = Math.round(barW * pCol);
+            let wGen = Math.round(barW * pGen);
+            let wTan = Math.round(barW * pTan);
+            let wCac = Math.max(0, barW - (wCol + wGen + wTan));
+
+            // Trilha de fundo arredondada e máscara de corte
+            ctx.beginPath();
+            if (ctx.roundRect) {
+              ctx.roundRect(x0, y0, barW, barH, 4);
+            } else {
+              ctx.rect(x0, y0, barW, barH);
+            }
+            ctx.fillStyle = '#090d16';
+            ctx.fill();
+            ctx.clip();
+
+            // Segmentos proporcionais das 4 estratégias
+            let curX = x0;
+            if (wCol > 0) {
+              ctx.fillStyle = '#0ea5e9'; // Coletor (Azul)
+              ctx.fillRect(curX, y0, wCol, barH);
+              curX += wCol;
+            }
+            if (wGen > 0) {
+              ctx.fillStyle = '#a855f7'; // Generalista (Roxo)
+              ctx.fillRect(curX, y0, wGen, barH);
+              curX += wGen;
+            }
+            if (wTan > 0) {
+              ctx.fillStyle = '#f43f5e'; // Tanque (Rosa/Vermelho)
+              ctx.fillRect(curX, y0, wTan, barH);
+              curX += wTan;
+            }
+            if (wCac > 0) {
+              ctx.fillStyle = '#f59e0b'; // Caçador (Amarelo)
+              ctx.fillRect(curX, y0, wCac, barH);
+            }
+
+            // Borda refinada do contorno
+            ctx.restore();
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            ctx.beginPath();
+            if (ctx.roundRect) {
+              ctx.roundRect(x0, y0, barW, barH, 4);
+            } else {
+              ctx.rect(x0, y0, barW, barH);
+            }
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = '#64748b';
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('População Inativa', displayW / 2, displayH / 2 + 3);
+          }
+          ctx.restore();
         }
 
         // Monitor de Recursos vs. População
@@ -1614,28 +1844,69 @@
 
       // Instância P5.js com renderização contínua e HUD interativo
       const sketch = function (p) {
+        window.resizeP5Canvas = function () {
+          const container = document.getElementById('p5-canvas-container');
+          if (container && p && p.resizeCanvas) {
+            const isFull = window.SIM_CONFIG && window.SIM_CONFIG.isFullscreen;
+            const rect = container.getBoundingClientRect();
+            const targetW = Math.floor(rect.width) || container.clientWidth || 800;
+            let targetH;
+            if (isFull) {
+              const fullContainerH = Math.floor(rect.height) || container.clientHeight;
+              targetH = fullContainerH > 200 ? fullContainerH : Math.max(380, window.innerHeight - 135);
+            } else {
+              targetH = window.innerWidth < 640 ? 320 : 460;
+            }
+            if (targetW > 50 && targetH > 50 && (targetW !== canvasW || targetH !== canvasH)) {
+              const oldW = canvasW || targetW;
+              const oldH = canvasH || targetH;
+              canvasW = targetW;
+              canvasH = targetH;
+              p.resizeCanvas(canvasW, canvasH);
+
+              const scaleX = oldW > 0 ? canvasW / oldW : 1;
+              const scaleY = oldH > 0 ? canvasH / oldH : 1;
+
+              if (creatures && creatures.length > 0) {
+                creatures.forEach(c => {
+                  c.x = Math.max(20, Math.min(canvasW - 20, c.x * scaleX));
+                  c.y = Math.max(20, Math.min(canvasH - 20, c.y * scaleY));
+                });
+              }
+              if (foods && foods.length > 0) {
+                foods.forEach(f => {
+                  f.x = Math.max(18, Math.min(canvasW - 18, f.x * scaleX));
+                  f.y = Math.max(18, Math.min(canvasH - 18, f.y * scaleY));
+                });
+              }
+              updateHUD();
+            }
+          }
+        };
+
         p.setup = function () {
           const container = document.getElementById('p5-canvas-container');
-          canvasW = container ? container.clientWidth : 800;
-          canvasH = window.innerWidth < 640 ? 320 : 460;
+          const isFull = window.SIM_CONFIG && window.SIM_CONFIG.isFullscreen;
+          canvasW = container ? (container.clientWidth || 800) : 800;
+          canvasH = isFull ? Math.max(380, window.innerHeight - 135) : (window.innerWidth < 640 ? 320 : 460);
           let canvas = p.createCanvas(canvasW, canvasH);
           canvas.parent('p5-canvas-container');
           p.frameRate(60);
+
+          if (container && window.ResizeObserver) {
+            const ro = new ResizeObserver(() => {
+              if (window.resizeP5Canvas) window.resizeP5Canvas();
+            });
+            ro.observe(container);
+          }
 
           // Inicializar ecossistema
           window.resetP5Sim();
         };
 
         p.windowResized = function () {
-          const container = document.getElementById('p5-canvas-container');
-          if (container) {
-            const targetW = container.clientWidth;
-            const targetH = window.innerWidth < 640 ? 320 : 460;
-            if (targetW !== canvasW || targetH !== canvasH) {
-              canvasW = targetW;
-              canvasH = targetH;
-              p.resizeCanvas(canvasW, canvasH);
-            }
+          if (window.resizeP5Canvas) {
+            window.resizeP5Canvas();
           }
         };
 
@@ -2129,6 +2400,22 @@
     ::-webkit-scrollbar-thumb {
       background: #10b981;
       border-radius: 4px;
+    }
+
+    /* Barra de rolagem refinada para a barra lateral */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.7);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.9);
     }
 
     *,
@@ -2650,308 +2937,226 @@
 
       <!-- Container do Simulador + Controles com Alpine.js -->
       <div id="simulador-container"
-        class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden transition-all duration-500"
-        x-data="simulationControls()">
-        <!-- Painel de Sliders e Controles Superiores -->
-        <div
-          class="p-4 sm:p-6 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        class="bg-white dark:bg-slate-900 relative"
+        :class="isFullscreen ? 'fixed inset-0 z-50 w-screen h-screen rounded-none border-none overflow-hidden bg-slate-950 flex flex-col' : 'rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden'"
+        x-data="simulationControls()"
+        x-init="init()">
 
-          <!-- Slider 1: Quantidade de Comida (Pressão Seletiva) -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <label for="foodSlider" class="text-slate-700 dark:text-slate-200">Disponibilidade de Alimento:</label>
-              <span class="text-bio-600 dark:text-bio-400 font-mono font-bold" x-text="foodCount"></span>
-            </div>
-            <input id="foodSlider" type="range" min="2" max="250" step="2" x-model.number="foodCount"
-              @input="updateParams()"
-              class="w-full accent-bio-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg">
-            <div class="flex justify-between text-[10px] text-slate-400">
-              <span class="text-red-500 font-medium">Extinção Severa (2)</span>
-              <span class="text-emerald-500 font-medium">Superabundância (250)</span>
+        <!-- ============================================================== -->
+        <!-- 1. CABEÇALHO EXCLUSIVO DO MODO TELA CHEIA                      -->
+        <!-- ============================================================== -->
+        <div x-show="isFullscreen"
+          class="h-14 bg-slate-900/95 border-b border-slate-800 px-3 sm:px-5 flex items-center justify-between flex-shrink-0 z-20 shadow-md">
+          <!-- Esquerda: Identidade & Telemetria Resumida -->
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="p-1.5 rounded-lg bg-bio-600/20 text-bio-400 border border-bio-500/30 text-base">🧬</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-display font-bold text-xs sm:text-sm text-white">
+                  Simulador de Seleção Natural
+                </h2>
+                <span class="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-bio-950 border border-bio-800/60 text-bio-300 hidden sm:inline">
+                  Tela Cheia
+                </span>
+              </div>
+              <div class="text-[10px] text-slate-400 flex items-center gap-2 font-mono">
+                <span>Gen: <strong class="text-white" id="fs-gen">1</strong></span>
+                <span>•</span>
+                <span>Pop: <strong class="text-bio-400" id="fs-pop">24</strong></span>
+                <span>•</span>
+                <span>Ciclo: <strong class="text-emerald-400" id="fs-day">Dia 1</strong></span>
+              </div>
             </div>
           </div>
 
-          <!-- Slider 2: Taxa de Mutação Genética -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <label for="mutationSlider" class="text-slate-700 dark:text-slate-200">Taxa de Mutação:</label>
-              <span class="text-bio-600 dark:text-bio-400 font-mono" x-text="mutationRate + '%'"></span>
-            </div>
-            <input id="mutationSlider" type="range" min="5" max="60" step="5" x-model.number="mutationRate"
-              @input="updateParams()"
-              class="w-full accent-bio-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg">
-            <div class="flex justify-between text-[10px] text-slate-400">
-              <span>Estável (5%)</span>
-              <span>Alta Variação (60%)</span>
-            </div>
-          </div>
-
-          <!-- Slider 3: Velocidade do Tempo / Simulação -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs font-semibold">
-              <label for="speedSlider" class="text-slate-700 dark:text-slate-200">Velocidade da Simulação:</label>
-              <span class="text-bio-600 dark:text-bio-400 font-mono font-bold" x-text="simSpeed + 'x'"></span>
-            </div>
-            <input id="speedSlider" type="range" min="0.25" max="10" step="0.25" x-model.number="simSpeed"
-              @input="updateParams()"
-              class="w-full accent-bio-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg">
-            <div class="flex justify-between text-[10px] text-slate-400">
-              <span class="text-blue-500 font-medium">0.25x (Super Lenta)</span>
-              <span class="text-emerald-500 font-medium">0.5x (Padrão)</span>
-              <span class="text-amber-500 font-medium">10x (Ultra Acelerado)</span>
-            </div>
-          </div>
-
-          <!-- Botões de Ação: Pausar, Reiniciar, Alternar Áudio (Diretriz 5 - Touch Acessível) -->
-          <div class="flex items-center gap-2 pt-2 sm:pt-0">
+          <!-- Centro: Controles de Execução Rápida -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
             <button @click="togglePlay()"
-              class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow min-h-[44px] active:scale-95"
-              :class="isRunning ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-bio-600 hover:bg-bio-500 text-white'">
+              class="py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm active:scale-95"
+              :class="isRunning ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-bio-600 hover:bg-bio-500 text-slate-950'">
+              <span x-text="isRunning ? '⏸️ Pausar' : '▶️ Play'"></span>
+            </button>
+
+            <!-- Seletor Rápido de Velocidade -->
+            <div class="hidden md:flex items-center bg-slate-800/90 border border-slate-700 rounded-lg p-0.5 text-[11px] font-mono">
+              <button @click="setSimSpeed(0.5)" class="px-2 py-1 rounded transition" :class="simSpeed === 0.5 ? 'bg-bio-600 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'">0.5x</button>
+              <button @click="setSimSpeed(1)" class="px-2 py-1 rounded transition" :class="simSpeed === 1 ? 'bg-bio-600 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'">1x</button>
+              <button @click="setSimSpeed(2)" class="px-2 py-1 rounded transition" :class="simSpeed === 2 ? 'bg-bio-600 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'">2x</button>
+              <button @click="setSimSpeed(5)" class="px-2 py-1 rounded transition" :class="simSpeed === 5 ? 'bg-bio-600 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'">5x</button>
+            </div>
+
+            <button @click="resetPopulation()"
+              class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition active:scale-95"
+              title="Reiniciar Ecossistema">
+              🔄
+            </button>
+            <button @click="toggleSound()"
+              class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition active:scale-95"
+              :title="soundEnabled ? 'Silenciar Áudio' : 'Ativar Áudio'">
+              <span x-text="soundEnabled ? '🔊' : '🔇'"></span>
+            </button>
+          </div>
+
+          <!-- Direita: Abrir Configurações & Sair da Tela Cheia -->
+          <div class="flex items-center gap-2">
+            <button @click="openSettings()"
+              class="py-1.5 px-3 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 border border-indigo-500/40 shadow-sm active:scale-95"
+              title="Ajustar Parâmetros e Traços Genéticos">
+              <span>⚙️ Configurações e Genes</span>
+            </button>
+
+            <button @click="exitFullscreen()"
+              class="py-1.5 px-3 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-bold transition flex items-center gap-1.5 border border-rose-500/50 shadow-sm active:scale-95"
+              title="Sair do modo tela cheia (ESC)">
+              <span>⬅ Sair da Tela Cheia</span>
+              <span class="text-[10px] opacity-75 font-mono hidden sm:inline">[ESC]</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 2. CABEÇALHO NA PÁGINA PADRÃO                                  -->
+        <!-- ============================================================== -->
+        <div x-show="!isFullscreen"
+          class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-bio-600/20 text-bio-600 dark:text-bio-400 border border-bio-500/30 text-lg shadow-sm">🔬</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold font-display text-slate-900 dark:text-white flex items-center gap-2">
+                <span>Laboratório Virtual de Seleção Natural</span>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 border border-bio-300 dark:border-bio-800">
+                  Simulação Evolutiva P5.js
+                </span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Ajuste os parâmetros ecológicos nos controles abaixo ou no menu de configurações e explore a evolução adaptativa em tempo real.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ações Rápidas na Página Normal -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <button @click="togglePlay()"
+              class="py-2 px-3.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm min-h-[40px] active:scale-95"
+              :class="isRunning ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-bio-600 hover:bg-bio-500 text-slate-950'">
               <span x-text="isRunning ? '⏸️ Pausar' : '▶️ Continuar'"></span>
             </button>
+
             <button @click="resetPopulation()"
-              class="py-2.5 px-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition min-h-[44px] flex items-center justify-center active:scale-95"
+              class="py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition min-h-[40px] flex items-center justify-center active:scale-95"
               title="Reiniciar Ecossistema do Zero">
               🔄 Reiniciar
             </button>
+
             <button @click="toggleSound()"
-              class="py-2.5 px-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1 min-h-[44px] active:scale-95"
-              :title="soundEnabled ? 'Silenciar Efeitos Sonoros' : 'Ativar Efeitos Sonoros'">
+              class="py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1 min-h-[40px] active:scale-95"
+              :title="soundEnabled ? 'Silenciar Áudio' : 'Ativar Áudio'">
               <span x-text="soundEnabled ? '🔊 Som' : '🔇 Mudo'"></span>
             </button>
-          </div>
 
-        </div>
+            <button @click="openSettings()"
+              class="py-2 px-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold transition flex items-center gap-1.5 shadow-sm min-h-[40px] active:scale-95"
+              title="Abrir Menu de Configurações e Engenharia Genética">
+              <span>⚙️ Configurações e Genes</span>
+            </button>
 
-        <!-- PAINEL DE CONTROLE DE TRAÇOS & ISOLAMENTO DE VARIÁVEIS -->
-        <div
-          class="p-4 sm:p-5 bg-emerald-50/50 dark:bg-slate-900/80 border-b border-bio-200/80 dark:border-slate-800 space-y-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2">
-              <span class="p-1.5 rounded-lg bg-bio-600 text-white text-sm shadow-sm">🔬</span>
-              <div>
-                <h3
-                  class="text-xs sm:text-sm font-bold font-display text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>Personalização de Características & Isolamento de Variáveis</span>
-                  <span
-                    class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-bio-100 text-bio-800 dark:bg-bio-950 dark:text-bio-300 border border-bio-300 dark:border-bio-800">
-                    Controle Experimental
-                  </span>
-                </h3>
-                <p class="text-[11px] text-slate-600 dark:text-slate-400">
-                  Ligue ou desligue o toggle de cada característica. Ao desligar, o valor fica <strong>fixo</strong>
-                  para avaliar o efeito individual da variável em estudo.
-                </p>
-              </div>
-            </div>
-
-            <!-- Botões rápidos de controle geral -->
-            <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
-              <button @click="setAllTraitsVariable()"
-                class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-bio-500 hover:text-bio-600 dark:hover:text-bio-400 transition shadow-sm active:scale-95">
-                ✨ Ativar Todas (Múltiplos Traços)
-              </button>
-            </div>
-          </div>
-
-          <!-- Grade com os 4 cards de Traços Genéticos Ativos -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-
-            <!-- Traço 1: Velocidade -->
-            <div class="p-3 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-2.5"
-              :class="traits.speed.variable ? 'bg-white dark:bg-slate-800/90 border-amber-300 dark:border-amber-700/60 ring-1 ring-amber-400/30' : 'bg-slate-100/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 opacity-90'">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-base">⚡</span>
-                  <div>
-                    <span class="text-xs font-bold text-slate-900 dark:text-white block leading-tight">Velocidade
-                      ($v$)</span>
-                    <span class="text-[10px] font-mono"
-                      :class="traits.speed.variable ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-500 dark:text-slate-400'"
-                      x-text="traits.speed.variable ? 'Variável (Mutação ON)' : 'Fixada: ' + Number(traits.speed.defaultValue).toFixed(1) + ' px/f'"></span>
-                  </div>
-                </div>
-                <!-- Toggle Switch -->
-                <button @click="toggleTrait('speed')" type="button" role="switch" :aria-checked="traits.speed.variable"
-                  class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
-                  :class="traits.speed.variable ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'"
-                  :title="traits.speed.variable ? 'Desligar para fixar a velocidade' : 'Ligar para permitir mutação na velocidade'">
-                  <span aria-hidden="true"
-                    class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
-                    :class="traits.speed.variable ? 'translate-x-5' : 'translate-x-0'"></span>
-                </button>
-              </div>
-
-              <!-- Slider para escolher valor quando fixado -->
-              <div class="space-y-1 pt-1 border-t border-slate-100 dark:border-slate-700/50">
-                <div class="flex justify-between text-[10px]">
-                  <span class="text-slate-500 dark:text-slate-400">Valor Fixo:</span>
-                  <span class="font-mono font-bold text-amber-600 dark:text-amber-400"
-                    x-text="Number(traits.speed.defaultValue).toFixed(1) + ' px/f'"></span>
-                </div>
-                <input type="range" :min="traits.speed.min" :max="traits.speed.max" :step="traits.speed.step"
-                  x-model.number="traits.speed.defaultValue" @input="updateTraitDefault('speed', $event.target.value)"
-                  :disabled="traits.speed.variable"
-                  :class="traits.speed.variable ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer accent-amber-500'"
-                  class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg">
-              </div>
-
-              <!-- Botão de Isolamento Exclusivo -->
-              <button @click="isolateTrait('speed')"
-                class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border shadow-xs"
-                :class="traits.speed.variable && !traits.mass.variable && !traits.sense.variable && !traits.aggression.variable ? 'bg-amber-500 text-slate-950 border-amber-600 font-extrabold' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400'">
-                <span>🎯 Isolar Velocidade</span>
-              </button>
-            </div>
-
-            <!-- Traço 2: Massa -->
-            <div class="p-3 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-2.5"
-              :class="traits.mass.variable ? 'bg-white dark:bg-slate-800/90 border-sky-300 dark:border-sky-700/60 ring-1 ring-sky-400/30' : 'bg-slate-100/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 opacity-90'">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-base">⚖️</span>
-                  <div>
-                    <span class="text-xs font-bold text-slate-900 dark:text-white block leading-tight">Massa
-                      ($m$)</span>
-                    <span class="text-[10px] font-mono"
-                      :class="traits.mass.variable ? 'text-sky-600 dark:text-sky-400 font-bold' : 'text-slate-500 dark:text-slate-400'"
-                      x-text="traits.mass.variable ? 'Variável (Mutação ON)' : 'Fixada: ' + Number(traits.mass.defaultValue).toFixed(1) + ' un'"></span>
-                  </div>
-                </div>
-                <!-- Toggle Switch -->
-                <button @click="toggleTrait('mass')" type="button" role="switch" :aria-checked="traits.mass.variable"
-                  class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
-                  :class="traits.mass.variable ? 'bg-sky-500' : 'bg-slate-300 dark:bg-slate-700'"
-                  :title="traits.mass.variable ? 'Desligar para fixar a massa' : 'Ligar para permitir mutação na massa'">
-                  <span aria-hidden="true"
-                    class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
-                    :class="traits.mass.variable ? 'translate-x-5' : 'translate-x-0'"></span>
-                </button>
-              </div>
-
-              <!-- Slider para escolher valor quando fixado -->
-              <div class="space-y-1 pt-1 border-t border-slate-100 dark:border-slate-700/50">
-                <div class="flex justify-between text-[10px]">
-                  <span class="text-slate-500 dark:text-slate-400">Valor Fixo:</span>
-                  <span class="font-mono font-bold text-sky-600 dark:text-sky-400"
-                    x-text="Number(traits.mass.defaultValue).toFixed(1) + ' un'"></span>
-                </div>
-                <input type="range" :min="traits.mass.min" :max="traits.mass.max" :step="traits.mass.step"
-                  x-model.number="traits.mass.defaultValue" @input="updateTraitDefault('mass', $event.target.value)"
-                  :disabled="traits.mass.variable"
-                  :class="traits.mass.variable ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer accent-sky-500'"
-                  class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg">
-              </div>
-
-              <!-- Botão de Isolamento Exclusivo -->
-              <button @click="isolateTrait('mass')"
-                class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border shadow-xs"
-                :class="traits.mass.variable && !traits.speed.variable && !traits.sense.variable && !traits.aggression.variable ? 'bg-sky-500 text-slate-950 border-sky-600 font-extrabold' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400'">
-                <span>🎯 Isolar Massa</span>
-              </button>
-            </div>
-
-            <!-- Traço 3: Sensibilidade -->
-            <div class="p-3 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-2.5"
-              :class="traits.sense.variable ? 'bg-white dark:bg-slate-800/90 border-emerald-300 dark:border-emerald-700/60 ring-1 ring-emerald-400/30' : 'bg-slate-100/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 opacity-90'">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-base">👁️</span>
-                  <div>
-                    <span class="text-xs font-bold text-slate-900 dark:text-white block leading-tight">Sensibilidade
-                      ($s$)</span>
-                    <span class="text-[10px] font-mono"
-                      :class="traits.sense.variable ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-slate-500 dark:text-slate-400'"
-                      x-text="traits.sense.variable ? 'Variável (Mutação ON)' : 'Fixada: ' + Math.round(traits.sense.defaultValue) + ' px'"></span>
-                  </div>
-                </div>
-                <!-- Toggle Switch -->
-                <button @click="toggleTrait('sense')" type="button" role="switch" :aria-checked="traits.sense.variable"
-                  class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
-                  :class="traits.sense.variable ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'"
-                  :title="traits.sense.variable ? 'Desligar para fixar a sensibilidade' : 'Ligar para permitir mutação na sensibilidade'">
-                  <span aria-hidden="true"
-                    class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
-                    :class="traits.sense.variable ? 'translate-x-5' : 'translate-x-0'"></span>
-                </button>
-              </div>
-
-              <!-- Slider para escolher valor quando fixado -->
-              <div class="space-y-1 pt-1 border-t border-slate-100 dark:border-slate-700/50">
-                <div class="flex justify-between text-[10px]">
-                  <span class="text-slate-500 dark:text-slate-400">Valor Fixo:</span>
-                  <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400"
-                    x-text="Math.round(traits.sense.defaultValue) + ' px'"></span>
-                </div>
-                <input type="range" :min="traits.sense.min" :max="traits.sense.max" :step="traits.sense.step"
-                  x-model.number="traits.sense.defaultValue" @input="updateTraitDefault('sense', $event.target.value)"
-                  :disabled="traits.sense.variable"
-                  :class="traits.sense.variable ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer accent-emerald-500'"
-                  class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg">
-              </div>
-
-              <!-- Botão de Isolamento Exclusivo -->
-              <button @click="isolateTrait('sense')"
-                class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border shadow-xs"
-                :class="traits.sense.variable && !traits.speed.variable && !traits.mass.variable && !traits.aggression.variable ? 'bg-emerald-500 text-slate-950 border-emerald-600 font-extrabold' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'">
-                <span>🎯 Isolar Visão</span>
-              </button>
-            </div>
-
-            <!-- Traço 4: Agressividade -->
-            <div class="p-3 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-2.5"
-              :class="traits.aggression.variable ? 'bg-white dark:bg-slate-800/90 border-rose-300 dark:border-rose-700/60 ring-1 ring-rose-400/30' : 'bg-slate-100/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 opacity-90'">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-base">⚔️</span>
-                  <div>
-                    <span class="text-xs font-bold text-slate-900 dark:text-white block leading-tight">Agressividade
-                      ($a$)</span>
-                    <span class="text-[10px] font-mono"
-                      :class="traits.aggression.variable ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-500 dark:text-slate-400'"
-                      x-text="traits.aggression.variable ? 'Variável (Mutação ON)' : 'Fixada: ' + Number(traits.aggression.defaultValue).toFixed(1)"></span>
-                  </div>
-                </div>
-                <!-- Toggle Switch -->
-                <button @click="toggleTrait('aggression')" type="button" role="switch"
-                  :aria-checked="traits.aggression.variable"
-                  class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
-                  :class="traits.aggression.variable ? 'bg-rose-500' : 'bg-slate-300 dark:bg-slate-700'"
-                  :title="traits.aggression.variable ? 'Desligar para fixar a agressividade' : 'Ligar para permitir mutação na agressividade'">
-                  <span aria-hidden="true"
-                    class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
-                    :class="traits.aggression.variable ? 'translate-x-5' : 'translate-x-0'"></span>
-                </button>
-              </div>
-
-              <!-- Slider para escolher valor quando fixado -->
-              <div class="space-y-1 pt-1 border-t border-slate-100 dark:border-slate-700/50">
-                <div class="flex justify-between text-[10px]">
-                  <span class="text-slate-500 dark:text-slate-400">Valor Fixo:</span>
-                  <span class="font-mono font-bold text-rose-600 dark:text-rose-400"
-                    x-text="Number(traits.aggression.defaultValue).toFixed(1)"></span>
-                </div>
-                <input type="range" :min="traits.aggression.min" :max="traits.aggression.max"
-                  :step="traits.aggression.step" x-model.number="traits.aggression.defaultValue"
-                  @input="updateTraitDefault('aggression', $event.target.value)" :disabled="traits.aggression.variable"
-                  :class="traits.aggression.variable ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer accent-rose-500'"
-                  class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg">
-              </div>
-
-              <!-- Botão de Isolamento Exclusivo -->
-              <button @click="isolateTrait('aggression')"
-                class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border shadow-xs"
-                :class="traits.aggression.variable && !traits.speed.variable && !traits.mass.variable && !traits.sense.variable ? 'bg-rose-500 text-slate-950 border-rose-600 font-extrabold' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-rose-400'">
-                <span>🎯 Isolar Agressão</span>
-              </button>
-            </div>
-
+            <button @click="openFullscreen()"
+              class="py-2 px-4 rounded-xl bg-gradient-to-r from-bio-600 to-emerald-500 hover:from-bio-500 hover:to-emerald-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-md min-h-[40px] active:scale-95 ring-2 ring-bio-500/30"
+              title="Expandir simulação para tela cheia imersiva">
+              <span>🖥️ Abrir em Tela Cheia</span>
+            </button>
           </div>
         </div>
 
-        <!-- Painel de Métricas e Telemetria em Tempo Real -->
+        <!-- ============================================================== -->
+        <!-- 3. SLIDERS RÁPIDOS DE CONTROLE DIRETO (SEMPRE VISÍVEIS)        -->
+        <!-- ============================================================== -->
         <div
-          class="px-4 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          class="bg-slate-50/70 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-4 gap-3 items-center text-xs flex-shrink-0"
+          :class="isFullscreen ? 'px-4 py-2 bg-slate-900/90 border-slate-800' : 'p-4'">
+          <!-- Slider Alimentos -->
+          <div class="space-y-1">
+            <div class="flex justify-between items-center font-semibold">
+              <label for="slider-food" class="text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer">
+                <span>🍏</span> <span>Alimentos no Campo:</span>
+              </label>
+              <span class="text-bio-600 dark:text-bio-400 font-mono font-bold" x-text="foodCount"></span>
+            </div>
+            <input id="slider-food" type="range" min="2" max="250" step="2" x-model.number="foodCount" @input="updateParams()"
+              aria-label="Quantidade de alimentos no campo"
+              :aria-valuenow="foodCount" aria-valuemin="2" aria-valuemax="250"
+              class="w-full accent-bio-600 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg">
+            <div class="flex justify-between text-[10px] text-slate-400" x-show="!isFullscreen">
+              <span>Escassez (2)</span>
+              <span>Abundância (250)</span>
+            </div>
+          </div>
+
+          <!-- Slider Mutação -->
+          <div class="space-y-1">
+            <div class="flex justify-between items-center font-semibold">
+              <label for="slider-mutation" class="text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer">
+                <span>🧬</span> <span>Taxa de Mutação:</span>
+              </label>
+              <span class="text-bio-600 dark:text-bio-400 font-mono font-bold" x-text="mutationRate + '%'"></span>
+            </div>
+            <input id="slider-mutation" type="range" min="5" max="60" step="5" x-model.number="mutationRate" @input="updateParams()"
+              aria-label="Taxa de mutação percentual"
+              :aria-valuenow="mutationRate" aria-valuemin="5" aria-valuemax="60"
+              class="w-full accent-bio-600 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg">
+            <div class="flex justify-between text-[10px] text-slate-400" x-show="!isFullscreen">
+              <span>Estável (5%)</span>
+              <span>Alta (60%)</span>
+            </div>
+          </div>
+
+          <!-- Slider Velocidade -->
+          <div class="space-y-1">
+            <div class="flex justify-between items-center font-semibold">
+              <label for="slider-speed" class="text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer">
+                <span>⏱️</span> <span>Velocidade da Simulação:</span>
+              </label>
+              <span class="text-bio-600 dark:text-bio-400 font-mono font-bold" x-text="simSpeed + 'x'"></span>
+            </div>
+            <input id="slider-speed" type="range" min="0.25" max="10" step="0.25" x-model.number="simSpeed" @input="updateParams()"
+              aria-label="Velocidade da simulação"
+              :aria-valuenow="simSpeed" aria-valuemin="0.25" aria-valuemax="10"
+              class="w-full accent-bio-600 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg">
+            <div class="flex justify-between text-[10px] text-slate-400" x-show="!isFullscreen">
+              <span>0.25x (Lenta)</span>
+              <span>0.5x (Padrão)</span>
+              <span>10x (Ultra)</span>
+            </div>
+          </div>
+
+          <!-- Presets & Isolamento Rápido de Traços -->
+          <div class="flex flex-col justify-center space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cenários & Genes:</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button @click="applyPreset('escassez')"
+                class="px-2 py-1 rounded bg-rose-950/70 hover:bg-rose-900/90 border border-rose-800/70 text-rose-300 text-[10px] font-semibold transition"
+                title="Aplicar cenário de escassez (10 alimentos)">
+                🍂 Escassez
+              </button>
+              <button @click="applyPreset('fartura')"
+                class="px-2 py-1 rounded bg-emerald-950/70 hover:bg-emerald-900/90 border border-emerald-800/70 text-emerald-300 text-[10px] font-semibold transition"
+                title="Aplicar cenário de fartura (180 alimentos)">
+                🌱 Fartura
+              </button>
+              <button @click="openSettings()"
+                class="px-2.5 py-1 rounded bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-700/70 text-indigo-300 text-[10px] font-bold transition"
+                title="Fixar ou isolar Velocidade, Massa, Visão e Agressividade">
+                🔬 Traços
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 4. PAINEL DE MÉTRICAS E TELEMETRIA EM TEMPO REAL               -->
+        <!-- ============================================================== -->
+        <div
+          class="px-4 py-2 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs flex-shrink-0">
           <div class="flex items-center gap-4 sm:gap-6 flex-wrap">
             <div>
               <span class="text-slate-400">Geração:</span>
@@ -2978,37 +3183,38 @@
           <!-- Legenda das Criaturas -->
           <div class="flex items-center flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400">
             <span class="flex items-center gap-1" title="Cor estética hereditária (sem impacto adaptativo)">
-              <span class="w-3 h-3 rounded-full bg-gradient-to-r from-blue-500 to-rose-500 inline-block"></span> Cor
-              (Neutro)
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-blue-500 to-rose-500 inline-block"></span> Cor (Neutro)
             </span>
             <span class="flex items-center gap-1" title="Comida em fase de ingestão cronometrada">
-              <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Comida (Ingestão)
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Comida (Ingestão)
             </span>
             <span class="flex items-center gap-1" title="Criatura armazena até 2 alimentos no bolso para mitose">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-white inline-block"></span> Bolso (2 =
-              Mitose)
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-white inline-block"></span> Bolso (2 = Mitose)
             </span>
-            <span class="flex items-center gap-1"
-              title="Disputa corporal se outro indivíduo tocar na comida durante ingestão">
+            <span class="flex items-center gap-1" title="Disputa corporal se outro indivíduo tocar na comida durante ingestão">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Disputa (Combate)
             </span>
           </div>
         </div>
 
-        <!-- Grade Principal: Simulação (Esquerda) e 5 Gráficos de Distribuição (Direita) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <!-- ============================================================== -->
+        <!-- 5. GRADE PRINCIPAL: SIMULAÇÃO (ESQUERDA) + 5 GRÁFICOS (DIREITA) -->
+        <!-- ============================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 bg-slate-950 border-b border-slate-200 dark:border-slate-800"
+          :class="isFullscreen ? 'flex-1 min-h-0 overflow-hidden' : ''">
           <!-- Coluna da Esquerda: Canvas do p5.js -->
           <div
-            class="lg:col-span-8 flex flex-col justify-between bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800 min-h-[380px] sm:min-h-[480px]">
+            class="lg:col-span-7 xl:col-span-8 flex flex-col justify-between bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800"
+            :class="isFullscreen ? 'h-full min-h-0 overflow-hidden' : 'min-h-[380px] sm:min-h-[480px]'">
             <div id="p5-canvas-container"
-              class="w-full h-full flex justify-center items-center overflow-hidden relative">
+              class="w-full h-full flex justify-center items-center overflow-hidden relative"
+              :class="isFullscreen ? 'flex-1 min-h-0' : ''">
               <!-- O canvas do p5.js será inserido aqui dinamicamente -->
             </div>
             <div
-              class="px-4 py-2 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+              class="px-4 py-2 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 flex-shrink-0">
               <span class="flex items-center gap-1.5">
-                <span class="text-cyan-400">🔍</span> Passe o mouse sobre uma criatura para inspecionar seus genes, HP e
-                bolso.
+                <span class="text-cyan-400">🔍</span> Passe o mouse sobre uma criatura para inspecionar seus genes, HP e bolso.
               </span>
               <span class="hidden sm:inline text-slate-500">
                 Disputa por ingestão: vence maior agressividade
@@ -3018,8 +3224,9 @@
 
           <!-- Coluna da Direita: Painel com os 5 Gráficos de Densidade Fenotípica Contínua -->
           <div
-            class="lg:col-span-4 bg-slate-900/95 dark:bg-slate-950 p-3 sm:p-4 flex flex-col space-y-3 max-h-[640px] lg:max-h-none overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            class="lg:col-span-5 xl:col-span-4 bg-slate-900/95 dark:bg-slate-950 p-3 sm:p-3.5 flex flex-col overflow-y-auto custom-scrollbar"
+            :class="isFullscreen ? 'h-full max-h-none justify-between gap-2' : 'space-y-2 max-h-[640px] lg:max-h-[580px]'">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 flex-shrink-0">
               <div>
                 <h4 class="font-display font-bold text-xs sm:text-sm text-slate-100 flex items-center gap-1.5">
                   <span>📈</span> Curvas de Densidade Fenotípica
@@ -3027,35 +3234,41 @@
                 <p class="text-[10px] text-slate-400">Distribuição contínua (KDE) com Eixo X dinâmico</p>
               </div>
               <span
-                class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-bio-950 border border-bio-800/60 text-bio-300">Tempo
-                Real</span>
+                class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-bio-950 border border-bio-800/60 text-bio-300 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Tempo Real
+              </span>
             </div>
 
             <!-- Gráfico 1: Velocidade Efetiva (v/m) -->
-            <div class="p-2.5 rounded-lg bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1">
-                    <span>⚡</span> Velocidade Real ($v_{\text{ef}} = v \cdot m^{-1}$)
+            <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/60 hover:border-amber-500/40 transition-colors flex flex-col justify-between gap-1"
+              :class="isFullscreen ? 'flex-1 min-h-[78px]' : 'space-y-1.5'">
+              <div class="flex items-center justify-between gap-1.5 flex-shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs font-bold text-amber-300 flex items-center gap-1 truncate">
+                    <span>⚡</span>
+                    <span>Velocidade Real</span>
+                    <span class="text-[10px] font-mono text-amber-400/80 font-normal">v<sub>ef</sub></span>
                   </span>
-                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded"
+                  <span class="text-[8px] font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0"
                     :class="traits.speed.variable ? 'bg-amber-950/80 text-amber-400 border border-amber-800/60' : 'bg-slate-700/80 text-slate-300 border border-slate-600'"
                     x-text="traits.speed.variable ? 'VARIANDO' : 'FIXO'"></span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span id="range-speed-badge" class="text-slate-400 font-mono text-[9px] hidden sm:inline">[0.0 -
-                    0.0]</span>
-                  <span id="avg-speed-badge"
-                    class="font-mono font-bold text-amber-400 bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-800/60"
-                    title="Média Genética (v)">0.00</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <span id="range-speed-badge" class="hidden"></span>
                   <span id="eff-speed-badge"
-                    class="font-mono text-[9px] text-amber-300/80 bg-slate-900/80 px-1 py-0.5 rounded border border-slate-700/60 hidden sm:inline"
+                    class="font-mono text-[9px] text-amber-300/80 bg-slate-900/90 px-1.5 py-0.5 rounded border border-amber-800/40"
                     title="Velocidade Física Efetiva Média (v / m)">v_real: 0.00</span>
+                  <div class="flex items-center gap-1 bg-amber-950/80 border border-amber-800/60 px-1.5 py-0.5 rounded" title="Média Genética (v)">
+                    <span class="text-[9px] text-amber-400/80 font-bold">μ</span>
+                    <span id="avg-speed-badge" class="font-mono font-bold text-amber-300 text-[10px]">0.00</span>
+                  </div>
                 </div>
               </div>
-              <canvas id="density-canvas-v" class="w-full h-14 block rounded bg-slate-950/60 border border-slate-700/50"
-                height="56"></canvas>
-              <div class="flex justify-between items-center text-[9px] font-mono text-slate-400 px-0.5">
+              <canvas id="density-canvas-v" class="w-full block rounded bg-slate-950/80 border border-slate-700/50"
+                :class="isFullscreen ? 'flex-1 min-h-[38px]' : 'h-12'"
+                height="48"></canvas>
+              <div class="flex justify-between items-center text-[9px] font-mono px-1 flex-shrink-0">
                 <span id="density-min-v" class="text-slate-400">min</span>
                 <span id="density-mid-v" class="text-amber-400/90 font-bold">μ</span>
                 <span id="density-max-v" class="text-slate-400">max</span>
@@ -3063,26 +3276,31 @@
             </div>
 
             <!-- Gráfico 2: Massa Corporal (m) -->
-            <div class="p-2.5 rounded-lg bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-sky-300 flex items-center gap-1">
-                    <span>⚖️</span> Massa Corporal ($m$)
+            <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/60 hover:border-sky-500/40 transition-colors flex flex-col justify-between gap-1"
+              :class="isFullscreen ? 'flex-1 min-h-[78px]' : 'space-y-1.5'">
+              <div class="flex items-center justify-between gap-1.5 flex-shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs font-bold text-sky-300 flex items-center gap-1 truncate">
+                    <span>⚖️</span>
+                    <span>Massa Corporal</span>
+                    <span class="text-[10px] font-mono text-sky-400/80 font-normal">m</span>
                   </span>
-                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded"
+                  <span class="text-[8px] font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0"
                     :class="traits.mass.variable ? 'bg-sky-950/80 text-sky-400 border border-sky-800/60' : 'bg-slate-700/80 text-slate-300 border border-slate-600'"
                     x-text="traits.mass.variable ? 'VARIANDO' : 'FIXO'"></span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span id="range-mass-badge" class="text-slate-400 font-mono text-[9px] hidden sm:inline">[0.0 -
-                    0.0]</span>
-                  <span id="avg-mass-badge"
-                    class="font-mono font-bold text-sky-400 bg-sky-950/80 px-1.5 py-0.5 rounded border border-sky-800/60">0.00</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <span id="range-mass-badge" class="hidden"></span>
+                  <div class="flex items-center gap-1 bg-sky-950/80 border border-sky-800/60 px-1.5 py-0.5 rounded" title="Massa Corporal Média (m)">
+                    <span class="text-[9px] text-sky-400/80 font-bold">μ</span>
+                    <span id="avg-mass-badge" class="font-mono font-bold text-sky-300 text-[10px]">0.00</span>
+                  </div>
                 </div>
               </div>
-              <canvas id="density-canvas-m" class="w-full h-14 block rounded bg-slate-950/60 border border-slate-700/50"
-                height="56"></canvas>
-              <div class="flex justify-between items-center text-[9px] font-mono text-slate-400 px-0.5">
+              <canvas id="density-canvas-m" class="w-full block rounded bg-slate-950/80 border border-slate-700/50"
+                :class="isFullscreen ? 'flex-1 min-h-[38px]' : 'h-12'"
+                height="48"></canvas>
+              <div class="flex justify-between items-center text-[9px] font-mono px-1 flex-shrink-0">
                 <span id="density-min-m" class="text-slate-400">min</span>
                 <span id="density-mid-m" class="text-sky-400/90 font-bold">μ</span>
                 <span id="density-max-m" class="text-slate-400">max</span>
@@ -3090,26 +3308,31 @@
             </div>
 
             <!-- Gráfico 3: Sensibilidade / Visão (s) -->
-            <div class="p-2.5 rounded-lg bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1">
-                    <span>👁️</span> Sensibilidade ($s$)
+            <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/60 hover:border-emerald-500/40 transition-colors flex flex-col justify-between gap-1"
+              :class="isFullscreen ? 'flex-1 min-h-[78px]' : 'space-y-1.5'">
+              <div class="flex items-center justify-between gap-1.5 flex-shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs font-bold text-emerald-300 flex items-center gap-1 truncate">
+                    <span>👁️</span>
+                    <span>Visão</span>
+                    <span class="text-[10px] font-mono text-emerald-400/80 font-normal">s</span>
                   </span>
-                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded"
+                  <span class="text-[8px] font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0"
                     :class="traits.sense.variable ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-800/60' : 'bg-slate-700/80 text-slate-300 border border-slate-600'"
                     x-text="traits.sense.variable ? 'VARIANDO' : 'FIXO'"></span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span id="range-sense-badge" class="text-slate-400 font-mono text-[9px] hidden sm:inline">[0 -
-                    0]</span>
-                  <span id="avg-sense-badge"
-                    class="font-mono font-bold text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800/60">0px</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <span id="range-sense-badge" class="hidden"></span>
+                  <div class="flex items-center gap-1 bg-emerald-950/80 border border-emerald-800/60 px-1.5 py-0.5 rounded" title="Raio de Visão Médio (s)">
+                    <span class="text-[9px] text-emerald-400/80 font-bold">μ</span>
+                    <span id="avg-sense-badge" class="font-mono font-bold text-emerald-300 text-[10px]">0px</span>
+                  </div>
                 </div>
               </div>
-              <canvas id="density-canvas-s" class="w-full h-14 block rounded bg-slate-950/60 border border-slate-700/50"
-                height="56"></canvas>
-              <div class="flex justify-between items-center text-[9px] font-mono text-slate-400 px-0.5">
+              <canvas id="density-canvas-s" class="w-full block rounded bg-slate-950/80 border border-slate-700/50"
+                :class="isFullscreen ? 'flex-1 min-h-[38px]' : 'h-12'"
+                height="48"></canvas>
+              <div class="flex justify-between items-center text-[9px] font-mono px-1 flex-shrink-0">
                 <span id="density-min-s" class="text-slate-400">min</span>
                 <span id="density-mid-s" class="text-emerald-400/90 font-bold">μ</span>
                 <span id="density-max-s" class="text-slate-400">max</span>
@@ -3117,26 +3340,31 @@
             </div>
 
             <!-- Gráfico 4: Agressividade (a) -->
-            <div class="p-2.5 rounded-lg bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-rose-300 flex items-center gap-1">
-                    <span>⚔️</span> Agressividade ($a$)
+            <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/60 hover:border-rose-500/40 transition-colors flex flex-col justify-between gap-1"
+              :class="isFullscreen ? 'flex-1 min-h-[78px]' : 'space-y-1.5'">
+              <div class="flex items-center justify-between gap-1.5 flex-shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs font-bold text-rose-300 flex items-center gap-1 truncate">
+                    <span>⚔️</span>
+                    <span>Agressividade</span>
+                    <span class="text-[10px] font-mono text-rose-400/80 font-normal">a</span>
                   </span>
-                  <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded"
+                  <span class="text-[8px] font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0"
                     :class="traits.aggression.variable ? 'bg-rose-950/80 text-rose-400 border border-rose-800/60' : 'bg-slate-700/80 text-slate-300 border border-slate-600'"
                     x-text="traits.aggression.variable ? 'VARIANDO' : 'FIXO'"></span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span id="range-aggr-badge" class="text-slate-400 font-mono text-[9px] hidden sm:inline">[0.0 -
-                    0.0]</span>
-                  <span id="avg-aggr-badge"
-                    class="font-mono font-bold text-rose-400 bg-rose-950/80 px-1.5 py-0.5 rounded border border-rose-800/60">0.00</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <span id="range-aggr-badge" class="hidden"></span>
+                  <div class="flex items-center gap-1 bg-rose-950/80 border border-rose-800/60 px-1.5 py-0.5 rounded" title="Agressividade Média (a)">
+                    <span class="text-[9px] text-rose-400/80 font-bold">μ</span>
+                    <span id="avg-aggr-badge" class="font-mono font-bold text-rose-300 text-[10px]">0.00</span>
+                  </div>
                 </div>
               </div>
-              <canvas id="density-canvas-a" class="w-full h-14 block rounded bg-slate-950/60 border border-slate-700/50"
-                height="56"></canvas>
-              <div class="flex justify-between items-center text-[9px] font-mono text-slate-400 px-0.5">
+              <canvas id="density-canvas-a" class="w-full block rounded bg-slate-950/80 border border-slate-700/50"
+                :class="isFullscreen ? 'flex-1 min-h-[38px]' : 'h-12'"
+                height="48"></canvas>
+              <div class="flex justify-between items-center text-[9px] font-mono px-1 flex-shrink-0">
                 <span id="density-min-a" class="text-slate-400">min</span>
                 <span id="density-mid-a" class="text-rose-400/90 font-bold">μ</span>
                 <span id="density-max-a" class="text-slate-400">max</span>
@@ -3144,33 +3372,359 @@
             </div>
 
             <!-- Gráfico 5: Estratégias Adaptativas / Fenótipos Ecológicos -->
-            <div class="p-2.5 rounded-lg bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-purple-300 flex items-center gap-1">
-                    <span>🎨</span> Estratégia Adaptativa (Fenótipo)
+            <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/60 hover:border-purple-500/40 transition-colors flex flex-col justify-between gap-1"
+              :class="isFullscreen ? 'flex-1 min-h-[78px]' : 'space-y-1.5'">
+              <div class="flex items-center justify-between gap-1.5 flex-shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs font-bold text-purple-300 flex items-center gap-1 truncate">
+                    <span>🎨</span>
+                    <span>Fenótipos Ecológicos</span>
                   </span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span id="avg-color-badge"
-                    class="font-mono font-bold text-purple-300 bg-purple-950/80 px-1.5 py-0.5 rounded border border-purple-800/60">Distribuição</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <div class="flex items-center gap-1 bg-purple-950/80 border border-purple-800/60 px-2 py-0.5 rounded" title="Estratégia Adaptativa Dominante">
+                    <span id="avg-color-badge" class="font-mono font-bold text-purple-300 text-[10px]">Distribuição</span>
+                  </div>
                 </div>
               </div>
-              <canvas id="density-canvas-c" class="w-full h-14 block rounded bg-slate-950/60 border border-slate-700/50"
-                height="56"></canvas>
-              <div class="flex justify-between items-center text-[9px] font-mono px-0.5">
-                <span id="density-min-c" class="text-blue-400 font-bold">🌿 Coletor</span>
-                <span id="density-mid-c" class="text-purple-400 font-bold">⚖️ Generalista</span>
-                <span class="text-rose-400 font-bold">🛡️ Tanque</span>
-                <span id="density-max-c" class="text-amber-400 font-bold">⚡ Caçador</span>
+              <canvas id="density-canvas-c" class="w-full block rounded bg-slate-950/80 border border-slate-700/50"
+                :class="isFullscreen ? 'flex-1 min-h-[30px]' : 'h-8'"
+                height="32"></canvas>
+              <div class="grid grid-cols-4 gap-1 text-[9px] font-mono text-center flex-shrink-0">
+                <span id="density-min-c" class="text-sky-400 bg-sky-950/60 border border-sky-800/50 rounded py-0.5 px-0.5 truncate" title="Coletor Econômico">🌿 0%</span>
+                <span id="density-mid-c" class="text-purple-400 bg-purple-950/60 border border-purple-800/50 rounded py-0.5 px-0.5 truncate" title="Generalista Equilibrado">⚖️ 0%</span>
+                <span id="density-tan-c" class="text-rose-400 bg-rose-950/60 border border-rose-800/50 rounded py-0.5 px-0.5 truncate" title="Tanque Disputador">🛡️ 0%</span>
+                <span id="density-max-c" class="text-amber-400 bg-amber-950/60 border border-amber-800/50 rounded py-0.5 px-0.5 truncate" title="Caçador Hiperveloz">⚡ 0%</span>
               </div>
             </div>
 
           </div>
         </div>
 
+        <!-- ============================================================== -->
+        <!-- 6. MODAL COMPLETO: MENU DE CONFIGURAÇÕES & ENGENHARIA GENÉTICA -->
+        <!-- ============================================================== -->
+        <div x-show="isSettingsOpen"
+          x-transition:enter="transition ease-out duration-250"
+          x-transition:enter-start="opacity-0"
+          x-transition:enter-end="opacity-100"
+          x-transition:leave="transition ease-in duration-200"
+          x-transition:leave-start="opacity-100"
+          x-transition:leave-end="opacity-0"
+          class="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-md overflow-y-auto custom-scrollbar"
+          @click.self="closeSettings()"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-settings-title"
+          style="display: none;">
+
+          <div class="relative w-full max-w-4xl max-h-[90vh] bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
+            @click.stop>
+
+            <!-- Cabeçalho do Modal -->
+            <div class="px-5 py-4 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between flex-shrink-0">
+              <div class="flex items-center gap-2.5">
+                <span class="p-2 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 text-lg" aria-hidden="true">⚙️</span>
+                <div>
+                  <h3 id="modal-settings-title" class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                    Menu de Configurações & Parâmetros Evolutivos
+                  </h3>
+                  <p class="text-xs text-slate-400">Calibre a pressão seletiva, taxas de mutação e características herdáveis</p>
+                </div>
+              </div>
+              <button @click="closeSettings()"
+                class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
+                aria-label="Fechar janela de configurações"
+                title="Fechar Configurações (ESC)">
+                ✕
+              </button>
+            </div>
+
+            <!-- Corpo Rolável com Categorias -->
+            <div class="p-5 overflow-y-auto custom-scrollbar space-y-5 flex-1">
+
+              <!-- 1. Presets Rápidos -->
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-bio-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <span>🚀</span> Presets Rápidos de Investigação
+                  </span>
+                  <span class="text-[10px] text-slate-400">1 clique para calibrar o experimento</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-1.5 text-xs">
+                  <button @click="applyPreset('default')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-center transition">
+                    ⚖️ Padrão
+                  </button>
+                  <button @click="applyPreset('fartura')" class="p-2 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-800/70 text-emerald-300 font-semibold text-center transition">
+                    🌱 Fartura
+                  </button>
+                  <button @click="applyPreset('escassez')" class="p-2 rounded-lg bg-rose-950/70 hover:bg-rose-900/80 border border-rose-800/70 text-rose-300 font-semibold text-center transition">
+                    🍂 Escassez
+                  </button>
+                  <button @click="applyPreset('isolar_velocidade')" class="p-2 rounded-lg bg-amber-950/70 hover:bg-amber-900/80 border border-amber-800/70 text-amber-300 font-semibold text-center transition">
+                    ⚡ Isolar Vel.
+                  </button>
+                  <button @click="applyPreset('isolar_massa')" class="p-2 rounded-lg bg-sky-950/70 hover:bg-sky-900/80 border border-sky-800/70 text-sky-300 font-semibold text-center transition">
+                    ⚖️ Isolar Massa
+                  </button>
+                  <button @click="applyPreset('isolar_visao')" class="p-2 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-800/70 text-emerald-300 font-semibold text-center transition">
+                    👁️ Isolar Visão
+                  </button>
+                  <button @click="applyPreset('isolar_agressao')" class="p-2 rounded-lg bg-rose-950/70 hover:bg-rose-900/80 border border-rose-800/70 text-rose-300 font-semibold text-center transition">
+                    ⚔️ Isolar Agressão
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Parâmetros Ecológicos Globais -->
+              <div class="space-y-2.5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <span>🌍</span> Dinâmica Ecológica e Pressões Seletivas
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <!-- Alimentos -->
+                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                      <label for="modal-slider-food" class="text-slate-300 cursor-pointer">Alimentos no Campo:</label>
+                      <span class="text-bio-400 font-mono font-bold text-sm" x-text="foodCount"></span>
+                    </div>
+                    <input id="modal-slider-food" type="range" min="2" max="250" step="2" x-model.number="foodCount" @input="updateParams()"
+                      aria-label="Calibrar quantidade de alimentos no ecossistema"
+                      :aria-valuenow="foodCount" aria-valuemin="2" aria-valuemax="250"
+                      class="w-full accent-bio-600 cursor-pointer h-2 bg-slate-800 rounded-lg">
+                    <div class="flex justify-between text-[10px] text-slate-500">
+                      <span class="text-rose-400">Escassez Severa (2)</span>
+                      <span class="text-emerald-400">Fartura (250)</span>
+                    </div>
+                  </div>
+
+                  <!-- Taxa de Mutação -->
+                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                      <label for="modal-slider-mutation" class="text-slate-300 cursor-pointer">Taxa de Mutação:</label>
+                      <span class="text-bio-400 font-mono font-bold text-sm" x-text="mutationRate + '%'"></span>
+                    </div>
+                    <input id="modal-slider-mutation" type="range" min="5" max="60" step="5" x-model.number="mutationRate" @input="updateParams()"
+                      aria-label="Calibrar taxa percentual de mutação"
+                      :aria-valuenow="mutationRate" aria-valuemin="5" aria-valuemax="60"
+                      class="w-full accent-bio-600 cursor-pointer h-2 bg-slate-800 rounded-lg">
+                    <div class="flex justify-between text-[10px] text-slate-500">
+                      <span>Conservadora (5%)</span>
+                      <span>Alta Variação (60%)</span>
+                    </div>
+                  </div>
+
+                  <!-- Velocidade da Simulação -->
+                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                      <label for="modal-slider-speed" class="text-slate-300 cursor-pointer">Velocidade da Simulação:</label>
+                      <span class="text-bio-400 font-mono font-bold text-sm" x-text="simSpeed + 'x'"></span>
+                    </div>
+                    <input id="modal-slider-speed" type="range" min="0.25" max="10" step="0.25" x-model.number="simSpeed" @input="updateParams()"
+                      aria-label="Calibrar velocidade de simulação"
+                      :aria-valuenow="simSpeed" aria-valuemin="0.25" aria-valuemax="10"
+                      class="w-full accent-bio-600 cursor-pointer h-2 bg-slate-800 rounded-lg">
+                    <div class="flex justify-between text-[10px] text-slate-500">
+                      <span>0.25x (Lenta)</span>
+                      <span>0.5x (Padrão)</span>
+                      <span>10x (Ultra)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Engenharia Genética dos 4 Traços -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <span>🔬</span> Engenharia Genética dos Traços (Variável vs. Fixo)
+                  </h4>
+                  <button @click="setAllTraitsVariable()"
+                    class="text-xs font-semibold text-bio-400 hover:text-bio-300 transition flex items-center gap-1">
+                    ✨ Ativar Mutação em Todos
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <!-- Traço 1: Velocidade -->
+                  <div class="p-3.5 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-3"
+                    :class="traits.speed.variable ? 'bg-slate-950/80 border-amber-500/50 ring-1 ring-amber-500/30' : 'bg-slate-950/40 border-slate-800 opacity-85'">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg" aria-hidden="true">⚡</span>
+                        <div>
+                          <span class="text-xs font-bold text-amber-300 block leading-tight">Velocidade</span>
+                          <span class="text-[10px] font-mono text-slate-400" x-text="traits.speed.variable ? 'Mutação Ativa' : 'Fixo: ' + Number(traits.speed.defaultValue).toFixed(1) + ' px/f'"></span>
+                        </div>
+                      </div>
+                      <button @click="toggleTrait('speed')" type="button" role="switch" :aria-checked="traits.speed.variable"
+                        aria-label="Alternar mutação do traço de velocidade"
+                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+                        :class="traits.speed.variable ? 'bg-amber-500' : 'bg-slate-700'">
+                        <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out"
+                          :class="traits.speed.variable ? 'translate-x-4' : 'translate-x-0'"></span>
+                      </button>
+                    </div>
+                    <div class="space-y-1 pt-1 border-t border-slate-800">
+                      <div class="flex justify-between text-[10px]">
+                        <span class="text-slate-400">Valor Fixo:</span>
+                        <span class="font-mono font-bold text-amber-400" x-text="Number(traits.speed.defaultValue).toFixed(1) + ' px/f'"></span>
+                      </div>
+                      <input type="range" :min="traits.speed.min" :max="traits.speed.max" :step="traits.speed.step"
+                        x-model.number="traits.speed.defaultValue" @input="updateTraitDefault('speed', $event.target.value)"
+                        :disabled="traits.speed.variable"
+                        aria-label="Ajustar valor fixo de velocidade"
+                        :aria-valuenow="traits.speed.defaultValue" :aria-valuemin="traits.speed.min" :aria-valuemax="traits.speed.max"
+                        :class="traits.speed.variable ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer accent-amber-500'"
+                        class="w-full h-1.5 bg-slate-800 rounded-lg">
+                    </div>
+                    <button @click="isolateTrait('speed')"
+                      class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border"
+                      :class="traits.speed.variable && !traits.mass.variable && !traits.sense.variable && !traits.aggression.variable ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'">
+                      <span>🎯 Isolar Velocidade</span>
+                    </button>
+                  </div>
+
+                  <!-- Traço 2: Massa -->
+                  <div class="p-3.5 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-3"
+                    :class="traits.mass.variable ? 'bg-slate-950/80 border-sky-500/50 ring-1 ring-sky-500/30' : 'bg-slate-950/40 border-slate-800 opacity-85'">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg" aria-hidden="true">⚖️</span>
+                        <div>
+                          <span class="text-xs font-bold text-sky-300 block leading-tight">Massa</span>
+                          <span class="text-[10px] font-mono text-slate-400" x-text="traits.mass.variable ? 'Mutação Ativa' : 'Fixo: ' + Number(traits.mass.defaultValue).toFixed(1) + ' un'"></span>
+                        </div>
+                      </div>
+                      <button @click="toggleTrait('mass')" type="button" role="switch" :aria-checked="traits.mass.variable"
+                        aria-label="Alternar mutação do traço de massa"
+                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+                        :class="traits.mass.variable ? 'bg-sky-500' : 'bg-slate-700'">
+                        <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out"
+                          :class="traits.mass.variable ? 'translate-x-4' : 'translate-x-0'"></span>
+                      </button>
+                    </div>
+                    <div class="space-y-1 pt-1 border-t border-slate-800">
+                      <div class="flex justify-between text-[10px]">
+                        <span class="text-slate-400">Valor Fixo:</span>
+                        <span class="font-mono font-bold text-sky-400" x-text="Number(traits.mass.defaultValue).toFixed(1) + ' un'"></span>
+                      </div>
+                      <input type="range" :min="traits.mass.min" :max="traits.mass.max" :step="traits.mass.step"
+                        x-model.number="traits.mass.defaultValue" @input="updateTraitDefault('mass', $event.target.value)"
+                        :disabled="traits.mass.variable"
+                        aria-label="Ajustar valor fixo de massa"
+                        :aria-valuenow="traits.mass.defaultValue" :aria-valuemin="traits.mass.min" :aria-valuemax="traits.mass.max"
+                        :class="traits.mass.variable ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer accent-sky-500'"
+                        class="w-full h-1.5 bg-slate-800 rounded-lg">
+                    </div>
+                    <button @click="isolateTrait('mass')"
+                      class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border"
+                      :class="traits.mass.variable && !traits.speed.variable && !traits.sense.variable && !traits.aggression.variable ? 'bg-sky-500 text-slate-950 border-sky-600' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'">
+                      <span>🎯 Isolar Massa</span>
+                    </button>
+                  </div>
+
+                  <!-- Traço 3: Visão -->
+                  <div class="p-3.5 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-3"
+                    :class="traits.sense.variable ? 'bg-slate-950/80 border-emerald-500/50 ring-1 ring-emerald-500/30' : 'bg-slate-950/40 border-slate-800 opacity-85'">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg" aria-hidden="true">👁️</span>
+                        <div>
+                          <span class="text-xs font-bold text-emerald-300 block leading-tight">Visão</span>
+                          <span class="text-[10px] font-mono text-slate-400" x-text="traits.sense.variable ? 'Mutação Ativa' : 'Fixo: ' + Math.round(traits.sense.defaultValue) + ' px'"></span>
+                        </div>
+                      </div>
+                      <button @click="toggleTrait('sense')" type="button" role="switch" :aria-checked="traits.sense.variable"
+                        aria-label="Alternar mutação do traço de visão"
+                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+                        :class="traits.sense.variable ? 'bg-emerald-500' : 'bg-slate-700'">
+                        <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out"
+                          :class="traits.sense.variable ? 'translate-x-4' : 'translate-x-0'"></span>
+                      </button>
+                    </div>
+                    <div class="space-y-1 pt-1 border-t border-slate-800">
+                      <div class="flex justify-between text-[10px]">
+                        <span class="text-slate-400">Valor Fixo:</span>
+                        <span class="font-mono font-bold text-emerald-400" x-text="Math.round(traits.sense.defaultValue) + ' px'"></span>
+                      </div>
+                      <input type="range" :min="traits.sense.min" :max="traits.sense.max" :step="traits.sense.step"
+                        x-model.number="traits.sense.defaultValue" @input="updateTraitDefault('sense', $event.target.value)"
+                        :disabled="traits.sense.variable"
+                        aria-label="Ajustar valor fixo de visão"
+                        :aria-valuenow="traits.sense.defaultValue" :aria-valuemin="traits.sense.min" :aria-valuemax="traits.sense.max"
+                        :class="traits.sense.variable ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer accent-emerald-500'"
+                        class="w-full h-1.5 bg-slate-800 rounded-lg">
+                    </div>
+                    <button @click="isolateTrait('sense')"
+                      class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border"
+                      :class="traits.sense.variable && !traits.speed.variable && !traits.mass.variable && !traits.aggression.variable ? 'bg-emerald-500 text-slate-950 border-emerald-600' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'">
+                      <span>🎯 Isolar Visão</span>
+                    </button>
+                  </div>
+
+                  <!-- Traço 4: Agressividade -->
+                  <div class="p-3.5 rounded-xl border transition shadow-sm flex flex-col justify-between space-y-3"
+                    :class="traits.aggression.variable ? 'bg-slate-950/80 border-rose-500/50 ring-1 ring-rose-500/30' : 'bg-slate-950/40 border-slate-800 opacity-85'">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg" aria-hidden="true">⚔️</span>
+                        <div>
+                          <span class="text-xs font-bold text-rose-300 block leading-tight">Agressividade</span>
+                          <span class="text-[10px] font-mono text-slate-400" x-text="traits.aggression.variable ? 'Mutação Ativa' : 'Fixo: ' + Number(traits.aggression.defaultValue).toFixed(1)"></span>
+                        </div>
+                      </div>
+                      <button @click="toggleTrait('aggression')" type="button" role="switch" :aria-checked="traits.aggression.variable"
+                        aria-label="Alternar mutação do traço de agressividade"
+                        class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+                        :class="traits.aggression.variable ? 'bg-rose-500' : 'bg-slate-700'">
+                        <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out"
+                          :class="traits.aggression.variable ? 'translate-x-4' : 'translate-x-0'"></span>
+                      </button>
+                    </div>
+                    <div class="space-y-1 pt-1 border-t border-slate-800">
+                      <div class="flex justify-between text-[10px]">
+                        <span class="text-slate-400">Valor Fixo:</span>
+                        <span class="font-mono font-bold text-rose-400" x-text="Number(traits.aggression.defaultValue).toFixed(1)"></span>
+                      </div>
+                      <input type="range" :min="traits.aggression.min" :max="traits.aggression.max" :step="traits.aggression.step"
+                        x-model.number="traits.aggression.defaultValue" @input="updateTraitDefault('aggression', $event.target.value)"
+                        :disabled="traits.aggression.variable"
+                        aria-label="Ajustar valor fixo de agressividade"
+                        :aria-valuenow="traits.aggression.defaultValue" :aria-valuemin="traits.aggression.min" :aria-valuemax="traits.aggression.max"
+                        :class="traits.aggression.variable ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer accent-rose-500'"
+                        class="w-full h-1.5 bg-slate-800 rounded-lg">
+                    </div>
+                    <button @click="isolateTrait('aggression')"
+                      class="w-full py-1 px-2 rounded-lg text-[10px] font-bold transition flex items-center justify-center gap-1 border"
+                      :class="traits.aggression.variable && !traits.speed.variable && !traits.mass.variable && !traits.sense.variable ? 'bg-rose-500 text-slate-950 border-rose-600' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'">
+                      <span>🎯 Isolar Agressão</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Rodapé do Modal -->
+            <div class="px-5 py-3.5 bg-slate-950/90 border-t border-slate-800 flex items-center justify-between flex-shrink-0">
+              <button @click="applyPreset('default')" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1">
+                🔄 Restaurar Padrões Iniciais
+              </button>
+              <button @click="closeSettings()"
+                class="py-2 px-5 rounded-xl bg-bio-600 hover:bg-bio-500 text-slate-950 font-bold text-xs transition shadow-md active:scale-95 flex items-center gap-1.5">
+                <span>✓ Concluir e Voltar ao Ecossistema</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 7. SEÇÕES DIDÁTICAS DE APOIO (VISÍVEIS NA PÁGINA NORMAL)        -->
+        <!-- ============================================================== -->
         <!-- Monitor de Recursos Ecológicos e Equilíbrio Populacional -->
-        <div class="p-4 sm:p-5 bg-slate-100/70 dark:bg-slate-950/80 border-t border-slate-200 dark:border-slate-800">
+        <div x-show="!isFullscreen" class="p-4 sm:p-5 bg-slate-100/70 dark:bg-slate-950/80 border-t border-slate-200 dark:border-slate-800">
           <div
             class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
             <div>
@@ -3230,7 +3784,7 @@
         </div>
 
         <!-- Rodapé do Laboratório: Bancada de Desafios Didáticos & Experimentos Mentais -->
-        <div
+        <div x-show="!isFullscreen"
           class="p-5 sm:p-6 bg-slate-50 dark:bg-slate-950/90 border-t border-slate-200 dark:border-slate-800 space-y-4">
 
           <div
