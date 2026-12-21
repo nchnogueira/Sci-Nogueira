@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Impeccable local state
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/review/
+.impeccable/mocks/
+
+# Deploy staging
+_site/

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Genetica_Mendeliana/img/BioNClass.svg" alt="Bio-N-Class Logo" width="140" />
+  <img src="assets/BioNClass.svg" alt="Bio-N-Class Logo" width="140" />
 </p>
 
 <h1 align="center">Bio-N-Class</h1>
@@ -32,9 +32,8 @@ O **Bio-N-Class** é um portfólio aberto de aulas interativas para o ensino de 
 ### Principais características
 
 - **Simulações em tempo real:** manipulação de parâmetros, gráficos dinâmicos e animações direto no navegador.
-- **Pronto para sala de aula:** responsivo (projetor, computador, tablet e celular) e com tema claro/escuro.
-- **Avaliação formativa:** exercícios comentados integrados às aulas para fixação dos conteúdos.
-- **Execução local e offline:** cada aula pode ser aberta diretamente pela sua pasta, inclusive em escolas com internet limitada.
+- **Acesso direto no navegador:** sem instalação prévia ou passo de build, pensado para projetor em sala, computador, tablet e celular.
+- **Identidade própria por aula:** cada módulo tem visual, narrativa e interatividade pensados para o seu conteúdo.
 
 ---
 
@@ -96,13 +95,16 @@ Aulas e simuladores planejados para expansão do portfólio:
 ```text
 Bio-N-Class/
 ├── index.html                  # Portal principal com catálogo e busca de aulas
+├── assets/                     # Recursos compartilhados (logo BioNClass.svg)
 ├── OrigemVida_Evolucao/        # Aula: Origem da Vida e Evolução
 ├── Selecao_Natural/            # Simulador de Seleção Natural
 ├── Tipos_Reproducao/           # Aula: Tipos de Reprodução
 ├── Genetica_Mendeliana/        # Aula/Simulador: Genética, Mitose/Meiose e Biotecnologia
 ├── Fisica_Foguetes/            # Simulador: FogueteLab (MOBFOG)
 ├── tools/                      # Utilitários e guia de criação de aulas
-└── .github/workflows/static.yml # Deploy automático no GitHub Pages
+├── PLANO.md                    # Plano de reestruturação e limpeza
+├── PRODUCT.md                  # Verdade do produto e restrições
+└── .github/workflows/static.yml # Deploy filtrado no GitHub Pages
 ```
 
 ---
