@@ -1,121 +1,136 @@
-# 🌿 Bio-N-Class | Portfólio de Aulas Interativas de Ciências da Natureza
+<p align="center">
+  <img src="Genetica_Mendeliana/img/BioNClass.svg" alt="Bio-N-Class Logo" width="140" />
+</p>
+
+<h1 align="center">Bio-N-Class</h1>
 
 <p align="center">
-  <img src="Logo/BioNClass.svg" alt="Bio-N-Class Logo" width="180" />
+  <strong>Aulas digitais e simulações interativas de Ciências da Natureza (Biologia, Física e Química)</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Ci%C3%AAncias-Natureza-22c55e?style=for-the-badge&logo=dna&logoColor=white" alt="Ciências da Natureza" />
-  <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-blue?style=for-the-badge" alt="Status" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="TailwindCSS" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <a href="https://nchnogueira.github.io/Bio-N-Class/">
+    <img src="https://img.shields.io/badge/Portal_Online-GitHub_Pages-16a34a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Acessar Portal Online" />
+  </a>
+  <img src="https://img.shields.io/badge/Aulas_Publicadas-5-0f766e?style=for-the-badge" alt="5 aulas publicadas" />
+  <img src="https://img.shields.io/badge/HTML5_%7C_Tailwind_%7C_JS-1e293b?style=for-the-badge&logo=javascript&logoColor=f7df1e" alt="HTML5 Tailwind JS" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/Licen%C3%A7a-GPL--3.0-475569?style=for-the-badge" alt="Licença GPL-3.0" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://nchnogueira.github.io/Bio-N-Class/"><strong>Acessar o portal completo →</strong></a>
 </p>
 
 ---
 
-## 📖 Sobre o Projeto
+## Sobre o Projeto
 
-O **Bio-N-Class** é um portfólio de aulas interativas em formato web, voltado para o ensino e divulgação de **Ciências da Natureza** (**Biologia**, **Química** e **Física**).
+O **Bio-N-Class** é um portfólio aberto de aulas interativas para o ensino de **Ciências da Natureza**, desenvolvido para rodar diretamente no navegador — sem necessidade de instalação. Cada módulo combina fundamentação teórica, recursos visuais, quizzes com feedback imediato e **simulações interativas** voltadas ao Ensino Fundamental II e ao Ensino Médio.
 
-Cada aula é desenvolvida como uma experiência multimídia rica, combinando fundamentação teórica sólida, recursos visuais modernos, quizzes de fixação e, principalmente, **simulações e experimentos interativos** executados diretamente no navegador.
+### Principais características
 
----
-
-## ✨ Destaques e Recursos
-
-- 🔬 **Simulações Interativas**: Modelos dinâmicos em tempo real que permitem ao aluno alterar parâmetros e observar os resultados.
-- 📱 **100% Responsivo**: Layouts adaptados para computadores, tablets e smartphones.
-- 🌓 **Tema Claro e Escuro (Dark Mode)**: Conforto visual ajustável para qualquer ambiente de estudo.
-- 🚀 **Sem Necessidade de Instalação**: Todas as aulas rodam nativamente no navegador utilizando HTML5, CSS e JavaScript puros.
-- 📝 **Exercícios e Avaliações Integradas**: Questões comentadas com feedback imediato para fixação da aprendizagem.
+- **Simulações em tempo real:** manipulação de parâmetros, gráficos dinâmicos e animações direto no navegador.
+- **Pronto para sala de aula:** responsivo (projetor, computador, tablet e celular) e com tema claro/escuro.
+- **Avaliação formativa:** exercícios comentados integrados às aulas para fixação dos conteúdos.
+- **Execução local e offline:** cada aula pode ser aberta diretamente pela sua pasta, inclusive em escolas com internet limitada.
 
 ---
 
-## 📚 Catálogo de Aulas & Roadmap
+## Aulas e Simuladores Publicados
 
-Acompanhe abaixo o progresso de desenvolvimento das aulas. As aulas concluídas estão marcadas com `[x]` e trazem o link direto para a experiência.
+Todas as páginas abaixo são publicadas automaticamente via **GitHub Pages** a partir da branch `main`.
 
-### 🧬 Biologia
+| Disciplina | Aula / Simulador | O que aborda | Online | Código |
+| :--- | :--- | :--- | :---: | :---: |
+| **Biologia** | **Origem da Vida e Estudo da Evolução** | Abiogênese e biogênese, experimento de Miller-Urey, hipóteses autotrófica/heterotrófica, Lamarckismo, Darwinismo e Neodarwinismo. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/OrigemVida_Evolucao/) | [Pasta](OrigemVida_Evolucao/) |
+| **Biologia** | **Simulador de Seleção Natural** | Simulação baseada em agentes com 5 traços quantitativos (velocidade, tamanho, camuflagem, metabolismo e percepção), curvas KDE e laboratório de mutações. | [Abrir simulador](https://nchnogueira.github.io/Bio-N-Class/Selecao_Natural/) | [Pasta](Selecao_Natural/) |
+| **Biologia** | **Tipos de Reprodução** | Reprodução assexuada vs. sexuada, variabilidade genética, mecanismos evolutivos e estratégias biológicas. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/Tipos_Reproducao/) | [Pasta](Tipos_Reproducao/) |
+| **Biologia** | **Genética Mendeliana, Divisão Celular e Biotecnologia** | 1ª e 2ª Leis de Mendel, quadro de Punnett interativo, simulação estocástica, mitose e meiose, cariótipo, aneuploidias e CRISPR-Cas9. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/Genetica_Mendeliana/) | [Pasta](Genetica_Mendeliana/) |
+| **Física** | **FogueteLab — Foguetes de Garrafa PET** | Cinemática, balística, pressão de gases (vinagre + bicarbonato), 3ª Lei de Newton e lançamentos voltados à MOBFOG. | [Abrir simulador](https://nchnogueira.github.io/Bio-N-Class/Fisica_Foguetes/) | [Pasta](Fisica_Foguetes/) |
 
-- [x] **[Origem da Vida e Estudo da Evolução](OrigemVida_Evolucao/index.html)**  
-  *Teorias sobre a abiogênese e biogênese, experimento de Miller-Urey, hipóteses autotrófica e heterotrófica, teorias evolutivas (Lamarckismo vs. Darwinismo/Neodarwinismo).*
-- [x] **[Simulador Avançado de Seleção Natural](Selecao_Natural/index.html)**  
-  *Simulação estocástica e baseada em agentes com 5 traços fenotípicos quantitativos (Velocidade, Tamanho, Camuflagem, Eficiência Metabólica, Raio de Percepção), distribuições de densidade KDE em tempo real, modo tela cheia e laboratório de mutações.*
-- [x] **[Tipos de Reprodução](Tipos_Reproducao/index.html)**  
-  *Reprodução assexuada vs. sexuada, mecanismos evolutivos, variabilidade genética e estratégias biológicas.*
-- [ ] **Citologia e Organelas Celulares**  
-  *Explorador interativo de célula vegetal e animal, transporte de membrana e microscopia virtual.*
-- [x] **[Genética Mendeliana, Divisão Celular e Biotecnologia](Genetica_Mendeliana/index.html)**  
-  *1ª e 2ª Leis de Mendel, Pisum sativum, simulador de cruzamentos monohíbridos e dihíbridos, quadro de Punnett interativo, simulação estocástica (grandes números), animadores de Mitose e Meiose (com crossing-over), determinação sexual humana, cariótipo e aneuploidias (Down, Turner, Klinefelter), transgênicos e tecnologia CRISPR-Cas9.*
-- [ ] **Fisiologia Humana: Sistema Circulatório e Respiratório**  
-  *Simulação dos batimentos cardíacos, troca gasosa alveolar e transporte de oxigênio/gás carbônico.*
-- [ ] **Ecologia: Cadeias Tróficas e Dinâmica de Populações**  
-  *Simulador presa-predador (Lotka-Volterra) e fluxo de energia nos ecossistemas.*
+> **Observação:** as aulas *Origem da Vida e Evolução* (~49 MB) e *Tipos de Reprodução* (~37 MB) possuem mídias embutidas diretamente no HTML para funcionamento offline, podendo levar alguns segundos a mais no primeiro carregamento.
 
 ---
 
-### 🧪 Química
+## Roadmap
 
-- [ ] **Modelos Atômicos e Tabela Periódica Interativa**  
-  *Evolução atômica (Dalton a Bohr/Mecânica Quântica) e propriedades periódicas interativas.*
-- [ ] **Ligações Químicas e Geometria Molecular**  
-  *Visualização de moléculas 3D, polaridade e forças intermoleculares.*
-- [ ] **Estequiometria e Balanceamento de Reações**  
-  *Balança virtual e simulação visual de conservação de massa (Lei de Lavoisier e Proust).*
-- [ ] **Termoquímica e Cinética Química**  
-  *Diagramas de energia, entalpia, catalisadores e teoria das colisões em tempo real.*
-- [ ] **Equilíbrio Químico e Escala de pH**  
-  *Princípio de Le Chatelier e cálculo/medição de pH com indicadores visuais.*
+Aulas e simuladores planejados para expansão do portfólio:
 
----
+<details>
+<summary><strong>Biologia</strong> (3 planejadas)</summary>
 
-### ⚡ Física
+- [ ] **Citologia e Organelas Celulares** — explorador de célula animal/vegetal, transporte de membrana e microscopia virtual.
+- [ ] **Fisiologia Humana: Sistema Circulatório e Respiratório** — batimentos cardíacos, troca gasosa alveolar e transporte de gases.
+- [ ] **Ecologia: Cadeias Tróficas e Dinâmica de Populações** — simulador presa-predador (Lotka-Volterra) e fluxo de energia.
 
-- [x] **[FogueteLab — Simulador de Foguetes de Garrafa PET (MOBFOG)](Fisica_Foguetes/index.html)**  
-  *Cinemática, balística, pressão de gases (reação de vinagre com bicarbonato), 3ª Lei de Newton e simulação de lançamentos de foguetes aquáticos/pressurizados.*
-- [ ] **Cinemática e Movimento em Duas Dimensões**  
-  *Lançamento de projéteis, velocidade, aceleração e simulação de trajetórias.*
-- [ ] **Leis de Newton e Dinâmica de Forças**  
-  *Plano inclinado com atrito, forças normais e tração interativa.*
-- [ ] **Óptica Geométrica: Espelhos e Lentes**  
-  *Banco óptico virtual para formação de imagens, reflexão e refração (Lei de Snell).*
-- [ ] **Ondulatória e Fenômenos Ondulatórios**  
-  *Simulação de ondas mecânicas e eletromagnéticas, interferência, difração e efeito Doppler.*
-- [ ] **Eletrodinâmica: Circuitos e Lei de Ohm**  
-  *Simulador de montagem de circuitos em série/paralelo com voltímetro e amperímetro.*
+</details>
 
----
+<details>
+<summary><strong>Química</strong> (5 planejadas)</summary>
 
-## 🛠️ Tecnologias Utilizadas
+- [ ] **Modelos Atômicos e Tabela Periódica Interativa** — evolução atômica e propriedades periódicas.
+- [ ] **Ligações Químicas e Geometria Molecular** — polaridade e forças intermoleculares.
+- [ ] **Estequiometria e Balanceamento de Reações** — conservação de massa (Lavoisier e Proust).
+- [ ] **Termoquímica e Cinética Química** — diagramas de energia, entalpia e teoria das colisões.
+- [ ] **Equilíbrio Químico e Escala de pH** — princípio de Le Chatelier e indicadores visuais.
 
-- **Estrutura & Semântica**: HTML5 semântico
-- **Estilização**: [Tailwind CSS](https://tailwindcss.com/) (via CDN) & CSS moderno
-- **Interatividade & Estado**: [Alpine.js](https://alpinejs.dev/) & JavaScript Moderno (ES6+)
-- **Tipografia**: Google Fonts (*Outfit* & *Inter*)
-- **Gráficos & Renderização**: HTML5 Canvas / SVGs interativos
+</details>
+
+<details>
+<summary><strong>Física</strong> (5 planejadas)</summary>
+
+- [ ] **Cinemática e Movimento em Duas Dimensões** — lançamento de projéteis e trajetórias.
+- [ ] **Leis de Newton e Dinâmica de Forças** — plano inclinado com atrito, normal e tração.
+- [ ] **Óptica Geométrica: Espelhos e Lentes** — banco óptico virtual e Lei de Snell.
+- [ ] **Ondulatória e Fenômenos Ondulatórios** — interferência, difração e efeito Doppler.
+- [ ] **Eletrodinâmica: Circuitos e Lei de Ohm** — montagem de circuitos em série e paralelo.
+
+</details>
 
 ---
 
-## 🚀 Como Visualizar e Executar
+## Estrutura do Repositório
 
-1. **Clone o repositório**:
+```text
+Bio-N-Class/
+├── index.html                  # Portal principal com catálogo e busca de aulas
+├── OrigemVida_Evolucao/        # Aula: Origem da Vida e Evolução
+├── Selecao_Natural/            # Simulador de Seleção Natural
+├── Tipos_Reproducao/           # Aula: Tipos de Reprodução
+├── Genetica_Mendeliana/        # Aula/Simulador: Genética, Mitose/Meiose e Biotecnologia
+├── Fisica_Foguetes/            # Simulador: FogueteLab (MOBFOG)
+├── tools/                      # Utilitários e guia de criação de aulas
+└── .github/workflows/static.yml # Deploy automático no GitHub Pages
+```
+
+---
+
+## Tecnologias
+
+- **HTML5**, **CSS3** e **JavaScript (ES6+)**
+- **[Tailwind CSS](https://tailwindcss.com/)** (estilização responsiva e dark mode)
+- **[Alpine.js](https://alpinejs.dev/)** (interatividade em aulas selecionadas)
+- **HTML5 Canvas & SVG** (gráficos e simulações)
+- **Google Fonts** (*Outfit* e *Inter*)
+- **GitHub Pages** (deploy contínuo via GitHub Actions)
+
+---
+
+## Como Executar Localmente
+
+1. Clone o repositório:
    ```bash
    git clone https://github.com/nchnogueira/Bio-N-Class.git
    ```
-2. **Abra diretamente no navegador**:
-   - Navegue até a pasta da aula desejada (ex: `OrigemVida_Evolucao/`).
-   - Dê um duplo clique no arquivo `.html` (ex: `Aula_OrigemVida_ Evolucao.html`) ou abra pelo seu navegador favorito.
-3. *(Opcional)* Utilize extensões como o **Live Server** no VS Code / Antigravity para recarregamento dinâmico durante o desenvolvimento.
+2. Abra o `index.html` da raiz no navegador para navegar pelo portal, ou entre diretamente na pasta da aula desejada (ex.: `Selecao_Natural/index.html`).
+3. Nas pastas que incluem `executar_site.bat`, também é possível iniciar rapidamente no Windows pelo script.
 
 ---
 
-## 👤 Autor
+## Autor e Licença
 
-Desenvolvido por **[nchnogueira](https://github.com/nchnogueira)**.
+Desenvolvido por **[Nícolas Chenquel Nogueira](https://github.com/nchnogueira)** • Outros materiais em [projetos-educacionais](https://github.com/nchnogueira/projetos-educacionais).
 
----
-
-## 📄 Licença
-
-Este projeto está sob a licença [GPL-3.0](LICENSE). Sinta-se livre para usar, estudar e compartilhar para fins educacionais.
+Distribuído sob a licença **[GPL-3.0](LICENSE)** — livre para usar, estudar, adaptar e compartilhar para fins educacionais.
