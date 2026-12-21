@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-21T14:26:28.360Z",
+        "reason": "roadmap-col has padding-left/right: 1.75rem inside the same @media (min-width: 820px) block where border-right is declared; last-child removes border-right."
+      }
+    ]
+  }
+}
