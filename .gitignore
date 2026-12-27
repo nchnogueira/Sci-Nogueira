@@ -9,10 +9,7 @@ Thumbs.db
 .vscode/
 
 # Impeccable local state
-.impeccable/config.local.json
-.impeccable/questions/
-.impeccable/review/
-.impeccable/mocks/
+.impeccable/
 
 # Deploy staging
 _site/
