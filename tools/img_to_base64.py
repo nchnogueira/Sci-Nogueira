@@ -1,3 +1,10 @@
+"""
+[LEGADO] Script: img_to_base64.py
+AVISO: Mantido apenas como referência histórica. Novas aulas e refatorações
+do Bio-N-Class NÃO devem embutir imagens grandes em Base64 no HTML; use arquivos
+otimizados (WebP/SVG) em `img/`.
+"""
+
 import sys
 import os
 import base64

@@ -18,30 +18,30 @@ O Bio-N-Class não é apenas um site de leitura. É uma **plataforma de experime
 
 ## 2. Tecnologias e Arquitetura Base
 
-As aulas são construídas como arquivos HTML únicos (Single Page Applications estáticas) para máxima portabilidade, sem necessidade de servidores complexos.
+As aulas são construídas como páginas HTML estáticas (sem bundler nem passo de build), hospedadas diretamente no GitHub Pages:
 
 * **HTML5 Semântico:** Uso rigoroso de `<header>`, `<main>`, `<section>`, `<article>`, `<figure>`, `<footer>`.
-* **Tailwind CSS (via CDN):** Utilizado para toda a estilização. Deve incluir suporte a Dark Mode (classe `dark`).
-* **Alpine.js (via CDN):** Para reatividade, estado (ex: controle de abas, modais, quizzes, sliders) e integração entre a interface e os scripts.
-* **p5.js (via CDN):** O motor oficial para construir os **Laboratórios Virtuais e Simulações**.
-* **KaTeX:** Para renderização elegante de equações matemáticas e fórmulas químicas.
-* **Python (`tools/embed_images_html.py`):** Script no projeto usado para converter imagens locais em Base64 no final do arquivo HTML, garantindo que o arquivo seja 100% independente.
+* **Arquivos separados:** Preferir `index.html`, `style.css` e `script.js` em cada módulo (evitando arquivos monolíticos difíceis de manter).
+* **Tailwind CSS (via CDN):** Estilização responsiva com suporte a Dark Mode (`dark`).
+* **Alpine.js (`3.13.5` via CDN):** Reatividade e estado (abas, modais, quizzes, sliders).
+* **p5.js (`1.9.0` via CDN):** Motor para laboratórios virtuais e simulações interativas.
+* **KaTeX (`0.16.9` via CDN):** Renderização de equações matemáticas e fórmulas químicas.
+* **Imagens otimizadas em `img/`:** Salvar imagens em **WebP** (ou SVG leve) com `loading="lazy"` e `alt` descritivo. **Não embutir imagens grandes em Base64 no HTML.** Os scripts `tools/embed_images_html.py` e `tools/img_to_base64.py` são mantidos apenas como legado.
+
+> **Nota sobre conectividade:** Como o projeto utiliza CDNs externas, as páginas requerem conexão com a internet para carregar estilos, fontes e bibliotecas.
 
 ---
 
 ## 3. Design Gráfico e Identidade Visual
 
-O design deve gerar um efeito "WOW" imediato no usuário.
+**Princípio central:** *Padronizar a engenharia e os metadados, nunca a estética das aulas.*
 
-* **Cores (Paleta Tailored):** Evite cores genéricas. O projeto utiliza tons terrosos, verdes e azuis profundos. A configuração do Tailwind no `<head>` das aulas já inclui cores personalizadas como `bio` (tons de verde) e `fossil` (tons terrosos).
-* **Tipografia:** 
-  * Fontes do Google: **Inter** (para textos longos, leitura confortável) e **Outfit** (para títulos, badges e destaque, com pesos Black/Bold).
-* **Dark Mode:** O layout deve alternar perfeitamente entre temas claro e escuro. Use fundos como `bg-fossil-50` para claro e `bg-slate-950` para escuro.
-* **Componentes Visuais:**
-  * Uso de bordas arredondadas (`rounded-xl`, `rounded-2xl`).
-  * Sombras suaves (`shadow-sm`, `shadow-lg`, `shadow-bio-500/25`).
-  * Efeitos de Glassmorphism (fundos translúcidos com `backdrop-blur`).
-  * Micro-animações e transições (ex: `transition hover:scale-105 active:scale-95`).
+Cada módulo deve ter **direção visual própria** (paleta, tipografia, composição e mecânica interativa) adequada ao seu tema científico. Os pontos abaixo são recomendações gerais de qualidade, não um molde rígido:
+
+* **Identidade intencional:** Evite copiar exatamente a aparência de outra aula ou usar templates genéricos.
+* **Legibilidade em sala de aula:** O conteúdo precisa funcionar bem tanto em projetores quanto em telas de celular.
+* **Dark Mode opcional:** Quando fizer sentido para o tema, ofereça alternância clara/escura com bom contraste.
+* **Metadados obrigatórios:** Use `Bio-N-Class` no `<title>`, inclua `<meta name="description">`, `lang="pt-BR"` e favicon apontando para `../assets/BioNClass.svg`.
 
 ---
 
@@ -62,11 +62,10 @@ Toda nova aula deve seguir uma estrutura lógica e narrativa semelhante à aula 
 * **Rigor Acadêmico:** Não simplifique demais. Explique os mecanismos físicos, químicos ou biológicos envolvidos. Use equações matemáticas (via KaTeX) quando justificável (ex: Equilíbrio de Hardy-Weinberg, cinética química, termodinâmica).
 * **Vocabulário Científico:** Sempre que um termo complexo for introduzido, crie um card lateral/inline explicando sua etimologia e definição formal.
 
-### 4.4. Integração de Ilustrações e Canva MCP
-* O texto **deve ser densamente ilustrado**. Nenhuma parede de texto longa deve existir sem uma imagem de suporte, diagrama ou infográfico.
-* **Agentes de IA:** Para encontrar imagens reais, ícones, ou gerar designs complementares, **façam consultas ativas ao servidor MCP do Canva** configurado neste ambiente (ex: ferramentas de `search-designs`, `get-assets`, ou `generate-image`).
-* Insira as imagens no HTML sempre utilizando as tags semânticas `<figure>` e `<figcaption>` explicativas.
-* *Nota:* Durante o desenvolvimento por um agente, o src das tags `<img>` deve ser configurado como imagens locais e o agente deve instruir o usuário (ou rodar sozinho) o script `embed_images_html.py` para embuti-las em Base64 no HTML final.
+### 4.4. Ilustrações e Mídia Local
+* O texto deve ser bem ilustrado: evite longas paredes de texto sem diagrama, esquema vetorial ou imagem de suporte.
+* Prefira imagens otimizadas em **WebP** (ou SVGs leves) salvas em `img/` dentro da pasta da aula, com nomes simples em minúsculas e sem acentos (ex.: `img/gimnosperma.webp`).
+* Insira as imagens utilizando `<figure>` e `<figcaption>` explicativas, `alt` descritivo e `loading="lazy"` abaixo da dobra.
 
 ---
 
@@ -92,19 +91,18 @@ Ao final da aula, forneça maneiras do aluno testar o conhecimento.
 
 ---
 
-## 7. Instruções Diretas para Agentes de IA Futuros
+## 7. Checklist para Criação ou Refatoração de Aulas
 
-Ao receber o prompt do usuário para "Criar uma nova aula sobre o tema X":
+Ao criar ou refatorar uma aula no repositório:
 
-1. **Leia este guia** para relembrar as diretrizes estéticas e arquiteturais.
-2. **Leia o `README.md`** para saber o escopo da aula dentro do catálogo.
-3. **Pesquise KIs (Knowledge Items)** se houver alguma diretriz adicional.
-4. **Consulte o MCP do Canva:** Busque por imagens, ícones ou templates relevantes para ilustrar o conteúdo usando ferramentas do MCP do Canva. Se não encontrar imagens prontas, avalie usar `generate-image` ou criar representações esquemáticas (SVGs) quando apropriado.
-5. **Estruture o HTML Base:** Copie a estrutura (headers, fonts, tailwind config, dark mode setup) baseada no arquivo `OrigemVida_Evolucao/index.html`.
-6. **Escreva o Conteúdo:** Aja como um Ph.D. em biologia/química/física apaixonado pelo ensino. Construa o texto, as metáforas e o vocabulário.
-7. **Projete a Simulação:** Pense profundamente: "Qual sistema físico ou matemático rege esse conceito? Como posso modelá-lo no p5.js de forma que o aluno possa mexer nas variáveis?". Escreva o código do p5.js embarcado no arquivo.
-8. **Finalize as Imagens:** Garanta que todas as tags `<img>` usem imagens locais, e em seguida rode o script `python tools/embed_images_html.py` para isolar essas imagens no final do arquivo HTML.
-9. **Entregue ao usuário** para avaliação e feedback interativo (teste a responsividade e o dark mode).
+1. **Leia este guia**, o `PRODUCT.md` e o `README.md` para entender o escopo e as restrições.
+2. **Defina uma direção visual original** para o tema (paleta, tipografia, composição e mecânica), mantendo consistência apenas de engenharia e metadados.
+3. **Estruture os arquivos** em `index.html`, `style.css` e `script.js` dentro de uma pasta própria (`Disciplina_Tema/`).
+4. **Garanta os metadados mínimos:** `lang="pt-BR"`, `<title>` com `Bio-N-Class`, `<meta name="description">` e favicon `../assets/BioNClass.svg`.
+5. **Adicione imagens otimizadas em `img/`** (WebP/SVG), com `alt` descritivo e `loading="lazy"` abaixo da dobra — sem Base64 gigante no HTML.
+6. **Projete a simulação ou interatividade central** de modo manipulável em tempo real e responsiva (projetor, desktop e celular).
+7. **Inclua link de retorno ao portal (`../`)** e adicione a aula no catálogo de `index.html` e no `README.md`.
+8. **Valide** acessibilidade básica (teclado, `:focus-visible`, contraste) e ausência de erros no console antes de publicar.
 
 ---
 > **"Nada na biologia faz sentido, a não ser sob a luz da evolução."** — Theodosius Dobzhansky

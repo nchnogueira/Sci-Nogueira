@@ -42,21 +42,21 @@ Cada aula e simulador do Bio-N-Class combina fundamentação teórica rigorosa, 
   4. `Genetica_Mendeliana/` — Biologia — Aula + Simulador (1ª e 2ª Leis de Mendel, quadro de Punnett, simulação estocástica, mitose/meiose, cariótipo, aneuploidias, CRISPR-Cas9).
   5. `Fisica_Foguetes/` — Física — Simulador (`FogueteLab`, foguetes de garrafa PET, cinemática, balística, reação ácido-base, 3ª Lei de Newton, MOBFOG).
 - **Roadmap planejado (13 módulos ainda não publicados):** Biologia (3), Química (5), Física (5).
-- **Aviso honesto:** Até a extração das imagens, `OrigemVida_Evolucao` (~49 MB) e `Tipos_Reproducao` (~37 MB) ainda têm mídia embutida em Base64.
+- **Aviso honesto:** Até a extração das imagens, `OrigemVida_Evolucao` (~48 MB) e `Tipos_Reproducao` (~37 MB) ainda têm mídia embutida em Base64.
 
 ## Brand Commitments
 
 - **Nome oficial:** `Bio-N-Class` (evitar variações como `Bio'N Class`).
 - **Autor:** Nícolas Chenquel Nogueira (`https://github.com/nchnogueira`).
 - **Licença:** GPL-3.0.
-- **Logo existente:** `Genetica_Mendeliana/img/BioNClass.svg` (será movido para `assets/` em etapa posterior de reorganização).
+- **Logo existente:** `assets/BioNClass.svg`.
 - **Links externos reais:** `https://github.com/nchnogueira/Bio-N-Class` e `https://github.com/nchnogueira/projetos-educacionais`.
 
 ## Evidence on Hand
 
 - 5 aulas/simuladores reais e navegáveis em subdiretórios próprios.
 - `README.md` com descrição e roadmap de 13 módulos planejados.
-- `Genetica_Mendeliana/img/BioNClass.svg` (logotipo vetorial existente).
+- `assets/BioNClass.svg` (logotipo vetorial existente).
 - **Ausências (não inventar):** não existem depoimentos, métricas de acesso/alunos, logos de escolas/parceiros nem prêmios. Não fabricar números ou citações.
 
 ## Product Principles

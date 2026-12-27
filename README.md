@@ -49,7 +49,7 @@ Todas as páginas abaixo são publicadas automaticamente via **GitHub Pages** a 
 | **Biologia** | **Genética Mendeliana, Divisão Celular e Biotecnologia** | 1ª e 2ª Leis de Mendel, quadro de Punnett interativo, simulação estocástica, mitose e meiose, cariótipo, aneuploidias e CRISPR-Cas9. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/Genetica_Mendeliana/) | [Pasta](Genetica_Mendeliana/) |
 | **Física** | **FogueteLab — Foguetes de Garrafa PET** | Cinemática, balística, pressão de gases (vinagre + bicarbonato), 3ª Lei de Newton e lançamentos voltados à MOBFOG. | [Abrir simulador](https://nchnogueira.github.io/Bio-N-Class/Fisica_Foguetes/) | [Pasta](Fisica_Foguetes/) |
 
-> **Observação:** as aulas *Origem da Vida e Evolução* (~49 MB) e *Tipos de Reprodução* (~37 MB) possuem mídias embutidas diretamente no HTML para funcionamento offline, podendo levar alguns segundos a mais no primeiro carregamento.
+> **Observação:** as aulas *Origem da Vida e Evolução* (~48 MB) e *Tipos de Reprodução* (~37 MB) ainda possuem mídias embutidas diretamente no HTML (Base64) e serão otimizadas para arquivos WebP externos na próxima etapa. As páginas também carregam bibliotecas via CDN, portanto requerem conexão com a internet.
 
 ---
 
@@ -101,9 +101,10 @@ Bio-N-Class/
 ├── Tipos_Reproducao/           # Aula: Tipos de Reprodução
 ├── Genetica_Mendeliana/        # Aula/Simulador: Genética, Mitose/Meiose e Biotecnologia
 ├── Fisica_Foguetes/            # Simulador: FogueteLab (MOBFOG)
-├── tools/                      # Utilitários e guia de criação de aulas
+├── tools/                      # Utilitários legados e guia de criação de aulas
 ├── PLANO.md                    # Plano de reestruturação e limpeza
 ├── PRODUCT.md                  # Verdade do produto e restrições
+├── LICENSE                     # Licença GPL-3.0
 └── .github/workflows/static.yml # Deploy filtrado no GitHub Pages
 ```
 
@@ -127,7 +128,11 @@ Bio-N-Class/
    git clone https://github.com/nchnogueira/Bio-N-Class.git
    ```
 2. Abra o `index.html` da raiz no navegador para navegar pelo portal, ou entre diretamente na pasta da aula desejada (ex.: `Selecao_Natural/index.html`).
-3. Nas pastas que incluem `executar_site.bat`, também é possível iniciar rapidamente no Windows pelo script.
+3. Opcionalmente, sirva a raiz com Python para evitar restrições locais do navegador:
+   ```bash
+   python -m http.server 8000
+   ```
+   e acesse `http://localhost:8000`.
 
 ---
 
