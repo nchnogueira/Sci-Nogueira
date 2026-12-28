@@ -64,6 +64,7 @@
       --sig-reproducao: #fba265;
       --sig-genetica: #c4b5fd;
       --sig-foguetes: #7cb0ff;
+      --sig-citologia: #5eead4;
 
       /* High-contrast swatches for light-mode ledger */
       --swatch-origem: #0f766e;
@@ -71,6 +72,7 @@
       --swatch-reproducao: #9a3412;
       --swatch-genetica: #5b21b6;
       --swatch-foguetes: #1d4ed8;
+      --swatch-citologia: #0f6e5b;
 
       --warn-text: #8a4208;
       --warn-bg: #f8e9dc;
@@ -121,12 +123,14 @@
       --sig-reproducao: #fba265;
       --sig-genetica: #c4b5fd;
       --sig-foguetes: #7cb0ff;
+      --sig-citologia: #5eead4;
 
       --swatch-origem: #4fd1c5;
       --swatch-selecao: #7ce39c;
       --swatch-reproducao: #fba265;
       --swatch-genetica: #c4b5fd;
       --swatch-foguetes: #7cb0ff;
+      --swatch-citologia: #5eead4;
 
       --warn-text: #f6b77f;
       --warn-bg: #312011;
@@ -1086,8 +1090,8 @@
             </a>
           </div>
           <p class="cover-meta">
-            <span><strong>5</strong> módulos publicados</span>
-            <span><strong>13</strong> planejados no roadmap</span>
+            <span><strong>6</strong> módulos publicados</span>
+            <span><strong>12</strong> planejados no roadmap</span>
             <span><strong>GPL-3.0</strong> código aberto</span>
           </p>
         </div>
@@ -1156,7 +1160,7 @@
         </ol>
 
         <p class="empty-state" id="empty-state" hidden>
-          Nenhum módulo encontrado para essa busca. Limpe o filtro para ver todas as 5 aulas publicadas.
+          Nenhum módulo encontrado para essa busca. Limpe o filtro para ver todas as 6 aulas publicadas.
         </p>
       </div>
     </section>
@@ -1177,10 +1181,9 @@
           <div class="roadmap-col" style="--col-color: var(--bio);">
             <div class="roadmap-head">
               <h3 class="roadmap-title">Biologia</h3>
-              <span class="roadmap-count">3 temas</span>
+              <span class="roadmap-count">2 temas</span>
             </div>
             <ul class="roadmap-list">
-              <li>Citologia e Organelas Celulares</li>
               <li>Fisiologia Humana: Circulatório e Respiratório</li>
               <li>Ecologia: Cadeias Tróficas e Lotka-Volterra</li>
             </ul>
@@ -1349,6 +1352,31 @@
           <circle cx="176" cy="50" r="4.5" fill="currentColor"/>
           <path d="M28 96 L48 76 M48 76 L40 77 M48 76 L47 84" opacity="0.85"/>
           <circle cx="326" cy="96" r="3.5" fill="currentColor" opacity="0.65"/>
+        </svg>`,
+      },
+      {
+        num: '06',
+        title: 'Células Procariontes e Eucariontes',
+        subject: 'biologia',
+        subjectLabel: 'Biologia',
+        type: 'Fichas vivas e laboratório',
+        href: 'Citologia_Celulas/',
+        repo: 'https://github.com/nchnogueira/Bio-N-Class/tree/main/Citologia_Celulas',
+        sig: 'var(--sig-citologia)',
+        swatch: 'var(--swatch-citologia)',
+        description: 'Módulo do 6º ano (EF06CI05): linha do tempo com retratos e microscópios históricos, bancada virtual de microscopia em escala real (modo simples e laboratório com óleo de imersão), fichas vivas comparativas em detalhe e quiz de revisão.',
+        topics: '6º ano, microscópio, organelas',
+        weight: '~642 KB',
+        heavy: false,
+        svg: `<svg viewBox="0 0 360 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <rect x="28" y="34" width="90" height="52" rx="26" opacity="0.85"/>
+          <path d="M48 60 C58 46, 68 74, 78 58 C86 46, 94 70, 102 58" opacity="0.8"/>
+          <circle cx="186" cy="60" r="34" opacity="0.9"/>
+          <circle cx="182" cy="60" r="12" opacity="0.65"/>
+          <circle cx="182" cy="60" r="4" fill="currentColor"/>
+          <rect x="248" y="26" width="84" height="68" rx="12" opacity="0.85"/>
+          <rect x="276" y="40" width="44" height="40" rx="8" opacity="0.45" stroke-dasharray="4 3"/>
+          <circle cx="264" cy="54" r="7" fill="currentColor" opacity="0.5"/>
         </svg>`,
       },
     ];

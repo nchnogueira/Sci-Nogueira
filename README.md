@@ -12,7 +12,7 @@
   <a href="https://nchnogueira.github.io/Bio-N-Class/">
     <img src="https://img.shields.io/badge/Portal_Online-GitHub_Pages-16a34a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Acessar Portal Online" />
   </a>
-  <img src="https://img.shields.io/badge/Aulas_Publicadas-5-0f766e?style=for-the-badge" alt="5 aulas publicadas" />
+  <img src="https://img.shields.io/badge/Aulas_Publicadas-6-0f766e?style=for-the-badge" alt="6 aulas publicadas" />
   <img src="https://img.shields.io/badge/HTML5_%7C_Tailwind_%7C_JS-1e293b?style=for-the-badge&logo=javascript&logoColor=f7df1e" alt="HTML5 Tailwind JS" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/Licen%C3%A7a-GPL--3.0-475569?style=for-the-badge" alt="Licença GPL-3.0" />
@@ -47,6 +47,7 @@ Todas as páginas abaixo são publicadas automaticamente via **GitHub Pages** a 
 | **Biologia** | **Simulador de Seleção Natural** | Simulação baseada em agentes com 5 traços quantitativos (velocidade, tamanho, camuflagem, metabolismo e percepção), curvas KDE e laboratório de mutações. | [Abrir simulador](https://nchnogueira.github.io/Bio-N-Class/Selecao_Natural/) | [Pasta](Selecao_Natural/) |
 | **Biologia** | **Tipos de Reprodução** | Reprodução assexuada vs. sexuada, variabilidade genética, mecanismos evolutivos e estratégias biológicas. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/Tipos_Reproducao/) | [Pasta](Tipos_Reproducao/) |
 | **Biologia** | **Genética Mendeliana, Divisão Celular e Biotecnologia** | 1ª e 2ª Leis de Mendel, quadro de Punnett interativo, simulação estocástica, mitose e meiose, cariótipo, aneuploidias e CRISPR-Cas9. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/Genetica_Mendeliana/) | [Pasta](Genetica_Mendeliana/) |
+| **Biologia** | **Células Procariontes e Eucariontes** | 6º ano (EF06CI05): linha do tempo com retratos e microscópios históricos, bancada virtual de microscopia em escala real (modo simples e laboratório com óleo de imersão), fichas vivas comparativas em detalhe e quiz de revisão. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/Citologia_Celulas/) | [Pasta](Citologia_Celulas/) |
 | **Física** | **FogueteLab — Foguetes de Garrafa PET** | Cinemática, balística, pressão de gases (vinagre + bicarbonato), 3ª Lei de Newton e lançamentos voltados à MOBFOG. | [Abrir simulador](https://nchnogueira.github.io/Bio-N-Class/Fisica_Foguetes/) | [Pasta](Fisica_Foguetes/) |
 
 > **Observação:** as aulas *Origem da Vida e Evolução* (~48 MB) e *Tipos de Reprodução* (~37 MB) ainda possuem mídias embutidas diretamente no HTML (Base64) e serão otimizadas para arquivos WebP externos na próxima etapa. As páginas também carregam bibliotecas via CDN, portanto requerem conexão com a internet.
@@ -60,7 +61,7 @@ Aulas e simuladores planejados para expansão do portfólio:
 <details>
 <summary><strong>Biologia</strong> (3 planejadas)</summary>
 
-- [ ] **Citologia e Organelas Celulares** — explorador de célula animal/vegetal, transporte de membrana e microscopia virtual.
+- [x] **Citologia e Organelas Celulares** — publicado em `Citologia_Celulas/` (bancada virtual de microscopia em escala real, fichas vivas comparativas e quiz de revisão).
 - [ ] **Fisiologia Humana: Sistema Circulatório e Respiratório** — batimentos cardíacos, troca gasosa alveolar e transporte de gases.
 - [ ] **Ecologia: Cadeias Tróficas e Dinâmica de Populações** — simulador presa-predador (Lotka-Volterra) e fluxo de energia.
 

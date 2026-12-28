@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Células Procariontes e Eucariontes — Bio-N-Class</title>
+  <meta name="description" content="Aula interativa e fichas vivas de Citologia para o 6º ano (EF06CI05): retratos históricos, bancada virtual de microscopia em escala real, fichas vivas comparativas e quiz de revisão." />
+  <link rel="icon" href="../assets/BioNClass.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bnc-citologia-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#microscopio">Pular para o microscópio virtual</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="../" class="brand-back" aria-label="Voltar ao portal Bio-N-Class">
+        <img src="../assets/BioNClass.svg" alt="" width="32" height="32" />
+        <span>Bio-N-Class</span>
+      </a>
+
+      <nav class="quick-nav" aria-label="Seções da aula">
+        <a href="#historia">História</a>
+        <a href="#microscopio">Microscópio</a>
+        <a href="#fichas">Fichas vivas</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+
+      <button id="theme-toggle" type="button" class="theme-btn" aria-label="Alternar tema claro e escuro">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-meta">Biologia, 6º ano (EF06CI05)</p>
+          <h1 id="hero-title" class="hero-title">Células Procariontes e Eucariontes</h1>
+          <p class="hero-lead">
+            Explore a menor unidade da vida em fichas vivas interativas: ajuste lentes e corantes no microscópio virtual, clique nas organelas para comparar bactérias, animais e plantas e teste seus conhecimentos.
+          </p>
+          <div class="hero-actions">
+            <a href="#fichas" class="btn-primary">Abrir fichas vivas</a>
+            <a href="#microscopio" class="btn-secondary">Ir ao microscópio</a>
+          </div>
+        </div>
+
+        <aside class="riddle-card" aria-label="Charada introdutória sobre células">
+          <p class="riddle-label">Quem sou eu?</p>
+          <ul class="riddle-clues">
+            <li>Sou extremamente pequena e invisível a olho nu.</li>
+            <li>Faço parte de todos os seres vivos.</li>
+            <li>Realizo funções vitais: nutrição, respiração e reprodução.</li>
+          </ul>
+          <button id="riddle-reveal-btn" type="button" class="riddle-reveal-btn" aria-expanded="false" aria-controls="riddle-answer">
+            Revelar resposta
+          </button>
+          <p id="riddle-answer" class="riddle-answer" hidden>A célula, unidade básica da vida na Terra.</p>
+          <div class="riddle-stats">
+            <div>
+              <p class="stat-num">~37 trilhões</p>
+              <p class="stat-desc">de células em média no corpo humano</p>
+            </div>
+            <div>
+              <p class="stat-num">~38 trilhões</p>
+              <p class="stat-desc">de bactérias vivendo no nosso corpo</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Linha do tempo óptica -->
+    <section id="historia" class="section" aria-labelledby="historia-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">01 / História da microscopia</p>
+          <h2 id="historia-title" class="section-title">Como descobrimos a célula?</h2>
+          <p class="section-subtitle">
+            Sem lentes e microscópios, ninguém saberia que somos formados por trilhões de unidades microscópicas. Selecione cada etapa para ver os cientistas e seus instrumentos.
+          </p>
+        </div>
+
+        <div id="timeline-tabs" class="timeline-tabs" role="tablist" aria-label="Etapas da descoberta da célula"></div>
+        <div id="timeline-panel" class="timeline-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. Microscópio virtual -->
+    <section id="microscopio" class="section" aria-labelledby="micro-title">
+      <div class="wrap">
+        <div class="section-head-row">
+          <div class="section-head">
+            <p class="section-num">02 / Laboratório óptico</p>
+            <h2 id="micro-title" class="section-title">Microscópio Virtual em Escala Real</h2>
+            <p class="section-subtitle">
+              Observe amostras em escala calibrada em micrômetros (µm) e acompanhe a multiplicação real das lentes: Ocular × Objetiva = Aumento total.
+            </p>
+          </div>
+          <div id="scope-mode-switch" class="mode-switch" role="group" aria-label="Modo da bancada do microscópio">
+            <button type="button" class="mode-btn" data-mode="simple" aria-pressed="true">Modo Simples</button>
+            <button type="button" class="mode-btn" data-mode="lab" aria-pressed="false">Bancada de Laboratório</button>
+          </div>
+        </div>
+
+        <div id="microscope-bench" class="microscope-bench is-simple">
+          <!-- Esquema físico sincronizado (visível no Modo Laboratório) -->
+          <aside id="scope-diagram-card" class="scope-diagram-card" aria-label="Esquema do microscópio óptico composto">
+            <p class="control-label">Equipamento sincronizado</p>
+            <svg id="scope-diagram-svg" class="scope-diagram-svg" viewBox="0 0 260 350" role="img" aria-label="Microscópio óptico com ocular, revólver de objetivas, platina, óleo de imersão e feixe de luz">
+              <!-- Base e iluminação -->
+              <path d="M40 318 L220 318 L210 296 L50 296 Z" fill="var(--diag-body)" stroke="var(--scope-ring)" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="116" y="282" width="44" height="14" rx="3" fill="var(--diag-metal)" stroke="var(--scope-ring)" stroke-width="1.5"/>
+              <ellipse cx="138" cy="282" rx="14" ry="4" fill="var(--diag-light)" opacity="0.9"/>
+
+              <!-- Feixe de luz (sincronizado com lâmpada e diafragma) -->
+              <polygon id="diag-light-beam" points="128,280 148,280 162,210 114,210" fill="var(--diag-light)" opacity="0.35"/>
+
+              <!-- Braço curvo -->
+              <path d="M64 296 L64 114 C64 82, 86 68, 118 68 L138 68 L138 92 L116 92 C98 92, 90 102, 90 120 L90 296 Z" fill="var(--diag-body)" stroke="var(--scope-ring)" stroke-width="2" stroke-linejoin="round"/>
+
+              <!-- Parafusos Macrométrico e Micrométrico -->
+              <g id="diag-macro-knob">
+                <circle cx="77" cy="228" r="16" fill="var(--diag-metal)" stroke="var(--scope-ring)" stroke-width="2"/>
+                <circle cx="77" cy="228" r="12" fill="none" stroke="var(--scope-muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              </g>
+              <g id="diag-micro-knob">
+                <circle cx="77" cy="228" r="7" fill="var(--accent)" stroke="var(--scope-bg)" stroke-width="1.5"/>
+              </g>
+
+              <!-- Tubo óptico e Ocular -->
+              <rect x="120" y="56" width="36" height="58" rx="4" fill="var(--diag-metal)" stroke="var(--scope-ring)" stroke-width="2"/>
+              <path d="M124 22 L152 22 L148 56 L128 56 Z" fill="var(--diag-body)" stroke="var(--scope-ring)" stroke-width="2"/>
+              <rect x="121" y="18" width="34" height="8" rx="2" fill="var(--diag-metal)" stroke="var(--scope-ring)" stroke-width="1.5"/>
+              <text id="diag-ocular-label" x="162" y="38" class="diag-label" fill="var(--scope-ink)">10× ocular</text>
+              <line x1="154" y1="35" x2="159" y2="35" stroke="var(--scope-muted)" stroke-width="1"/>
+
+              <!-- Revólver giratório com 4 objetivas ISO (clicáveis) -->
+              <g id="diag-nosepiece">
+                <ellipse cx="138" cy="118" rx="28" ry="8" fill="var(--diag-metal)" stroke="var(--scope-ring)" stroke-width="2"/>
+
+                <!-- 4x vermelha -->
+                <g class="diag-obj" data-obj="4" tabindex="0" role="button" aria-label="Selecionar objetiva 4×">
+                  <rect x="108" y="122" width="12" height="24" rx="2" fill="var(--diag-body)" stroke="var(--scope-ring)" stroke-width="1.4"/>
+                  <rect x="108" y="136" width="12" height="5" fill="var(--iso-4)"/>
+                </g>
+                <!-- 10x amarela -->
+                <g class="diag-obj" data-obj="10" tabindex="0" role="button" aria-label="Selecionar objetiva 10×">
+                  <rect x="123" y="124" width="12" height="30" rx="2" fill="var(--diag-body)" stroke="var(--scope-ring)" stroke-width="1.4"/>
+                  <rect x="123" y="143" width="12" height="5" fill="var(--iso-10)"/>
+                </g>
+                <!-- 40x azul -->
+                <g class="diag-obj" data-obj="40" tabindex="0" role="button" aria-label="Selecionar objetiva 40×">
+                  <rect x="139" y="124" width="12" height="38" rx="2" fill="var(--diag-body)" stroke="var(--scope-ring)" stroke-width="1.4"/>
+                  <rect x="139" y="150" width="12" height="5" fill="var(--iso-40)"/>
+                </g>
+                <!-- 100x branca (óleo) -->
+                <g class="diag-obj" data-obj="100" tabindex="0" role="button" aria-label="Selecionar objetiva 100× de imersão em óleo">
+                  <rect x="155" y="122" width="12" height="44" rx="2" fill="var(--diag-body)" stroke="var(--scope-ring)" stroke-width="1.4"/>
+                  <rect x="155" y="153" width="12" height="5" fill="var(--iso-100)"/>
+                </g>
+              </g>
+
+              <!-- Condensador / Diafragma fixo sob a platina -->
+              <g id="diag-condenser">
+                <rect x="120" y="218" width="36" height="12" rx="2" fill="var(--diag-metal)" stroke="var(--scope-ring)" stroke-width="1.5"/>
+                <line id="diag-iris-left" x1="122" y1="224" x2="132" y2="224" stroke="var(--scope-bg)" stroke-width="3"/>
+                <line id="diag-iris-right" x1="144" y1="224" x2="154" y2="224" stroke="var(--scope-bg)" stroke-width="3"/>
+              </g>
+
+              <!-- Platina móvel + lâmina (translada com o foco) -->
+              <g id="diag-stage-group" transform="translate(0, 14)">
+                <rect x="92" y="198" width="104" height="10" rx="2" fill="var(--diag-stage)" stroke="var(--scope-ring)" stroke-width="1.8"/>
+                <!-- Lâmina e lamínula -->
+                <rect x="110" y="193" width="58" height="5" rx="1" fill="var(--ocular-bg)" stroke="var(--scope-muted)" stroke-width="1"/>
+                <rect x="129" y="191" width="20" height="2" fill="var(--c-membrane)" opacity="0.7"/>
+                <!-- Gota de óleo de imersão -->
+                <ellipse id="diag-oil-drop" cx="139" cy="189" rx="7" ry="4" fill="var(--oil-amber)" opacity="0"/>
+              </g>
+
+              <!-- Rótulos técnicos -->
+              <text id="diag-obj-label" x="176" y="144" class="diag-label" fill="var(--scope-ink)">40× objetiva</text>
+              <text x="176" y="214" class="diag-label-muted" fill="var(--scope-muted)">Platina</text>
+              <text x="176" y="232" class="diag-label-muted" fill="var(--scope-muted)">Diafragma</text>
+              <text x="16" y="232" class="diag-label-muted" fill="var(--scope-muted)">Foco</text>
+              <text x="16" y="286" class="diag-label-muted" fill="var(--scope-muted)">Luz</text>
+            </svg>
+            <div class="diag-meta">
+              <span id="diag-wd-readout">Distância de trabalho: 0,6 mm</span>
+              <span id="diag-oil-readout">Sem óleo</span>
+            </div>
+            <p class="diag-tip">Clique em uma objetiva no desenho para girar o revólver.</p>
+          </aside>
+
+          <!-- Visor circular da ocular -->
+          <div class="scope-frame">
+            <div class="ocular-hud">
+              <span>Total: <strong id="zoom-formula">10× × 40× = 400×</strong></span>
+              <span id="fov-readout">Campo: 450 µm</span>
+            </div>
+
+            <div class="ocular-wrap">
+              <div id="ocular-stage" class="ocular" role="application" aria-label="Campo visual do microscópio em escala real. Arraste para mover a lâmina." tabindex="0"></div>
+
+              <!-- Sobreposição de lamínula trincada -->
+              <svg id="ocular-crack" class="ocular-crack" viewBox="0 0 240 240" aria-hidden="true" hidden>
+                <g fill="none" stroke="var(--scope-bg)" stroke-linecap="round" opacity="0.65">
+                  <path d="M122 118 L86 74 L58 58 L28 32" stroke-width="3.6"/>
+                  <path d="M122 118 L156 68 L194 42" stroke-width="3.4"/>
+                  <path d="M122 118 L178 134 L218 156" stroke-width="3.4"/>
+                  <path d="M122 118 L138 176 L154 220" stroke-width="3.2"/>
+                  <path d="M122 118 L72 152 L24 172" stroke-width="3.4"/>
+                  <path d="M86 74 L102 36 M156 68 L152 108 M72 152 L92 188 M138 176 L108 164" stroke-width="2.2"/>
+                </g>
+                <g fill="none" stroke="var(--ocular-scale-ink)" stroke-linecap="round">
+                  <path d="M122 118 L86 74 L58 58 L28 32" stroke-width="1.8" opacity="0.92"/>
+                  <path d="M122 118 L156 68 L194 42" stroke-width="1.6" opacity="0.9"/>
+                  <path d="M122 118 L178 134 L218 156" stroke-width="1.7" opacity="0.9"/>
+                  <path d="M122 118 L138 176 L154 220" stroke-width="1.5" opacity="0.88"/>
+                  <path d="M122 118 L72 152 L24 172" stroke-width="1.6" opacity="0.88"/>
+                  <path d="M86 74 L102 36 M156 68 L152 108 M72 152 L92 188 M138 176 L108 164" stroke-width="1.0" opacity="0.78"/>
+                  <circle cx="122" cy="118" r="14" stroke-width="1.3" opacity="0.72" stroke-dasharray="4 3"/>
+                </g>
+              </svg>
+
+              <!-- Régua de escala calibrada em µm -->
+              <div class="ocular-scale-overlay" aria-label="Barra de escala real">
+                <div class="scale-track">
+                  <span id="scale-line" class="scale-line"></span>
+                </div>
+                <span id="scale-text" class="scale-text">100 µm</span>
+              </div>
+            </div>
+
+            <div class="ocular-foot">
+              <span class="ocular-pan-hint">Arraste a imagem para mover a lâmina</span>
+              <span id="sample-size-readout">Tamanho típico: 200 a 250 µm</span>
+            </div>
+
+            <div id="scope-alert" class="scope-alert" role="status" aria-live="polite" hidden>
+              <span id="scope-alert-text"></span>
+              <button id="scope-alert-action" type="button" class="alert-action-btn" hidden></button>
+            </div>
+          </div>
+
+          <!-- Painel de controles -->
+          <div class="scope-controls">
+            <div class="control-group">
+              <span class="control-label">Amostra na lâmina</span>
+              <div id="sample-chips" class="chip-row" role="group" aria-label="Escolher amostra"></div>
+            </div>
+
+            <!-- Modo Simples -->
+            <div id="simple-zoom-group" class="control-group">
+              <span class="control-label">Aumento rápido (Ocular 10× fixa)</span>
+              <div id="simple-zoom-chips" class="chip-row" role="group" aria-label="Escolher aumento no modo simples"></div>
+              <p class="control-hint">O aumento total vem da multiplicação entre a lente ocular (10×) e a lente objetiva (4× ou 40×).</p>
+            </div>
+
+            <!-- Modo Laboratório -->
+            <div id="lab-controls-group" class="lab-controls-group" hidden>
+              <div class="control-group">
+                <span class="control-label">Sistema de lentes (Ocular × Objetiva)</span>
+                <div class="lens-subrow">
+                  <span class="sub-label">Ocular:</span>
+                  <div id="ocular-chips" class="chip-row" role="group" aria-label="Escolher lente ocular"></div>
+                </div>
+                <div class="lens-subrow">
+                  <span class="sub-label">Revólver (objetiva):</span>
+                  <div id="objective-chips" class="chip-row" role="group" aria-label="Escolher lente objetiva"></div>
+                </div>
+                <p id="lens-formula-box" class="formula-box" aria-live="polite"></p>
+              </div>
+
+              <div class="control-group lab-sliders">
+                <div class="slider-header">
+                  <span class="control-label">Foco (platina)</span>
+                  <span id="focus-status" class="status-pill">Em foco</span>
+                </div>
+                <label class="slider-row" for="macro-slider">
+                  <span>Macrométrico <small>(grosso)</small></span>
+                  <input id="macro-slider" type="range" min="10" max="96" step="1" value="68" />
+                  <output id="macro-val" for="macro-slider">68</output>
+                </label>
+                <label class="slider-row" for="micro-slider">
+                  <span>Micrométrico <small>(fino)</small></span>
+                  <input id="micro-slider" type="range" min="0" max="100" step="1" value="50" />
+                  <output id="micro-val" for="micro-slider">50</output>
+                </label>
+              </div>
+
+              <div class="control-group lab-sliders">
+                <span class="control-label">Iluminação e contraste</span>
+                <label class="slider-row" for="light-slider">
+                  <span>Lâmpada <small>(brilho)</small></span>
+                  <input id="light-slider" type="range" min="15" max="100" step="1" value="65" />
+                  <output id="light-val" for="light-slider">65%</output>
+                </label>
+                <label class="slider-row" for="iris-slider">
+                  <span>Diafragma <small>(íris)</small></span>
+                  <input id="iris-slider" type="range" min="15" max="100" step="1" value="60" />
+                  <output id="iris-val" for="iris-slider">60%</output>
+                </label>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Óleo de imersão e charriot</span>
+                <div class="lab-action-row">
+                  <button id="oil-toggle" type="button" class="chip" aria-pressed="false">Pingar óleo de imersão</button>
+                  <button id="clean-slide-btn" type="button" class="chip" disabled>Limpar lâmina</button>
+                </div>
+                <div class="charriot-row" aria-label="Mover a lâmina pelo charriot">
+                  <div class="charriot-pad">
+                    <button type="button" class="chip charriot-btn" data-pan="up" aria-label="Mover lâmina para cima">↑</button>
+                    <button type="button" class="chip charriot-btn" data-pan="left" aria-label="Mover lâmina para a esquerda">←</button>
+                    <button type="button" class="chip charriot-btn" data-pan="center" aria-label="Centralizar lâmina">Centro</button>
+                    <button type="button" class="chip charriot-btn" data-pan="right" aria-label="Mover lâmina para a direita">→</button>
+                    <button type="button" class="chip charriot-btn" data-pan="down" aria-label="Mover lâmina para baixo">↓</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Técnica de preparação</span>
+              <div class="lab-action-row">
+                <button id="stain-toggle" type="button" class="stain-toggle" aria-pressed="true"></button>
+                <button id="simple-center-btn" type="button" class="chip" hidden>Centralizar lâmina</button>
+              </div>
+            </div>
+
+            <div id="scope-readout" class="scope-readout" aria-live="polite">
+              <h3 id="scope-readout-title"></h3>
+              <p id="scope-readout-caption"></p>
+              <p id="scope-readout-stain" class="readout-note"></p>
+              <p id="scope-readout-optical" class="readout-note"></p>
+              <button id="open-lab-bacteria-btn" type="button" class="btn-secondary readout-cta" hidden>Abrir na Bancada de Laboratório (1.000× com óleo)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Fichas vivas comparativas -->
+    <section id="fichas" class="section" aria-labelledby="fichas-title">
+      <div class="wrap">
+        <div class="section-head-row">
+          <div class="section-head">
+            <p class="section-num">03 / Fichas vivas comparativas</p>
+            <h2 id="fichas-title" class="section-title">Procarionte × Animal × Vegetal</h2>
+            <p class="section-subtitle">
+              Observe o movimento vivo de cada célula (flagelo, vesículas e ciclose) e clique nas organelas para abrir o esquema ampliado e a ficha detalhada.
+            </p>
+          </div>
+          <div class="section-actions">
+            <button id="clear-spotlight-btn" type="button" class="chip" hidden>Ver célula completa</button>
+            <button id="motion-toggle" type="button" class="chip" aria-pressed="false">Pausar animações</button>
+          </div>
+        </div>
+
+        <div id="cell-filters" class="filter-bar" role="group" aria-label="Filtrar estruturas celulares"></div>
+
+        <div id="cell-switcher" class="cell-switcher" role="group" aria-label="Escolher célula visível em tela pequena">
+          <button type="button" class="chip" data-cell="procarionte" aria-pressed="false">Bactéria</button>
+          <button type="button" class="chip" data-cell="animal" aria-pressed="true">Animal</button>
+          <button type="button" class="chip" data-cell="vegetal" aria-pressed="false">Vegetal</button>
+        </div>
+
+        <div id="cells-layout" class="cells-layout">
+          <!-- Bactéria (Procarionte) — Prancha anatômica detalhada e animada -->
+          <article class="cell-card" data-cell="procarionte">
+            <div class="cell-card-head">
+              <h3>Bactéria</h3>
+              <span class="cell-badge">Procarionte</span>
+            </div>
+            <svg class="cell-svg" viewBox="0 0 400 320" aria-label="Diagrama detalhado e animado de célula bacteriana">
+              <defs>
+                <radialGradient id="bact-capsule-grad" cx="44%" cy="42%" r="60%">
+                  <stop offset="0%" stop-color="var(--cell-capsule-bg)" stop-opacity="0.32"/>
+                  <stop offset="72%" stop-color="var(--cell-capsule-bg)" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="var(--c-wall)" stop-opacity="0.16"/>
+                </radialGradient>
+                <linearGradient id="bact-wall-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="var(--cell-bact-wall-bg)"/>
+                  <stop offset="50%" stop-color="var(--cell-capsule-bg)"/>
+                  <stop offset="100%" stop-color="var(--cell-bact-wall-bg)"/>
+                </linearGradient>
+                <radialGradient id="bact-cyto-grad" cx="42%" cy="42%" r="62%">
+                  <stop offset="0%" stop-color="var(--cell-bact-cyto-bg)"/>
+                  <stop offset="82%" stop-color="var(--cell-bact-mem-bg)"/>
+                  <stop offset="100%" stop-color="var(--cell-bact-cyto-bg)"/>
+                </radialGradient>
+                <radialGradient id="bact-nucleoid-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--cell-nuc-bg)" stop-opacity="0.65"/>
+                  <stop offset="100%" stop-color="var(--cell-nuc-bg)" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Cápsula, fímbrias, pilus, flagelo e parede de peptidoglicano -->
+              <g class="org-part org-shell" data-org="parede_bact">
+                <!-- Fímbrias curvas e variadas ao redor de toda a cápsula + pilus de conjugação -->
+                <g fill="none" stroke="var(--c-wall)" stroke-width="1.5" stroke-linecap="round" opacity="0.72">
+                  <path d="M84 82 Q72 68 62 62"/>
+                  <path d="M106 72 Q100 54 94 46"/>
+                  <path d="M128 68 Q126 52 122 44"/>
+                  <path d="M150 66 Q152 48 156 42"/>
+                  <path d="M174 66 Q178 48 182 42"/>
+                  <path d="M198 68 Q206 52 212 46"/>
+                  <path d="M220 74 Q232 58 242 52"/>
+                  <path d="M242 86 Q256 72 266 68"/>
+                  <path d="M64 102 Q48 94 38 92"/>
+                  <path d="M52 126 Q34 122 24 120"/>
+                  <path d="M46 150 Q28 150 20 152"/>
+                  <path d="M48 176 Q30 180 22 184"/>
+                  <path d="M56 200 Q38 208 30 214"/>
+                  <path d="M72 222 Q58 234 50 242"/>
+                  <path d="M94 238 Q84 252 78 262"/>
+                  <path d="M118 248 Q114 264 110 272"/>
+                  <path d="M144 252 Q142 268 140 276"/>
+                  <path d="M170 252 Q172 268 176 276"/>
+                  <path d="M196 250 Q202 266 208 274"/>
+                  <path d="M222 244 Q232 258 240 266"/>
+                  <path d="M244 230 Q258 242 268 246"/>
+                  <path d="M262 212 Q278 220 288 222"/>
+                  <path d="M268 106 Q282 98 292 94"/>
+                  <!-- Pilus sexual de conjugação (mais longo) -->
+                  <path d="M206 72 Q226 36 256 26 Q280 18 296 28" stroke-width="2.1" opacity="0.88"/>
+                </g>
+
+                <!-- Flagelo com corpo basal (anéis L/P/M), gancho e filamento ondulante afilado -->
+                <g transform="translate(262 160)">
+                  <g class="anim-flagellum">
+                    <!-- Gancho curvo + filamento duplo que afina na ponta -->
+                    <path d="M4 0 C18 -2, 24 -22, 42 -16 C64 -8, 72 22, 94 12 C110 4, 118 -14, 128 -8" fill="none" stroke="var(--c-wall)" stroke-width="5.2" stroke-linecap="round"/>
+                    <path d="M4 0 C18 -2, 24 -22, 42 -16 C64 -8, 72 22, 94 12 C110 4, 118 -14, 128 -8" fill="none" stroke="var(--cell-highlight)" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+                  </g>
+                  <!-- Corpo basal em anéis (ancorado na parede/membrana) -->
+                  <rect x="-12" y="-9" width="6" height="18" rx="2.5" fill="var(--c-membrane)" stroke="var(--c-wall)" stroke-width="1.2"/>
+                  <rect x="-4" y="-7.5" width="5" height="15" rx="2" fill="var(--cell-bact-wall-bg)" stroke="var(--c-wall)" stroke-width="1.4"/>
+                  <rect x="2" y="-5.5" width="4" height="11" rx="1.8" fill="var(--c-wall)"/>
+                </g>
+
+                <!-- Cápsula externa (glicocálix mucilaginoso) -->
+                <rect x="44" y="68" width="234" height="184" rx="92" fill="url(#bact-capsule-grad)" stroke="var(--c-wall)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <!-- Parede celular de peptidoglicano (dupla camada rígida) -->
+                <rect x="54" y="78" width="214" height="164" rx="82" fill="url(#bact-wall-grad)" stroke="var(--c-wall)" stroke-width="4.4"/>
+                <rect x="61" y="85" width="200" height="150" rx="75" fill="none" stroke="var(--c-wall)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.58"/>
+              </g>
+
+              <!-- Membrana plasmática dupla com invaginação (mesossomo) -->
+              <g class="org-part org-shell" data-org="membrana">
+                <rect x="66" y="90" width="190" height="140" rx="70" fill="var(--cell-bact-mem-bg)" stroke="var(--c-membrane)" stroke-width="3.2"/>
+                <rect x="70.5" y="94.5" width="181" height="131" rx="65.5" fill="none" stroke="var(--c-membrane)" stroke-width="1" stroke-dasharray="3 3" opacity="0.72"/>
+                <!-- Invaginação membranar (mesossomo) -->
+                <path d="M108 92 C110 106, 124 108, 122 118 C120 124, 130 122, 130 112 C130 102, 138 98, 140 91" fill="var(--cell-bact-mem-bg)" stroke="var(--c-membrane)" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Citoplasma com gradiente, microgrânulos e inclusões de reserva -->
+              <g class="org-part org-shell" data-org="citoplasma">
+                <rect x="72" y="96" width="178" height="128" rx="64" fill="url(#bact-cyto-grad)"/>
+                <!-- Textura fina do citosol -->
+                <g fill="var(--cell-cytoskel)">
+                  <circle cx="96" cy="128" r="1.4"/><circle cx="114" cy="198" r="1.3"/><circle cx="148" cy="112" r="1.2"/>
+                  <circle cx="186" cy="112" r="1.4"/><circle cx="222" cy="124" r="1.3"/><circle cx="234" cy="168" r="1.2"/>
+                  <circle cx="204" cy="204" r="1.4"/><circle cx="164" cy="212" r="1.3"/><circle cx="88" cy="176" r="1.3"/>
+                  <circle cx="128" cy="114" r="1.1"/><circle cx="176" cy="204" r="1.1"/><circle cx="226" cy="192" r="1.2"/>
+                </g>
+                <!-- Grânulos de reserva (inclusões citoplasmáticas) -->
+                <circle cx="94" cy="192" r="5" fill="var(--cell-liso-bg)" stroke="var(--c-energy)" stroke-width="1.2" opacity="0.8"/>
+                <circle cx="226" cy="126" r="4" fill="var(--cell-liso-bg)" stroke="var(--c-energy)" stroke-width="1.1" opacity="0.78"/>
+                <circle cx="196" cy="202" r="3.4" fill="var(--cell-liso-bg)" stroke="var(--c-energy)" stroke-width="1.1" opacity="0.75"/>
+              </g>
+
+              <!-- Nucleoide (DNA circular superenovelado) + 2 Plasmídeos de anel duplo -->
+              <g class="org-part" data-org="dna_solto">
+                <g class="anim-drift-a">
+                  <ellipse cx="156" cy="162" rx="54" ry="34" fill="url(#bact-nucleoid-glow)"/>
+                  <!-- Alças principais do cromossomo circular -->
+                  <path d="M108 164 C112 126, 134 194, 150 156 C164 122, 184 194, 200 152 C210 128, 186 122, 170 162 C152 198, 122 188, 108 164 Z" fill="none" stroke="var(--c-nucleus)" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M118 148 C132 126, 150 184, 172 142 C188 118, 206 168, 186 180 C168 190, 142 132, 124 176" fill="none" stroke="var(--c-nucleus)" stroke-width="2.1" opacity="0.82" stroke-linecap="round"/>
+                  <path d="M132 162 C142 142, 162 178, 178 158 C190 144, 174 134, 156 146" fill="none" stroke="var(--c-nucleus)" stroke-width="1.4" opacity="0.65" stroke-linecap="round"/>
+                  <!-- Plasmídeo 1 (anel duplo) -->
+                  <g transform="translate(218 176)">
+                    <circle cx="0" cy="0" r="11" fill="var(--cell-mito-bg)" fill-opacity="0.45" stroke="var(--c-energy)" stroke-width="2.3"/>
+                    <circle cx="0" cy="0" r="7.5" fill="none" stroke="var(--c-energy)" stroke-width="1.1" stroke-dasharray="3 2" opacity="0.85"/>
+                  </g>
+                  <!-- Plasmídeo 2 (menor) -->
+                  <g transform="translate(96 132)">
+                    <circle cx="0" cy="0" r="7.5" fill="var(--cell-mito-bg)" fill-opacity="0.4" stroke="var(--c-energy)" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="4.6" fill="none" stroke="var(--c-energy)" stroke-width="0.9" opacity="0.8"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Ribossomos 70S (subunidade maior + menor) e 2 polirribossomos -->
+              <g class="org-part" data-org="ribossomos">
+                <g class="anim-drift-b">
+                  <!-- Polirribossomo 1 sobre fita de mRNA -->
+                  <path d="M114 122 C132 114, 154 122, 170 114" fill="none" stroke="var(--c-synthesis)" stroke-width="1.2" opacity="0.6"/>
+                  <g fill="var(--c-synthesis)">
+                    <ellipse cx="122" cy="118" rx="3.4" ry="2.4"/><ellipse cx="122" cy="122" rx="2.4" ry="1.6"/>
+                    <ellipse cx="138" cy="116" rx="3.4" ry="2.4"/><ellipse cx="138" cy="120" rx="2.4" ry="1.6"/>
+                    <ellipse cx="154" cy="119" rx="3.4" ry="2.4"/><ellipse cx="154" cy="123" rx="2.4" ry="1.6"/>
+                  </g>
+                  <!-- Polirribossomo 2 inferior -->
+                  <path d="M126 202 C142 208, 160 202, 178 206" fill="none" stroke="var(--c-synthesis)" stroke-width="1.2" opacity="0.6"/>
+                  <g fill="var(--c-synthesis)">
+                    <ellipse cx="134" cy="203" rx="3.2" ry="2.2"/><ellipse cx="134" cy="207" rx="2.2" ry="1.5"/>
+                    <ellipse cx="152" cy="204" rx="3.2" ry="2.2"/><ellipse cx="152" cy="208" rx="2.2" ry="1.5"/>
+                    <ellipse cx="168" cy="203" rx="3.2" ry="2.2"/><ellipse cx="168" cy="207" rx="2.2" ry="1.5"/>
+                  </g>
+                  <!-- Ribossomos 70S livres (pares de subunidades) -->
+                  <g fill="var(--c-synthesis)">
+                    <circle cx="88" cy="154" r="2.8"/><circle cx="91" cy="157" r="1.9"/>
+                    <circle cx="96" cy="172" r="2.8"/><circle cx="99" cy="175" r="1.9"/>
+                    <circle cx="104" cy="196" r="2.6"/><circle cx="107" cy="199" r="1.8"/>
+                    <circle cx="182" cy="114" r="2.8"/><circle cx="185" cy="117" r="1.9"/>
+                    <circle cx="204" cy="120" r="2.8"/><circle cx="207" cy="123" r="1.9"/>
+                    <circle cx="222" cy="142" r="2.8"/><circle cx="225" cy="145" r="1.9"/>
+                    <circle cx="236" cy="156" r="2.6"/><circle cx="239" cy="159" r="1.8"/>
+                    <circle cx="232" cy="194" r="2.8"/><circle cx="235" cy="197" r="1.9"/>
+                    <circle cx="188" cy="194" r="2.6"/><circle cx="191" cy="197" r="1.8"/>
+                    <circle cx="116" cy="186" r="2.5"/><circle cx="119" cy="189" r="1.7"/>
+                    <circle cx="208" cy="144" r="2.6"/><circle cx="211" cy="147" r="1.8"/>
+                    <circle cx="84" cy="140" r="2.4"/><circle cx="87" cy="143" r="1.6"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <p class="cell-caption">Cápsula, fímbrias, pilus, motor flagelar, parede dupla, nucleoide, plasmídeos e polirribossomos 70S.</p>
+          </article>
+
+          <!-- Célula Animal (Eucarionte) — Prancha anatômica detalhada e animada -->
+          <article class="cell-card is-visible-mobile" data-cell="animal">
+            <div class="cell-card-head">
+              <h3>Célula Animal</h3>
+              <span class="cell-badge">Eucarionte</span>
+            </div>
+            <svg class="cell-svg" viewBox="0 0 400 320" aria-label="Diagrama detalhado e animado de célula animal">
+              <defs>
+                <radialGradient id="animal-cyto-grad" cx="46%" cy="44%" r="58%">
+                  <stop offset="0%" stop-color="var(--cell-animal-cyto-bg)"/>
+                  <stop offset="76%" stop-color="var(--cell-bact-mem-bg)"/>
+                  <stop offset="100%" stop-color="var(--cell-animal-cyto-bg)"/>
+                </radialGradient>
+                <radialGradient id="animal-nuc-grad" cx="42%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="var(--cell-nuc-bg)"/>
+                  <stop offset="75%" stop-color="var(--cell-nuc-deep)"/>
+                  <stop offset="100%" stop-color="var(--cell-nuc-bg)"/>
+                </radialGradient>
+                <radialGradient id="animal-nucleolus-grad" cx="38%" cy="34%" r="62%">
+                  <stop offset="0%" stop-color="var(--cell-highlight)" stop-opacity="0.45"/>
+                  <stop offset="42%" stop-color="var(--c-nucleus)"/>
+                  <stop offset="100%" stop-color="var(--c-nucleus)"/>
+                </radialGradient>
+                <linearGradient id="mito-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="var(--cell-mito-bg)"/>
+                  <stop offset="50%" stop-color="var(--cell-mito-matrix)"/>
+                  <stop offset="100%" stop-color="var(--cell-mito-bg)"/>
+                </linearGradient>
+                <radialGradient id="liso-grad" cx="35%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="var(--cell-highlight)" stop-opacity="0.6"/>
+                  <stop offset="45%" stop-color="var(--cell-liso-bg)"/>
+                  <stop offset="100%" stop-color="var(--cell-mito-matrix)"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Membrana plasmática dupla com microvilosidades discretas e canais proteicos -->
+              <g class="org-part org-shell" data-org="membrana">
+                <g class="anim-breathe">
+                  <path d="M202 22 C220 18, 226 30, 238 28 C252 26, 260 18, 274 26 C328 52, 366 100, 364 162 C362 238, 294 296, 200 296 C106 296, 36 240, 36 160 C36 86, 102 26, 202 22 Z" fill="var(--cell-bact-mem-bg)" stroke="var(--c-membrane)" stroke-width="4.2" stroke-linejoin="round"/>
+                  <path d="M202 28 C218 25, 225 35, 239 33 C253 31, 260 24, 272 31 C322 57, 358 103, 356 162 C354 233, 289 289, 200 289 C111 289, 43 235, 43 160 C43 90, 106 33, 202 28 Z" fill="none" stroke="var(--c-membrane)" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.78"/>
+                  <!-- Canais proteicos transmembrana -->
+                  <g fill="var(--c-membrane)">
+                    <rect x="352" y="138" width="11" height="6" rx="2.5" transform="rotate(-8 357 141)"/>
+                    <rect x="336" y="216" width="11" height="6" rx="2.5" transform="rotate(34 341 219)"/>
+                    <rect x="194" y="289" width="11" height="6" rx="2.5"/>
+                    <rect x="56" y="216" width="11" height="6" rx="2.5" transform="rotate(-38 61 219)"/>
+                    <rect x="36" y="128" width="11" height="6" rx="2.5" transform="rotate(14 41 131)"/>
+                    <rect x="112" y="42" width="11" height="6" rx="2.5" transform="rotate(-24 117 45)"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Citoplasma com gradiente volumétrico e rede sutil de citoesqueleto -->
+              <g class="org-part org-shell" data-org="citoplasma">
+                <g class="anim-breathe">
+                  <path d="M202 31 C218 28, 226 38, 239 36 C253 34, 261 28, 271 34 C320 59, 355 104, 353 162 C351 231, 287 286, 200 286 C113 286, 46 233, 46 160 C46 92, 108 36, 202 31 Z" fill="url(#animal-cyto-grad)"/>
+                  <!-- Rede de microtúbulos e microfilamentos irradiando do centrossomo -->
+                  <g fill="none" stroke="var(--cell-cytoskel)" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M248 86 Q190 62 110 72"/>
+                    <path d="M248 86 Q296 74 334 114"/>
+                    <path d="M248 86 Q284 148 342 184"/>
+                    <path d="M248 86 Q228 190 272 268"/>
+                    <path d="M138 228 Q192 268 256 266"/>
+                    <path d="M62 168 Q84 218 148 264"/>
+                    <path d="M62 132 Q88 92 146 58"/>
+                    <path d="M294 224 Q326 202 340 162"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Retículo Endoplasmático Rugoso (cisternas preenchidas + ribossomos) e Liso (túbulos) -->
+              <g class="org-part" data-org="reticulo">
+                <!-- Cisternas achatadas do RER conectadas ao redor do núcleo -->
+                <path d="M134 126 C100 132, 92 178, 128 198 C134 201, 132 208, 124 206 C80 184, 88 122, 132 116 C138 115, 139 125, 134 126 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M126 112 C78 122, 68 182, 118 214 C124 218, 119 225, 112 221 C56 186, 68 112, 122 102 C129 101, 131 111, 126 112 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M148 206 C166 218, 198 216, 214 202 C220 197, 226 204, 220 210 C200 228, 162 230, 142 214 C137 210, 143 202, 148 206 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Ribossomos aderidos ao RER -->
+                <g fill="var(--c-nucleus)">
+                  <circle cx="110" cy="118" r="2.1"/><circle cx="92" cy="134" r="2.1"/><circle cx="84" cy="154" r="2.1"/>
+                  <circle cx="86" cy="176" r="2.1"/><circle cx="96" cy="196" r="2.1"/><circle cx="112" cy="208" r="2.1"/>
+                  <circle cx="72" cy="144" r="2"/><circle cx="68" cy="166" r="2"/><circle cx="76" cy="190" r="2"/>
+                  <circle cx="94" cy="212" r="2"/><circle cx="104" cy="108" r="2"/><circle cx="122" cy="102" r="2"/>
+                  <circle cx="154" cy="222" r="2.1"/><circle cx="172" cy="226" r="2.1"/><circle cx="192" cy="224" r="2.1"/><circle cx="210" cy="216" r="2.1"/>
+                </g>
+                <!-- Túbulos ramificados e anastomosados do REL -->
+                <g fill="none" stroke="var(--c-membrane)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M110 92 C122 76, 144 74, 154 88"/>
+                  <path d="M126 78 L138 62 M138 62 L156 60"/>
+                  <path d="M148 76 L168 68"/>
+                  <path d="M98 86 L88 72"/>
+                </g>
+                <g fill="none" stroke="var(--cell-bact-mem-bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M110 92 C122 76, 144 74, 154 88"/>
+                  <path d="M126 78 L138 62 M138 62 L156 60"/>
+                  <path d="M148 76 L168 68"/>
+                  <path d="M98 86 L88 72"/>
+                </g>
+              </g>
+
+              <!-- Núcleo detalhado: carioteca dupla com anéis de poros, heterocromatina, cromatina e nucléolo -->
+              <g class="org-part" data-org="nucleo">
+                <circle cx="184" cy="154" r="50" fill="url(#animal-nuc-grad)" stroke="var(--c-nucleus)" stroke-width="3.4" stroke-dasharray="13 4.2"/>
+                <circle cx="184" cy="154" r="43.5" fill="none" stroke="var(--c-nucleus)" stroke-width="1.3" opacity="0.72"/>
+                <!-- Poros nucleares em anel sobre a carioteca -->
+                <g fill="var(--cell-nuc-bg)" stroke="var(--c-nucleus)" stroke-width="1.2">
+                  <circle cx="184" cy="104" r="2.6"/><circle cx="222" cy="122" r="2.6"/><circle cx="234" cy="154" r="2.6"/>
+                  <circle cx="220" cy="190" r="2.6"/><circle cx="184" cy="204" r="2.6"/><circle cx="146" cy="188" r="2.6"/>
+                  <circle cx="134" cy="154" r="2.6"/><circle cx="148" cy="118" r="2.6"/>
+                </g>
+                <!-- Manchas discretas de heterocromatina na borda interna -->
+                <g fill="var(--c-nucleus)" opacity="0.22">
+                  <ellipse cx="184" cy="116" rx="14" ry="4"/>
+                  <ellipse cx="220" cy="148" rx="4.5" ry="12" transform="rotate(-12 220 148)"/>
+                  <ellipse cx="176" cy="190" rx="13" ry="4"/>
+                  <ellipse cx="148" cy="160" rx="4" ry="11" transform="rotate(8 148 160)"/>
+                </g>
+                <!-- Filamentos de eucromatina -->
+                <path d="M154 140 C168 124, 194 128, 212 142 M156 168 C174 182, 200 178, 216 160 M168 126 C180 142, 196 140, 206 126 M162 152 C178 146, 196 166, 212 152" fill="none" stroke="var(--c-nucleus)" stroke-width="1.4" opacity="0.65" stroke-linecap="round"/>
+                <!-- Nucléolo sombreado com centro denso -->
+                <circle cx="176" cy="152" r="15" fill="url(#animal-nucleolus-grad)" stroke="var(--c-nucleus)" stroke-width="1.5"/>
+                <circle cx="174" cy="150" r="6" fill="var(--c-nucleus)" opacity="0.45"/>
+              </g>
+
+              <!-- Centrossomo: par de centríolos perpendiculares + anel de 9 tripletos + fibras do áster -->
+              <g class="org-part" data-org="centriolo">
+                <g class="anim-drift-a">
+                  <!-- Fibras do áster -->
+                  <g stroke="var(--c-nucleus)" stroke-width="1.1" opacity="0.42" stroke-linecap="round">
+                    <line x1="226" y1="78" x2="216" y2="70"/><line x1="244" y1="68" x2="242" y2="56"/>
+                    <line x1="264" y1="70" x2="274" y2="62"/><line x1="270" y1="90" x2="282" y2="92"/>
+                    <line x1="258" y1="104" x2="262" y2="114"/>
+                  </g>
+                  <!-- Centríolo horizontal -->
+                  <rect x="224" y="84" width="26" height="11" rx="3.5" fill="var(--cell-nuc-bg)" stroke="var(--c-nucleus)" stroke-width="1.8"/>
+                  <g stroke="var(--c-nucleus)" stroke-width="1" opacity="0.72">
+                    <line x1="228" y1="87.5" x2="246" y2="87.5"/>
+                    <line x1="228" y1="90" x2="246" y2="90"/>
+                    <line x1="228" y1="92.5" x2="246" y2="92.5"/>
+                  </g>
+                  <!-- Centríolo vertical com vista de topo (anel de tripletos) -->
+                  <rect x="252" y="70" width="11" height="26" rx="3.5" fill="var(--cell-nuc-bg)" stroke="var(--c-nucleus)" stroke-width="1.8"/>
+                  <g stroke="var(--c-nucleus)" stroke-width="1" opacity="0.72">
+                    <line x1="255.5" y1="74" x2="255.5" y2="92"/>
+                    <line x1="258" y1="74" x2="258" y2="92"/>
+                    <line x1="260.5" y1="74" x2="260.5" y2="92"/>
+                  </g>
+                  <circle cx="257.5" cy="70" r="5" fill="var(--cell-nuc-bg)" stroke="var(--c-nucleus)" stroke-width="1.4" stroke-dasharray="1.4 1.6"/>
+                </g>
+              </g>
+
+              <!-- Complexo Golgiense: 5 cisternas preenchidas (faces cis/trans) + vesículas secretoras -->
+              <g class="org-part" data-org="golgi">
+                <path d="M250 120 C268 114, 286 122, 282 130 C279 135, 266 128, 250 130 C244 131, 243 122, 250 120 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M246 134 C272 126, 294 136, 288 144 C284 150, 268 142, 246 144 C239 145, 239 136, 246 134 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M246 148 C276 140, 298 152, 292 160 C288 166, 270 156, 248 158 C240 159, 239 150, 246 148 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M250 162 C276 156, 294 166, 288 174 C284 179, 268 170, 252 172 C245 173, 244 164, 250 162 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M258 176 C276 172, 288 179, 283 185 C280 189, 268 182, 258 184 C252 185, 252 177, 258 176 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Vesículas brotando nas extremidades e migrando -->
+                <circle class="anim-vesicle" cx="296" cy="140" r="5" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.8"/>
+                <circle class="anim-vesicle" style="animation-delay:1.2s" cx="300" cy="162" r="4.5" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.8"/>
+                <circle class="anim-vesicle" style="animation-delay:2.3s" cx="292" cy="178" r="3.8" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.6"/>
+              </g>
+
+              <!-- Mitocôndrias (3x) com membrana dupla, cristas profundas preenchidas e DNA mitocondrial -->
+              <g class="org-part" data-org="mitocondria">
+                <g transform="translate(262 230) rotate(-20)">
+                  <g class="anim-mito">
+                    <ellipse cx="0" cy="0" rx="33" ry="15.5" fill="var(--cell-mito-bg)" stroke="var(--c-energy)" stroke-width="2.5"/>
+                    <path d="M-26 0 C-26 -9, -18 -11, -15 -10 C-13 -9, -13 -1, -11 -1 C-9 -1, -9 -10, -5 -10 C-2 -10, -2 -1, 0 -1 C2 -1, 2 -10, 6 -10 C9 -10, 9 -1, 11 -1 C13 -1, 13 -10, 17 -9 C22 -7, 26 -5, 26 0 C26 6, 22 9, 17 10 C13 11, 13 2, 11 2 C9 2, 9 11, 5 11 C2 11, 2 2, 0 2 C-2 2, -2 11, -6 11 C-9 11, -9 2, -11 2 C-13 2, -13 11, -17 10 C-22 9, -26 6, -26 0 Z" fill="url(#mito-grad)" stroke="var(--c-energy)" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="-18" cy="1" r="1.2" fill="var(--c-energy)"/><circle cx="4" cy="0.5" r="1.2" fill="var(--c-energy)"/><circle cx="18" cy="-1" r="1.1" fill="var(--c-energy)"/>
+                  </g>
+                </g>
+                <g transform="translate(132 248) rotate(16)">
+                  <g class="anim-mito" style="animation-delay:1.1s">
+                    <ellipse cx="0" cy="0" rx="28" ry="13.5" fill="var(--cell-mito-bg)" stroke="var(--c-energy)" stroke-width="2.4"/>
+                    <path d="M-22 0 C-22 -8, -14 -9.5, -12 -8.5 C-10 -7.5, -10 -1, -8 -1 C-6 -1, -6 -9, -3 -9 C0 -9, 0 -1, 2 -1 C4 -1, 4 -9, 7 -9 C10 -9, 10 -1, 12 -1 C14 -1, 14 -8.5, 18 -7 C21 -5, 22 -3, 22 0 C22 5, 19 8, 15 9 C11 10, 11 2, 9 2 C7 2, 7 10, 4 10 C1 10, 1 2, -1 2 C-3 2, -3 10, -6 10 C-9 10, -9 2, -11 2 C-13 2, -13 9, -17 8 C-20 7, -22 4, -22 0 Z" fill="url(#mito-grad)" stroke="var(--c-energy)" stroke-width="1.4" stroke-linejoin="round"/>
+                    <circle cx="-14" cy="0.5" r="1.1" fill="var(--c-energy)"/><circle cx="6" cy="0.5" r="1.1" fill="var(--c-energy)"/>
+                  </g>
+                </g>
+                <g transform="translate(308 108) rotate(32)">
+                  <g class="anim-mito" style="animation-delay:2.1s">
+                    <ellipse cx="0" cy="0" rx="24" ry="11.5" fill="var(--cell-mito-bg)" stroke="var(--c-energy)" stroke-width="2.2"/>
+                    <path d="M-18 0 C-18 -6.5, -12 -8, -9 -7 C-7 -6, -7 -1, -5 -1 C-3 -1, -3 -7.5, 0 -7.5 C3 -7.5, 3 -1, 5 -1 C7 -1, 7 -7.5, 11 -6.5 C15 -5.5, 18 -3.5, 18 0 C18 4.5, 15 6.8, 11 7.5 C8 8, 8 1.5, 6 1.5 C4 1.5, 4 8, 1 8 C-2 8, -2 1.5, -4 1.5 C-6 1.5, -6 8, -9 7.5 C-14 7, -18 4.5, -18 0 Z" fill="url(#mito-grad)" stroke="var(--c-energy)" stroke-width="1.3" stroke-linejoin="round"/>
+                    <circle cx="0" cy="0.5" r="1.1" fill="var(--c-energy)"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Lisossomos e peroxissomos (3x) com brilho especular e grânulos enzimáticos -->
+              <g class="org-part" data-org="lisossomo">
+                <g class="anim-drift-b">
+                  <g transform="translate(96 100)">
+                    <circle cx="0" cy="0" r="13" fill="url(#liso-grad)" stroke="var(--c-energy)" stroke-width="2.2"/>
+                    <circle cx="-4" cy="-3" r="2.2" fill="var(--c-energy)"/><circle cx="4" cy="2.5" r="2" fill="var(--c-energy)"/><circle cx="-1" cy="5" r="1.8" fill="var(--c-energy)"/><circle cx="3" cy="-5" r="1.5" fill="var(--c-energy)" opacity="0.8"/>
+                  </g>
+                  <g transform="translate(314 192)">
+                    <circle cx="0" cy="0" r="11.5" fill="url(#liso-grad)" stroke="var(--c-energy)" stroke-width="2.1"/>
+                    <circle cx="-3.5" cy="-2.5" r="2" fill="var(--c-energy)"/><circle cx="3.5" cy="3" r="2.1" fill="var(--c-energy)"/><circle cx="-2" cy="4.5" r="1.4" fill="var(--c-energy)" opacity="0.8"/>
+                  </g>
+                  <g transform="translate(216 258)">
+                    <circle cx="0" cy="0" r="9.5" fill="url(#liso-grad)" stroke="var(--c-energy)" stroke-width="1.9"/>
+                    <circle cx="-2.5" cy="-2" r="1.8" fill="var(--c-energy)"/><circle cx="2.5" cy="2.5" r="1.6" fill="var(--c-energy)"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Ribossomos livres e polirribossomos -->
+              <g class="org-part" data-org="ribossomos">
+                <g class="anim-drift-a" fill="var(--c-synthesis)">
+                  <path d="M180 60 Q196 52 210 62" fill="none" stroke="var(--c-synthesis)" stroke-width="1.1" opacity="0.55"/>
+                  <circle cx="182" cy="60" r="2.8"/><circle cx="185" cy="63" r="1.9"/>
+                  <circle cx="196" cy="56" r="2.8"/><circle cx="199" cy="59" r="1.9"/>
+                  <circle cx="209" cy="62" r="2.8"/><circle cx="212" cy="65" r="1.9"/>
+
+                  <circle cx="72" cy="216" r="2.8"/><circle cx="75" cy="219" r="1.9"/>
+                  <circle cx="66" cy="186" r="2.6"/><circle cx="69" cy="189" r="1.8"/>
+                  <circle cx="182" cy="250" r="2.8"/><circle cx="185" cy="253" r="1.9"/>
+                  <circle cx="196" cy="240" r="2.6"/><circle cx="199" cy="243" r="1.8"/>
+                  <circle cx="332" cy="148" r="2.8"/><circle cx="335" cy="151" r="1.9"/>
+                  <circle cx="304" cy="144" r="2.4"/><circle cx="307" cy="147" r="1.7"/>
+                  <circle cx="288" cy="260" r="2.6"/><circle cx="291" cy="263" r="1.8"/>
+                  <circle cx="152" cy="86" r="2.4"/><circle cx="155" cy="89" r="1.6"/>
+                  <circle cx="334" cy="176" r="2.5"/><circle cx="337" cy="179" r="1.7"/>
+                </g>
+              </g>
+            </svg>
+            <p class="cell-caption">Citoesqueleto, poros nucleares, RER/REL em cisternas, Golgi, mitocôndrias com cristas e centríolos.</p>
+          </article>
+
+          <!-- Célula Vegetal (Eucarionte) — Prancha anatômica detalhada e ciclose animada -->
+          <article class="cell-card" data-cell="vegetal">
+            <div class="cell-card-head">
+              <h3>Célula Vegetal</h3>
+              <span class="cell-badge">Eucarionte</span>
+            </div>
+            <svg class="cell-svg" viewBox="0 0 400 320" aria-label="Diagrama detalhado e animado de célula vegetal">
+              <defs>
+                <linearGradient id="plant-wall-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--cell-plant-wall-bg)"/>
+                  <stop offset="50%" stop-color="var(--cell-chloro-bg)"/>
+                  <stop offset="100%" stop-color="var(--cell-plant-wall-bg)"/>
+                </linearGradient>
+                <radialGradient id="plant-cyto-grad" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="var(--cell-plant-cyto-bg)"/>
+                  <stop offset="85%" stop-color="var(--cell-plant-mem-bg)"/>
+                  <stop offset="100%" stop-color="var(--cell-plant-cyto-bg)"/>
+                </radialGradient>
+                <radialGradient id="plant-vac-grad" cx="38%" cy="32%" r="66%">
+                  <stop offset="0%" stop-color="var(--cell-highlight)" stop-opacity="0.48"/>
+                  <stop offset="28%" stop-color="var(--cell-vac-bg)"/>
+                  <stop offset="100%" stop-color="var(--cell-vac-deep)"/>
+                </radialGradient>
+                <radialGradient id="plant-nuc-grad" cx="40%" cy="36%" r="62%">
+                  <stop offset="0%" stop-color="var(--cell-nuc-bg)"/>
+                  <stop offset="76%" stop-color="var(--cell-nuc-deep)"/>
+                  <stop offset="100%" stop-color="var(--cell-nuc-bg)"/>
+                </radialGradient>
+                <linearGradient id="chloro-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="var(--cell-chloro-bg)"/>
+                  <stop offset="50%" stop-color="var(--cell-chloro-stroma)"/>
+                  <stop offset="100%" stop-color="var(--cell-chloro-bg)"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Parede celular de celulose (lamela média + microfibrilas + 8 plasmodesmos) -->
+              <g class="org-part org-shell" data-org="parede_veg">
+                <!-- Lamela média externa sutil -->
+                <polygon points="56,16 344,16 382,74 382,246 344,304 56,304 18,246 18,74" fill="none" stroke="var(--c-wall)" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.52"/>
+                <!-- Parede espessa chanfrada -->
+                <polygon points="60,22 340,22 376,78 376,242 340,298 60,298 24,242 24,78" fill="url(#plant-wall-grad)" stroke="var(--c-plant)" stroke-width="6.5" stroke-linejoin="round"/>
+                <!-- Textura fina sugerindo microfibrilas de celulose -->
+                <polygon points="64,28 336,28 369,80 369,240 336,292 64,292 31,240 31,80" fill="none" stroke="var(--c-plant)" stroke-width="1.1" stroke-dasharray="8 5" opacity="0.48"/>
+                <!-- 8 Plasmodesmos (canais de comunicação intercelular) -->
+                <g stroke="var(--c-wall)" stroke-width="3.2" stroke-linecap="round">
+                  <line x1="138" y1="16" x2="138" y2="33"/><line x1="200" y1="16" x2="200" y2="33"/><line x1="262" y1="16" x2="262" y2="33"/>
+                  <line x1="138" y1="287" x2="138" y2="304"/><line x1="200" y1="287" x2="200" y2="304"/><line x1="262" y1="287" x2="262" y2="304"/>
+                  <line x1="18" y1="160" x2="36" y2="160"/><line x1="364" y1="160" x2="382" y2="160"/>
+                </g>
+              </g>
+
+              <!-- Membrana plasmática dupla ajustada junto à parede (turgidez) -->
+              <g class="org-part org-shell" data-org="membrana">
+                <polygon points="68,36 332,36 362,84 362,236 332,284 68,284 38,236 38,84" fill="var(--cell-plant-mem-bg)" stroke="var(--c-membrane)" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="71,40 329,40 358,86 358,234 329,280 71,280 42,234 42,86" fill="none" stroke="var(--c-membrane)" stroke-width="1" stroke-dasharray="3.5 3.5" opacity="0.68"/>
+              </g>
+
+              <!-- Citoplasma periférico com trilhas sutis de ciclose -->
+              <g class="org-part org-shell" data-org="citoplasma">
+                <polygon points="72,42 328,42 356,87 356,233 328,278 72,278 44,233 44,87" fill="url(#plant-cyto-grad)"/>
+                <path d="M126 56 L296 56 Q342 58 342 108 L342 212 Q342 262 292 262 L112 262 Q58 260 58 206" fill="none" stroke="var(--cell-cytoskel)" stroke-width="1.2" stroke-dasharray="5 6"/>
+              </g>
+
+              <!-- Grande Vacúolo Central com gradiente radial, tonoplasto, duplo brilho e solutos -->
+              <g class="org-part" data-org="vacuolo">
+                <g class="anim-vacuole">
+                  <path d="M174 80 C248 72, 304 94, 308 158 C312 216, 266 238, 190 232 C154 228, 150 190, 154 144 C158 104, 158 82, 174 80 Z" fill="url(#plant-vac-grad)" stroke="var(--c-membrane)" stroke-width="2.8"/>
+                  <!-- Duplo arco de brilho especular -->
+                  <path d="M184 96 C218 89, 256 93, 278 108" fill="none" stroke="var(--cell-highlight)" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M174 114 C172 132, 172 152, 176 168" fill="none" stroke="var(--cell-highlight)" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+                  <!-- Cristais e solutos dissolvidos discretos -->
+                  <g fill="var(--c-membrane)" opacity="0.28">
+                    <circle cx="238" cy="148" r="3.2"/><circle cx="262" cy="176" r="2.6"/><circle cx="212" cy="198" r="3"/>
+                    <polygon points="276,142 281,148 276,154 271,148"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Retículo Endoplasmático (RER com ribossomos + REL) ao lado do núcleo -->
+              <g class="org-part" data-org="reticulo">
+                <path d="M58 158 C78 174, 118 176, 138 158 C142 154, 146 160, 141 165 C118 186, 74 184, 54 166 C50 162, 54 155, 58 158 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M62 174 C82 188, 116 190, 136 174 C140 170, 144 176, 139 180 C116 199, 78 197, 57 181 C53 178, 57 171, 62 174 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.8" stroke-linejoin="round"/>
+                <g fill="var(--c-nucleus)">
+                  <circle cx="68" cy="172" r="1.9"/><circle cx="84" cy="178" r="1.9"/><circle cx="104" cy="180" r="1.9"/><circle cx="122" cy="176" r="1.9"/>
+                  <circle cx="74" cy="186" r="1.8"/><circle cx="96" cy="192" r="1.8"/><circle cx="118" cy="190" r="1.8"/>
+                </g>
+                <path d="M58 148 L48 142 M62 140 L52 130" fill="none" stroke="var(--c-membrane)" stroke-width="3.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Núcleo periférico detalhado (carioteca dupla com poros, cromatina e nucléolo) -->
+              <g class="org-part" data-org="nucleo">
+                <circle cx="102" cy="122" r="35" fill="url(#plant-nuc-grad)" stroke="var(--c-nucleus)" stroke-width="3.2" stroke-dasharray="10 3.6"/>
+                <circle cx="102" cy="122" r="29.5" fill="none" stroke="var(--c-nucleus)" stroke-width="1.2" opacity="0.7"/>
+                <!-- Poros nucleares -->
+                <g fill="var(--cell-nuc-bg)" stroke="var(--c-nucleus)" stroke-width="1.1">
+                  <circle cx="102" cy="87" r="2.2"/><circle cx="131" cy="104" r="2.2"/><circle cx="137" cy="124" r="2.2"/>
+                  <circle cx="124" cy="149" r="2.2"/><circle cx="102" cy="157" r="2.2"/><circle cx="74" cy="143" r="2.2"/>
+                  <circle cx="67" cy="120" r="2.2"/><circle cx="80" cy="95" r="2.2"/>
+                </g>
+                <path d="M82 112 C92 100, 112 102, 122 112 M84 132 C98 142, 116 138, 124 126 M92 108 C104 114, 112 106, 120 116" fill="none" stroke="var(--c-nucleus)" stroke-width="1.3" opacity="0.65" stroke-linecap="round"/>
+                <circle cx="96" cy="122" r="10.5" fill="url(#animal-nucleolus-grad)" stroke="var(--c-nucleus)" stroke-width="1.4"/>
+                <circle cx="94" cy="120" r="4" fill="var(--c-nucleus)" opacity="0.45"/>
+              </g>
+
+              <!-- Complexo Golgiense (dictiossomo) com 4 cisternas preenchidas e vesículas -->
+              <g class="org-part" data-org="golgi">
+                <path d="M134 72 C148 68, 158 74, 154 79 C151 82, 144 77, 134 79 C130 80, 130 73, 134 72 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.8"/>
+                <path d="M132 82 C150 78, 162 84, 158 90 C155 93, 146 88, 134 90 C129 91, 128 83, 132 82 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.8"/>
+                <path d="M136 93 C152 90, 162 96, 158 101 C155 104, 146 99, 137 101 C132 102, 132 94, 136 93 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.7"/>
+                <path d="M142 103 C154 101, 162 106, 158 110 C155 112, 148 108, 142 110 C138 111, 138 104, 142 103 Z" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.6"/>
+                <circle class="anim-vesicle" cx="164" cy="86" r="3.6" fill="var(--cell-reticulo-bg)" stroke="var(--c-synthesis)" stroke-width="1.5"/>
+              </g>
+
+              <!-- Cloroplastos (4x) em ciclose com membrana dupla, grana, lamelas e grânulos de amido -->
+              <g class="org-part" data-org="cloroplasto">
+                <!-- Topo -->
+                <g class="anim-cyclosis-top">
+                  <g transform="translate(232 58) rotate(3)">
+                    <ellipse cx="0" cy="0" rx="30" ry="13" fill="url(#chloro-grad)" stroke="var(--c-plant)" stroke-width="2.4"/>
+                    <ellipse cx="0" cy="0" rx="25.5" ry="9.5" fill="none" stroke="var(--c-plant)" stroke-width="0.9" opacity="0.58"/>
+                    <line x1="-12" y1="-1" x2="12" y2="-1" stroke="var(--cell-chloro-grana)" stroke-width="1.3"/>
+                    <g fill="var(--cell-chloro-grana)">
+                      <rect x="-17" y="-5" width="7" height="2.4" rx="1"/><rect x="-17" y="-1.6" width="7" height="2.4" rx="1"/><rect x="-17" y="1.8" width="7" height="2.4" rx="1"/>
+                      <rect x="-3.5" y="-5.8" width="7" height="2.4" rx="1"/><rect x="-3.5" y="-2.4" width="7" height="2.4" rx="1"/><rect x="-3.5" y="1" width="7" height="2.4" rx="1"/><rect x="-3.5" y="4.2" width="7" height="2" rx="1"/>
+                      <rect x="10" y="-4.5" width="7" height="2.4" rx="1"/><rect x="10" y="-1.1" width="7" height="2.4" rx="1"/><rect x="10" y="2.3" width="7" height="2.4" rx="1"/>
+                    </g>
+                    <circle cx="20" cy="3" r="2" fill="var(--cell-highlight)" opacity="0.82"/>
+                  </g>
+                </g>
+                <!-- Margem direita (vertical) -->
+                <g class="anim-cyclosis-side">
+                  <g transform="translate(334 152) rotate(86)">
+                    <ellipse cx="0" cy="0" rx="27" ry="12" fill="url(#chloro-grad)" stroke="var(--c-plant)" stroke-width="2.3"/>
+                    <ellipse cx="0" cy="0" rx="22.5" ry="8.5" fill="none" stroke="var(--c-plant)" stroke-width="0.9" opacity="0.58"/>
+                    <line x1="-10" y1="0" x2="10" y2="0" stroke="var(--cell-chloro-grana)" stroke-width="1.2"/>
+                    <g fill="var(--cell-chloro-grana)">
+                      <rect x="-15" y="-4.2" width="6.5" height="2.2" rx="1"/><rect x="-15" y="-1" width="6.5" height="2.2" rx="1"/><rect x="-15" y="2.2" width="6.5" height="2.2" rx="1"/>
+                      <rect x="-3.2" y="-5" width="6.5" height="2.2" rx="1"/><rect x="-3.2" y="-1.8" width="6.5" height="2.2" rx="1"/><rect x="-3.2" y="1.4" width="6.5" height="2.2" rx="1"/>
+                      <rect x="8.5" y="-3.8" width="6.5" height="2.2" rx="1"/><rect x="8.5" y="-0.6" width="6.5" height="2.2" rx="1"/>
+                    </g>
+                    <circle cx="-18" cy="2.5" r="1.8" fill="var(--cell-highlight)" opacity="0.8"/>
+                  </g>
+                </g>
+                <!-- Base direita -->
+                <g class="anim-cyclosis-bottom">
+                  <g transform="translate(262 258) rotate(-6)">
+                    <ellipse cx="0" cy="0" rx="30" ry="13" fill="url(#chloro-grad)" stroke="var(--c-plant)" stroke-width="2.4"/>
+                    <ellipse cx="0" cy="0" rx="25.5" ry="9.5" fill="none" stroke="var(--c-plant)" stroke-width="0.9" opacity="0.58"/>
+                    <line x1="-12" y1="0" x2="12" y2="0" stroke="var(--cell-chloro-grana)" stroke-width="1.3"/>
+                    <g fill="var(--cell-chloro-grana)">
+                      <rect x="-17" y="-5" width="7" height="2.4" rx="1"/><rect x="-17" y="-1.6" width="7" height="2.4" rx="1"/><rect x="-17" y="1.8" width="7" height="2.4" rx="1"/>
+                      <rect x="-3.5" y="-5.8" width="7" height="2.4" rx="1"/><rect x="-3.5" y="-2.4" width="7" height="2.4" rx="1"/><rect x="-3.5" y="1" width="7" height="2.4" rx="1"/><rect x="-3.5" y="4.2" width="7" height="2" rx="1"/>
+                      <rect x="10" y="-4.5" width="7" height="2.4" rx="1"/><rect x="10" y="-1.1" width="7" height="2.4" rx="1"/><rect x="10" y="2.3" width="7" height="2.4" rx="1"/>
+                    </g>
+                    <circle cx="-20" cy="-2.5" r="2" fill="var(--cell-highlight)" opacity="0.82"/>
+                  </g>
+                  <!-- Base esquerda -->
+                  <g transform="translate(106 232) rotate(14)">
+                    <ellipse cx="0" cy="0" rx="28" ry="12" fill="url(#chloro-grad)" stroke="var(--c-plant)" stroke-width="2.3"/>
+                    <ellipse cx="0" cy="0" rx="23.5" ry="8.5" fill="none" stroke="var(--c-plant)" stroke-width="0.9" opacity="0.58"/>
+                    <line x1="-10" y1="0" x2="10" y2="0" stroke="var(--cell-chloro-grana)" stroke-width="1.2"/>
+                    <g fill="var(--cell-chloro-grana)">
+                      <rect x="-15" y="-4.2" width="6.5" height="2.2" rx="1"/><rect x="-15" y="-1" width="6.5" height="2.2" rx="1"/><rect x="-15" y="2.2" width="6.5" height="2.2" rx="1"/>
+                      <rect x="-3.2" y="-5" width="6.5" height="2.2" rx="1"/><rect x="-3.2" y="-1.8" width="6.5" height="2.2" rx="1"/><rect x="-3.2" y="1.4" width="6.5" height="2.2" rx="1"/>
+                      <rect x="8.5" y="-3.8" width="6.5" height="2.2" rx="1"/><rect x="8.5" y="-0.6" width="6.5" height="2.2" rx="1"/>
+                    </g>
+                    <circle cx="18" cy="2.5" r="1.8" fill="var(--cell-highlight)" opacity="0.8"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Mitocôndrias (2x) com membrana dupla e cristas profundas preenchidas -->
+              <g class="org-part" data-org="mitocondria">
+                <g transform="translate(94 64) rotate(-14)">
+                  <g class="anim-mito">
+                    <ellipse cx="0" cy="0" rx="24" ry="11.5" fill="var(--cell-mito-bg)" stroke="var(--c-energy)" stroke-width="2.2"/>
+                    <path d="M-18 0 C-18 -6.5, -12 -8, -9 -7 C-7 -6, -7 -1, -5 -1 C-3 -1, -3 -7.5, 0 -7.5 C3 -7.5, 3 -1, 5 -1 C7 -1, 7 -7.5, 11 -6.5 C15 -5.5, 18 -3.5, 18 0 C18 4.5, 15 6.8, 11 7.5 C8 8, 8 1.5, 6 1.5 C4 1.5, 4 8, 1 8 C-2 8, -2 1.5, -4 1.5 C-6 1.5, -6 8, -9 7.5 C-14 7, -18 4.5, -18 0 Z" fill="url(#mito-grad)" stroke="var(--c-energy)" stroke-width="1.3" stroke-linejoin="round"/>
+                    <circle cx="0" cy="0.5" r="1.1" fill="var(--c-energy)"/>
+                  </g>
+                </g>
+                <g transform="translate(174 260) rotate(8)">
+                  <g class="anim-mito" style="animation-delay:1.5s">
+                    <ellipse cx="0" cy="0" rx="22" ry="10.5" fill="var(--cell-mito-bg)" stroke="var(--c-energy)" stroke-width="2.1"/>
+                    <path d="M-16 0 C-16 -6, -10 -7, -8 -6 C-6 -5, -6 -1, -4 -1 C-2 -1, -2 -6.5, 1 -6.5 C4 -6.5, 4 -1, 6 -1 C8 -1, 8 -6.5, 11 -5.5 C14 -4.5, 16 -3, 16 0 C16 4, 13 6, 10 6.5 C7 7, 7 1.5, 5 1.5 C3 1.5, 3 7, 0 7 C-3 7, -3 1.5, -5 1.5 C-7 1.5, -7 7, -10 6.5 C-13 6, -16 4, -16 0 Z" fill="url(#mito-grad)" stroke="var(--c-energy)" stroke-width="1.2" stroke-linejoin="round"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Ribossomos livres (pares de subunidades) no citoplasma periférico -->
+              <g class="org-part" data-org="ribossomos">
+                <g class="anim-drift-b" fill="var(--c-synthesis)">
+                  <circle cx="62" cy="206" r="2.6"/><circle cx="65" cy="209" r="1.8"/>
+                  <circle cx="76" cy="256" r="2.6"/><circle cx="79" cy="259" r="1.8"/>
+                  <circle cx="318" cy="88" r="2.6"/><circle cx="321" cy="91" r="1.8"/>
+                  <circle cx="326" cy="222" r="2.6"/><circle cx="329" cy="225" r="1.8"/>
+                  <circle cx="144" cy="214" r="2.4"/><circle cx="147" cy="217" r="1.7"/>
+                  <circle cx="294" cy="70" r="2.4"/><circle cx="297" cy="73" r="1.7"/>
+                  <circle cx="192" cy="60" r="2.4"/><circle cx="195" cy="63" r="1.7"/>
+                  <circle cx="218" cy="264" r="2.4"/><circle cx="221" cy="267" r="1.7"/>
+                </g>
+              </g>
+            </svg>
+            <p class="cell-caption">Parede com plasmodesmos, 4 cloroplastos com grana e amido em ciclose, vacúolo com tonoplasto e mitocôndrias.</p>
+          </article>
+        </div>
+
+        <div id="organelle-pills" class="organelle-list" role="group" aria-label="Lista de estruturas celulares"></div>
+        <div id="ficha-panel" class="ficha-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. Quiz de revisão -->
+    <section id="quiz" class="section" aria-labelledby="quiz-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">04 / Quiz de revisão</p>
+          <h2 id="quiz-title" class="section-title">Teste seus conhecimentos</h2>
+          <p class="section-subtitle">
+            Encerre a aula revisando os pontos principais com explicação imediata a cada resposta.
+          </p>
+        </div>
+
+        <p class="quiz-brief" role="note">
+          <strong>O que você vai fazer:</strong> responder <strong>7 questões de múltipla escolha</strong> (4 da aula e 3 situações-problema), com explicação imediata a cada alternativa marcada. Este quiz encerra a aula; não há outras etapas depois.
+        </p>
+
+        <div id="quiz-list" class="quiz-list"></div>
+
+        <div id="quiz-score-bar" class="quiz-score-bar">
+          <strong id="quiz-score">Progresso: 0 / 7 respondidas · 0 acerto(s)</strong>
+          <button id="quiz-reset" type="button" class="btn-secondary">Refazer quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>Bio-N-Class</strong>, Módulo de Citologia (6º ano, EF06CI05)</span>
+      <a href="../">Voltar ao catálogo de aulas</a>
+    </div>
+  </footer>
+
+  <script src="data/organelas.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
