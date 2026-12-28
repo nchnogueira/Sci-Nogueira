@@ -16,9 +16,9 @@ Cada aula e simulador deve continuar com sua própria assinatura visual, narrati
 | :--- | :--- |
 | Módulos publicados | 5 (4 de Biologia, 1 de Física) |
 | Roadmap | 13 módulos planejados (Biologia: 3, Química: 5, Física: 5) |
-| Peso dos HTMLs pesados | `OrigemVida_Evolucao/index.html` (~48 MB, 17 imagens Base64 restantes) e `Tipos_Reproducao/index.html` (~37 MB, 20 imagens Base64) |
+| Peso dos HTMLs pesados | `Tipos_Reproducao/index.html` (~37 MB, 20 imagens Base64). `OrigemVida_Evolucao/` otimizado para **~1,7 MB** (17 WebPs + `style.css` + `script.js`) |
 | Tamanho do `.git` | ~139 MB (histórico contém imagens Base64 antigas) |
-| Arquitetura dos módulos | Mista: 3 aulas em arquivo único (`OrigemVida_Evolucao`, `Selecao_Natural`, `Tipos_Reproducao`) e 2 separadas (`Fisica_Foguetes`, `Genetica_Mendeliana`) |
+| Arquitetura dos módulos | Mista: 2 aulas em arquivo único (`Selecao_Natural`, `Tipos_Reproducao`) e 4 separadas (`Citologia_Celulas`, `Fisica_Foguetes`, `Genetica_Mendeliana`, `OrigemVida_Evolucao`) |
 | Dependências | Carregadas via CDN (Tailwind, Alpine.js `3.13.5`, p5.js `1.9.0`, KaTeX `0.16.9`, Google Fonts) |
 | Deploy GitHub Pages | `.github/workflows/static.yml` publica apenas `_site/` (exclui `tools/`, `*.md` e arquivos internos) |
 | Identidade e assets | Logo centralizado em `assets/BioNClass.svg`; marca padronizada como `Bio-N-Class` com favicon e `meta description` em todas as aulas |
@@ -42,9 +42,9 @@ Cada aula e simulador deve continuar com sua própria assinatura visual, narrati
 - Remover placeholder quebrado de embriologia em `OrigemVida_Evolucao/index.html` e a cópia Base64 redundante do logo.
 - Atualizar `.gitignore` (incluindo `.impeccable/`), `README.md`, `PRODUCT.md` e `tools/LESSON_CREATION_GUIDE.md`.
 
-### Fase 3 — Extração e otimização das imagens pesadas
+### Fase 3 — Extração e otimização das imagens pesadas · *Em andamento*
 - Extrair as imagens embutidas em Base64 de:
-  - `OrigemVida_Evolucao/index.html` (~49 MB → meta: < 3–5 MB no total da pasta)
+  - ~~`OrigemVida_Evolucao/index.html` (~48 MB → **1,73 MB**, 17 WebPs em `img/`, concluído)~~
   - `Tipos_Reproducao/index.html` (~37 MB → meta: < 3–5 MB no total da pasta)
 - Salvar em `OrigemVida_Evolucao/img/` e `Tipos_Reproducao/img/`.
 - Converter PNGs fotográficos/ilustrativos para **WebP** (qualidade ~80–85, redimensionando para largura máxima adequada à exibição).

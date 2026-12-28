@@ -50,7 +50,7 @@ Todas as páginas abaixo são publicadas automaticamente via **GitHub Pages** a 
 | **Biologia** | **Células Procariontes e Eucariontes** | 6º ano (EF06CI05): linha do tempo com retratos e microscópios históricos, bancada virtual de microscopia em escala real (modo simples e laboratório com óleo de imersão), fichas vivas comparativas em detalhe e quiz de revisão. | [Abrir aula](https://nchnogueira.github.io/Bio-N-Class/Citologia_Celulas/) | [Pasta](Citologia_Celulas/) |
 | **Física** | **FogueteLab — Foguetes de Garrafa PET** | Cinemática, balística, pressão de gases (vinagre + bicarbonato), 3ª Lei de Newton e lançamentos voltados à MOBFOG. | [Abrir simulador](https://nchnogueira.github.io/Bio-N-Class/Fisica_Foguetes/) | [Pasta](Fisica_Foguetes/) |
 
-> **Observação:** as aulas *Origem da Vida e Evolução* (~48 MB) e *Tipos de Reprodução* (~37 MB) ainda possuem mídias embutidas diretamente no HTML (Base64) e serão otimizadas para arquivos WebP externos na próxima etapa. As páginas também carregam bibliotecas via CDN, portanto requerem conexão com a internet.
+> **Observação:** a aula *Tipos de Reprodução* (~37 MB) ainda possui mídias embutidas diretamente no HTML (Base64) e será otimizada para arquivos WebP externos na próxima etapa. *Origem da Vida e Evolução* (~1,7 MB) já utiliza imagens WebP externas. As páginas carregam bibliotecas via CDN, portanto requerem conexão com a internet.
 
 ---
 

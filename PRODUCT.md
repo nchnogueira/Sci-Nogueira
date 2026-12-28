@@ -42,7 +42,7 @@ Cada aula e simulador do Bio-N-Class combina fundamentação teórica rigorosa, 
   4. `Genetica_Mendeliana/` — Biologia — Aula + Simulador (1ª e 2ª Leis de Mendel, quadro de Punnett, simulação estocástica, mitose/meiose, cariótipo, aneuploidias, CRISPR-Cas9).
   5. `Fisica_Foguetes/` — Física — Simulador (`FogueteLab`, foguetes de garrafa PET, cinemática, balística, reação ácido-base, 3ª Lei de Newton, MOBFOG).
 - **Roadmap planejado (13 módulos ainda não publicados):** Biologia (3), Química (5), Física (5).
-- **Aviso honesto:** Até a extração das imagens, `OrigemVida_Evolucao` (~48 MB) e `Tipos_Reproducao` (~37 MB) ainda têm mídia embutida em Base64.
+- **Aviso honesto:** Até a extração das imagens, `Tipos_Reproducao` (~37 MB) ainda tem mídia embutida em Base64. `OrigemVida_Evolucao` (~1,7 MB) já foi otimizado para WebP externo e arquivos separados (`index.html`, `style.css`, `script.js`).
 
 ## Brand Commitments
 
