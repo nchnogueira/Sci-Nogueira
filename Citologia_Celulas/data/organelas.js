@@ -12,7 +12,7 @@ window.CITOLOGIA_DATA = {
       title: 'Zacharias e Hans Janssen',
       subtitle: 'Primeiro microscópio composto',
       summary:
-        'Fabricantes de lentes holandeses que combinaram duas ou mais lentes dentro de um tubo para ampliar objetos muito pequenos. Esse avanço óptico abriu caminho para a observação do mundo microscópico.',
+        'Fabricantes de óculos e lentes nos Países Baixos, Zacharias Janssen e seu pai Hans alinharam duas ou mais lentes convergentes (uma objetiva e uma ocular) dentro de tubos de latão deslizantes. Embora as primeiras imagens ainda fossem borradas e pequenas, esse arranjo inaugurou o princípio do microscópio composto e abriu caminho para a observação científica do mundo microscópico.',
       highlight: 'Duas ou mais lentes combinadas em um tubo telescópico',
       portrait: {
         src: 'img/janssen-retrato.jpg',
@@ -31,7 +31,7 @@ window.CITOLOGIA_DATA = {
       title: 'Robert Hooke',
       subtitle: 'Observação da cortiça e nome "célula"',
       summary:
-        'Usando um microscópio composto, Hooke observou fatias finas de cortiça e viu pequenas cavidades vazias que lembravam as celas de um mosteiro. Chamou-as do latim cellula ("pequeno compartimento").',
+        'No livro Micrographia, o cientista inglês Robert Hooke relatou a observação de cortes muito finos de cortiça (tecido da casca do sobreiro) com um microscópio composto. Ao enxergar dezenas de cavidades regulares lado a lado, lembrou-se dos pequenos quartos de um mosteiro e adotou o termo em latim cellula ("pequeno compartimento"). Um detalhe essencial: o que Hooke observou foram apenas as paredes celulares rígidas de células vegetais mortas, sem núcleo nem citoplasma vivos.',
       highlight: 'Observou células mortas (apenas as paredes celulares da cortiça)',
       portrait: {
         src: 'img/hooke-retrato.jpg',
@@ -50,7 +50,7 @@ window.CITOLOGIA_DATA = {
       title: 'Antonie van Leeuwenhoek',
       subtitle: 'Primeiras células vivas observadas',
       summary:
-        'Aperfeiçoou o polimento de lentes simples e alcançou ampliações de até 270x. Foi um dos primeiros a observar microrganismos vivos em movimento na água, como bactérias e protozoários.',
+        'Comerciante holandês e habilidoso lapidador de vidro, Antonie van Leeuwenhoek construiu pequenos microscópios de lente única que atingiam até 270× de ampliação com nitidez superior aos modelos compostos da época. Ao examinar água de chuva, infusões vegetais e raspado bucal, registrou pela primeira vez microrganismos vivos em movimento (que chamou de "animálculos"), revelando bactérias, protozoários e espermatozoides.',
       highlight: 'Até 270x de ampliação observando células vivas em movimento',
       portrait: {
         src: 'img/leeuwenhoek-retrato.jpg',
@@ -69,7 +69,7 @@ window.CITOLOGIA_DATA = {
       title: 'Teoria Celular',
       subtitle: 'Os 3 pilares da Biologia moderna',
       summary:
-        'A partir de séculos de observações microscópicas, a ciência consolidou três ideias centrais que valem para todos os seres vivos, de uma bactéria ao corpo humano.',
+        'No século XIX, o acúmulo de observações permitiu formular a Teoria Celular. Em 1838, Matthias Schleiden concluiu que todas as plantas eram formadas por células; em 1839, Theodor Schwann estendeu essa ideia aos animais; e, em 1855, Rudolf Virchow sintetizou que toda célula surge de outra célula pré-existente (Omnis cellula e cellula). Juntas, essas conclusões formam os três pilares da Biologia moderna.',
       pillars: [
         'Todo ser vivo é formado por células.',
         'A célula é a unidade básica de estrutura e função da vida.',
