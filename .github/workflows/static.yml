@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          cp -r assets OrigemVida_Evolucao Selecao_Natural Tipos_Reproducao Genetica_Mendeliana Fisica_Foguetes _site/
+          cp -r assets Citologia_Celulas OrigemVida_Evolucao Selecao_Natural Tipos_Reproducao Genetica_Mendeliana Fisica_Foguetes _site/
           find _site -name 'executar_site.bat' -delete
           find _site -name '*.md' -delete
       - name: Setup Pages
