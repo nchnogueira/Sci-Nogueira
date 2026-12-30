@@ -1,12 +1,12 @@
-# 🌿 Bio-N-Class: Guia de Criação de Aulas e Diretrizes para Agentes
+# 🌿 Sci-Nogueira: Guia de Criação de Aulas e Diretrizes para Agentes
 
-Este documento é o guia definitivo para o design, estruturação, escrita e desenvolvimento de aulas interativas para o projeto **Bio-N-Class**. Qualquer agente de IA ou desenvolvedor humano que for criar ou modificar aulas neste repositório **deve consultar e seguir estritamente estas diretrizes**.
+Este documento é o guia definitivo para o design, estruturação, escrita e desenvolvimento de aulas interativas para o projeto **Sci-Nogueira**. Qualquer agente de IA ou desenvolvedor humano que for criar ou modificar aulas neste repositório **deve consultar e seguir estritamente estas diretrizes**.
 
 ---
 
 ## 1. Visão Geral e Filosofia
 
-O Bio-N-Class não é apenas um site de leitura. É uma **plataforma de experimentação científica e aprendizado imersivo**. Cada aula deve encantar visualmente, desafiar intelectualmente e convidar o aluno à interação.
+O Sci-Nogueira não é apenas um site de leitura. É uma **plataforma de experimentação científica e aprendizado imersivo**. Cada aula deve encantar visualmente, desafiar intelectualmente e convidar o aluno à interação.
 
 **Pilares:**
 1. **Rigor Acadêmico:** As explicações devem ser profundas, cientificamente precisas e fundamentadas. Não infantilize o conteúdo.
@@ -41,7 +41,7 @@ Cada módulo deve ter **direção visual própria** (paleta, tipografia, composi
 * **Identidade intencional:** Evite copiar exatamente a aparência de outra aula ou usar templates genéricos.
 * **Legibilidade em sala de aula:** O conteúdo precisa funcionar bem tanto em projetores quanto em telas de celular.
 * **Dark Mode opcional:** Quando fizer sentido para o tema, ofereça alternância clara/escura com bom contraste.
-* **Metadados obrigatórios:** Use `Bio-N-Class` no `<title>`, inclua `<meta name="description">`, `lang="pt-BR"` e favicon apontando para `../assets/BioNClass.svg`.
+* **Metadados obrigatórios:** Use `Sci-Nogueira` no `<title>`, inclua `<meta name="description">`, `lang="pt-BR"` e favicon apontando para `../assets/SciNogueira.svg`.
 
 ---
 
@@ -98,7 +98,7 @@ Ao criar ou refatorar uma aula no repositório:
 1. **Leia este guia**, o `PRODUCT.md` e o `README.md` para entender o escopo e as restrições.
 2. **Defina uma direção visual original** para o tema (paleta, tipografia, composição e mecânica), mantendo consistência apenas de engenharia e metadados.
 3. **Estruture os arquivos** em `index.html`, `style.css` e `script.js` dentro de uma pasta própria (`Disciplina_Tema/`).
-4. **Garanta os metadados mínimos:** `lang="pt-BR"`, `<title>` com `Bio-N-Class`, `<meta name="description">` e favicon `../assets/BioNClass.svg`.
+4. **Garanta os metadados mínimos:** `lang="pt-BR"`, `<title>` com `Sci-Nogueira`, `<meta name="description">` e favicon `../assets/SciNogueira.svg`.
 5. **Adicione imagens otimizadas em `img/`** (WebP/SVG), com `alt` descritivo e `loading="lazy"` abaixo da dobra — sem Base64 gigante no HTML.
 6. **Projete a simulação ou interatividade central** de modo manipulável em tempo real e responsiva (projetor, desktop e celular).
 7. **Inclua link de retorno ao portal (`../`)** e adicione a aula no catálogo de `index.html` e no `README.md`.

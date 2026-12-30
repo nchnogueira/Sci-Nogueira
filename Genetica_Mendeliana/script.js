@@ -1,7 +1,7 @@
 /**
- * Bio-N-Class: Genética Mendeliana, Divisão Celular e Biotecnologia
+ * Sci-Nogueira: Genética Mendeliana, Divisão Celular e Biotecnologia
  * script.js - Lógica dos Simuladores, KaTeX, Configurações Tailwind e Módulos Interativos
- * Autor: Professor de Ciências & Doutor em Biologia (Bio-N-Class)
+ * Autor: Professor de Ciências & Doutor em Biologia (Sci-Nogueira)
  */
 
 // ==========================================================================

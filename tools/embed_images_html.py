@@ -3,7 +3,7 @@
 """
 [LEGADO] Script: embed_images_html.py
 AVISO: Mantido apenas como referência histórica para eventual migração/extração.
-Novas aulas e refatorações do Bio-N-Class NÃO devem embutir imagens em Base64 no HTML;
+Novas aulas e refatorações do Sci-Nogueira NÃO devem embutir imagens em Base64 no HTML;
 use arquivos otimizados (WebP/SVG) em `img/` dentro da pasta da aula.
 
 Descrição original: Converte todas as imagens locais referenciadas em tags <img> de um

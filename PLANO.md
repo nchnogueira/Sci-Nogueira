@@ -1,6 +1,6 @@
-# Plano de Reestruturação — Bio-N-Class
+# Plano de Reestruturação — Sci-Nogueira
 
-Este documento organiza a evolução técnica, estrutural e visual do **Bio-N-Class** em etapas incrementais, sem quebrar as aulas já publicadas e sem precisar adotar um framework ou bundler.
+Este documento organiza a evolução técnica, estrutural e visual do **Sci-Nogueira** em etapas incrementais, sem quebrar as aulas já publicadas e sem precisar adotar um framework ou bundler.
 
 ## Princípio central
 
@@ -21,7 +21,7 @@ Cada aula e simulador deve continuar com sua própria assinatura visual, narrati
 | Arquitetura dos módulos | Mista: 2 aulas em arquivo único (`Selecao_Natural`, `Tipos_Reproducao`) e 4 separadas (`Citologia_Celulas`, `Fisica_Foguetes`, `Genetica_Mendeliana`, `OrigemVida_Evolucao`) |
 | Dependências | Carregadas via CDN (Tailwind, Alpine.js `3.13.5`, p5.js `1.9.0`, KaTeX `0.16.9`, Google Fonts) |
 | Deploy GitHub Pages | `.github/workflows/static.yml` publica apenas `_site/` (exclui `tools/`, `*.md` e arquivos internos) |
-| Identidade e assets | Logo centralizado em `assets/BioNClass.svg`; marca padronizada como `Bio-N-Class` com favicon e `meta description` em todas as aulas |
+| Identidade e assets | Logo centralizado em `assets/SciNogueira.svg`; marca padronizada como `Sci-Nogueira` com favicon e `meta description` em todas as aulas |
 
 ---
 
@@ -35,10 +35,10 @@ Cada aula e simulador deve continuar com sua própria assinatura visual, narrati
 - Registrar a verdade do produto em `PRODUCT.md`.
 
 ### Fase 2 — Limpeza e organização do repositório · *Concluída*
-- Criar `assets/` na raiz, centralizar `assets/BioNClass.svg` e remover a cópia duplicada em `Genetica_Mendeliana/img/`.
+- Criar `assets/` na raiz, centralizar `assets/SciNogueira.svg` e remover a cópia duplicada em `Genetica_Mendeliana/img/`.
 - Remover scripts temporários antigos e os 3 `executar_site.bat` redundantes.
 - Ajustar `.github/workflows/static.yml` para publicar apenas arquivos públicos em `_site/`.
-- Unificar o nome oficial `Bio-N-Class`, favicons e `<meta name="description">` nas 5 aulas; alinhar Alpine.js em `3.13.5`.
+- Unificar o nome oficial `Sci-Nogueira`, favicons e `<meta name="description">` nas 5 aulas; alinhar Alpine.js em `3.13.5`.
 - Remover placeholder quebrado de embriologia em `OrigemVida_Evolucao/index.html` e a cópia Base64 redundante do logo.
 - Atualizar `.gitignore` (incluindo `.impeccable/`), `README.md`, `PRODUCT.md` e `tools/LESSON_CREATION_GUIDE.md`.
 
@@ -56,7 +56,7 @@ Cada aula e simulador deve continuar com sua própria assinatura visual, narrati
 - Sempre que uma aula existente for receber manutenção grande:
   - Separar JS e CSS em `script.js` e `style.css` (para evitar arquivos HTML de 4.000–6.500 linhas).
   - Atualizar dependências CDN divergentes (ex.: Alpine.js `3.13.3` → `3.13.5`).
-  - Garantir metadados mínimos (`<title>`, `<meta name="description">`, `lang="pt-BR"`, favicon apontando para `../assets/BioNClass.svg`).
+  - Garantir metadados mínimos (`<title>`, `<meta name="description">`, `lang="pt-BR"`, favicon apontando para `../assets/SciNogueira.svg`).
 - Atualizar `tools/LESSON_CREATION_GUIDE.md` deixando explícito:
   - Cada aula deve ter direção visual própria (paleta, tipografia, composição e mecânica).
   - Imagens sempre em `img/` otimizadas (WebP), não em Base64 gigante no HTML.
@@ -74,8 +74,8 @@ Cada aula e simulador deve continuar com sua própria assinatura visual, narrati
 
 ## Checklist rápido de qualidade para novas aulas / revisões
 
-- [ ] `<title>` usa `Bio-N-Class` e tem `<meta name="description">`
-- [ ] Favicon aponta para `../assets/BioNClass.svg`
+- [ ] `<title>` usa `Sci-Nogueira` e tem `<meta name="description">`
+- [ ] Favicon aponta para `../assets/SciNogueira.svg`
 - [ ] Imagens em `img/` otimizadas (WebP/SVG), sem Base64 gigante no HTML
 - [ ] `alt` descritivo nas imagens e navegação acessível por teclado
 - [ ] Funciona em desktop, projetor e celular sem overflow horizontal

@@ -1,5 +1,5 @@
 /**
- * Bio-N-Class — Citologia: Células Procariontes e Eucariontes
+ * Sci-Nogueira — Citologia: Células Procariontes e Eucariontes
  * Controladores interativos com pranchas históricas, células animadas e close-up de organelas.
  */
 

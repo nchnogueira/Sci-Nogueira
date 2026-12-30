@@ -13,20 +13,20 @@ web
 
 ## Product Purpose
 
-O **Bio-N-Class** reúne aulas digitais completas e simulações interativas de Ciências da Natureza (Biologia, Física e Química) em um portal aberto, direto no navegador e sem instalação. O portal existe para permitir que alunos e professores encontrem rapidamente a aula ou simulador desejado e entrem nele com o mínimo de atrito.
+O **Sci-Nogueira** reúne aulas digitais completas e simulações interativas de Ciências da Natureza (Biologia, Física e Química) em um portal aberto, direto no navegador e sem instalação. O portal existe para permitir que alunos e professores encontrem rapidamente a aula ou simulador desejado e entrem nele com o mínimo de atrito.
 
 Sucesso significa:
-- O visitante entende imediatamente o que é o Bio-N-Class e quais experiências estão disponíveis.
+- O visitante entende imediatamente o que é o Sci-Nogueira e quais experiências estão disponíveis.
 - Professores e alunos escolhem e abrem qualquer aula/simulador publicado em um clique (com leitura clara em projetor e celular).
 - O projeto comunica rigor científico e autoria individual genuína, sem parecer um template genérico.
 
 ## Positioning
 
-Cada aula e simulador do Bio-N-Class combina fundamentação teórica rigorosa, combate a erros conceituais comuns, avaliação formativa integrada e simulações manipuláveis em tempo real — e **cada aula possui sua própria assinatura visual e pedagógica original**, em vez de um molde estético único.
+Cada aula e simulador do Sci-Nogueira combina fundamentação teórica rigorosa, combate a erros conceituais comuns, avaliação formativa integrada e simulações manipuláveis em tempo real — e **cada aula possui sua própria assinatura visual e pedagógica original**, em vez de um molde estético único.
 
 ## Operating Context
 
-- Hospedado via GitHub Pages a partir da branch `main` (`https://nchnogueira.github.io/Bio-N-Class/`).
+- Hospedado via GitHub Pages a partir da branch `main` (`https://nchnogueira.github.io/Sci-Nogueira/`).
 - Usado tanto em projetores de sala de aula (boa legibilidade à distância) quanto em computadores, tablets e celulares.
 - Fluxo típico: abrir o portal → localizar a aula por disciplina ou tema → abrir o módulo diretamente em outra pasta (`/OrigemVida_Evolucao/`, `/Selecao_Natural/`, `/Tipos_Reproducao/`, `/Genetica_Mendeliana/`, `/Fisica_Foguetes/`).
 
@@ -46,17 +46,17 @@ Cada aula e simulador do Bio-N-Class combina fundamentação teórica rigorosa, 
 
 ## Brand Commitments
 
-- **Nome oficial:** `Bio-N-Class` (evitar variações como `Bio'N Class`).
+- **Nome oficial:** `Sci-Nogueira`.
 - **Autor:** Nícolas Chenquel Nogueira (`https://github.com/nchnogueira`).
 - **Licença:** GPL-3.0.
-- **Logo existente:** `assets/BioNClass.svg`.
-- **Links externos reais:** `https://github.com/nchnogueira/Bio-N-Class` e `https://github.com/nchnogueira/projetos-educacionais`.
+- **Logo existente:** `assets/SciNogueira.svg`.
+- **Links externos reais:** `https://github.com/nchnogueira/Sci-Nogueira` e `https://github.com/nchnogueira/projetos-educacionais`.
 
 ## Evidence on Hand
 
 - 5 aulas/simuladores reais e navegáveis em subdiretórios próprios.
 - `README.md` com descrição e roadmap de 13 módulos planejados.
-- `assets/BioNClass.svg` (logotipo vetorial existente).
+- `assets/SciNogueira.svg` (logotipo vetorial existente).
 - **Ausências (não inventar):** não existem depoimentos, métricas de acesso/alunos, logos de escolas/parceiros nem prêmios. Não fabricar números ou citações.
 
 ## Product Principles

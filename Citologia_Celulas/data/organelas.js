@@ -1,5 +1,5 @@
 /**
- * Bio-N-Class — Citologia: Células Procariontes e Eucariontes (6º ano, EF06CI05)
+ * Sci-Nogueira — Citologia: Células Procariontes e Eucariontes (6º ano, EF06CI05)
  * Dados estruturados com base nas apresentações do Canva (DAHOvR_NbnU e DAGzQNzkT7E),
  * incluindo pranchas históricas e anatomia detalhada de organelas.
  */

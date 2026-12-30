@@ -1,5 +1,5 @@
 /**
- * Bio-N-Class: Origem da Vida e Estudo da Evolução
+ * Sci-Nogueira: Origem da Vida e Estudo da Evolução
  * Scripts JavaScript: tema persistente, KaTeX, controladores Alpine.js,
  * sintetizador Web Audio API e três laboratórios virtuais em p5.js.
  */
